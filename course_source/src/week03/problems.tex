@@ -1,0 +1,88 @@
+\section*{Section A: Dividend discount model and growth opportunities (10 marks)}
+
+\question{10}{A firm is expected to earn $E_1 = 4.00$ per share next year and to pay out 60\% of earnings as dividends. Its return on retained earnings is $10\%$ and its cost of equity is $8\%$.}
+\begin{parts}
+\item Compute the dividend growth rate and the price implied by the Gordon model. \marksof{3}
+\item Decompose the price into the value of assets in place and the present value of growth opportunities. \marksof{2}
+\item Compute the price if the return on retained earnings fell to $8\%$, keeping the payout ratio unchanged, and explain the result. \marksof{3}
+\item The stock trades at 50 with the original assumptions. What expected return does this price imply? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $b = 0.4$, $g = 0.4 \times 0.10 = \mathbf{4\%}$, $D_1 = 2.40$, $P_0 = 2.40/(0.08 - 0.04) = \mathbf{60}$.
+
+(b) $E_1/r = 4/0.08 = \mathbf{50}$; $\mathit{PVGO} = 60 - 50 = \mathbf{10}$.
+
+(c) $g = 0.4 \times 0.08 = 3.2\%$ and $P_0 = 2.40/(0.08 - 0.032) = \mathbf{50}$. The price equals $E_1/r$, so $\mathit{PVGO} = 0$: reinvesting at a return equal to the cost of capital produces growth in earnings but not in value.
+
+(d) $r = D_1/P_0 + g = 2.40/50 + 0.04 = \mathbf{8.8\%}$.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 2 for the price and 1 for the explanation, (d) 2.}
+
+\section*{Section B: Two-stage discounted cash flow (12 marks)}
+
+\question{12}{A company's free cash flow to the firm in the year just ended was 100 (in millions). Analysts expect it to grow at 10\% per year for five years and at 3\% per year thereafter. The weighted average cost of capital is 9\%. The firm has net debt of 400 and 50 million shares outstanding.}
+\begin{parts}
+\item Compute the free cash flows for years 1 to 5 and their present value. \marksof{3}
+\item Compute the terminal value at the end of year 5 and its present value. \marksof{3}
+\item Compute the enterprise value, the equity value per share, and the share of enterprise value contributed by the terminal value. \marksof{3}
+\item Recompute the value per share with a WACC of 8\% and of 10\%. What does the result imply for how a DCF valuation should be reported? \marksof{3}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) Cash flows: 110.0, 121.0, 133.1, 146.41, 161.05. Present value at 9\%: $\mathbf{513.9}$.
+
+(b) $\mathit{TV}_5 = 161.05 \times 1.03/(0.09 - 0.03) = \mathbf{2{,}764.7}$, with present value $2{,}764.7/1.09^5 = \mathbf{1{,}796.9}$.
+
+(c) $\mathit{EV} = 513.9 + 1{,}796.9 = \mathbf{2{,}310.8}$. Equity $= 2{,}310.8 - 400 = 1{,}910.8$, or $\mathbf{38.22}$ per share. The terminal value contributes $\mathbf{77.8\%}$ of enterprise value.
+
+(d) At 8\%: $\mathit{EV} = 2{,}786.4$, value per share $\mathbf{47.73}$. At 10\%: $\mathit{EV} = 1{,}971.4$, value per share $\mathbf{31.43}$. A change of one percentage point in the discount rate moves the value by about 20 to 25\%, because the terminal value dominates and is very sensitive to $\mathit{WACC} - g_\infty$. A DCF valuation should be reported as a range with an explicit sensitivity table, and investment decisions should require a margin of safety larger than this range.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 3, (d) 2 for the numbers and 1 for the implication.}
+
+\section*{Section C: Residual income (10 marks)}
+
+\question{10}{A firm has book equity per share of $B_0 = 20$. It is expected to earn a return on beginning-of-year book equity of 15\% in each of the next three years, after which its return on equity equals its cost of equity of 10\%. It pays out 40\% of earnings and clean surplus accounting holds.}
+\begin{parts}
+\item Compute book equity, earnings and residual income for years 1 to 3. \marksof{4}
+\item Compute the intrinsic value per share and the implied price-to-book ratio. \marksof{4}
+\item Why does the residual income after year 3 not affect the valuation, even though book equity keeps growing? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Year 1: $B_0 = 20$, $E_1 = 3.00$, $\mathit{RI}_1 = (0.15 - 0.10) \times 20 = 1.00$, $B_1 = 20 + 0.6 \times 3 = 21.80$. Year 2: $E_2 = 3.27$, $\mathit{RI}_2 = 1.09$, $B_2 = 23.762$. Year 3: $E_3 = 3.564$, $\mathit{RI}_3 = 1.188$, $B_3 = 25.90$.
+
+(b) $V_0 = 20 + 1.00/1.1 + 1.09/1.1^2 + 1.188/1.1^3 = 20 + 0.909 + 0.901 + 0.893 = \mathbf{22.70}$, and $P/B = \mathbf{1.135}$.
+
+(c) After year 3, $\mathit{ROE} = r$, so residual income $(\mathit{ROE} - r)B_{t-1}$ is zero. Growth in book equity financed by retained earnings that earn exactly the cost of capital adds nothing to value, which is the accounting counterpart of $\mathit{PVGO} = 0$ in Section A.
+
+\textit{Marking:} (a) 4, (b) 3 for the value and 1 for the ratio, (c) 2.}
+
+\section*{Section D: Valuation ratios and expected returns (8 marks)}
+
+\question{8}{Consider the Campbell and Shiller (1988) identity $dp_t \approx \kappa + \sum_{j\ge0}\rho^j(r_{t+1+j} - \Delta d_{t+1+j})$.}
+\begin{parts}
+\item Explain in words why the identity implies that a high dividend yield must forecast high future returns, low future dividend growth, or both. \marksof{3}
+\item In the Gordon model with constant growth of 4\%, the dividend yield of a market index falls from 4\% to 2\%. What is the implied change in the expected return? \marksof{2}
+\item Explain why the answer to (b) is relevant for a fundamental investor deciding between a value strategy and a market-timing strategy. \marksof{3}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) The identity is an accounting relation derived from the definition of returns. Today's price is the discounted value of future dividends. If the price is low relative to the current dividend, then either future dividends will be low relative to today's, meaning low growth, or they will be discounted at a high rate, meaning high returns. Nothing else can account for the high yield, because the relation holds approximately for every realisation.
+
+(b) $r = D/P + g$ falls from $8\%$ to $6\%$, a decline of $\mathbf{2}$ percentage points.
+
+(c) If valuation ratios mostly reflect expected returns, as Cochrane (2011) argues for the aggregate market, then a falling dividend yield lowers the expected return of the market, and market timing can exploit this, although the predictability is slow and noisy. For individual stocks, low valuation ratios reflect both lower expected growth and higher expected returns. A value strategy across stocks profits only from the second component, so a fundamental investor must separate the two by forecasting cash flows, for example with the quality signals of Piotroski (2000).
+
+\textit{Marking:} (a) 3, (b) 2, (c) 3.}
+
+\section*{Section E: The value premium (10 marks)}
+
+\question{10}{Write a short essay (around 300 words) that evaluates the risk-based and behavioural explanations of the value premium. Refer to at least two of Fama and French (1992), Lakonishok, Shleifer and Vishny (1994), Piotroski (2000) and McLean and Pontiff (2016), and state what evidence would discriminate between the two explanations.}
+\workspace{8cm}
+\solution{
+A strong answer contains the following elements. The value premium is the higher average return of stocks with high book-to-market or earnings-to-price ratios, documented by Fama and French (1992). Under the risk explanation, value firms have low profitability and high operating or financial leverage, so they suffer most in bad economic states; their higher returns compensate for this systematic risk, and the premium should persist after its discovery and should be concentrated in bad times in the sense that value underperforms when marginal utility is high. Under the behavioural explanation of Lakonishok, Shleifer and Vishny (1994), investors extrapolate past growth: glamour stocks are overpriced and value stocks underpriced, and returns arise as growth mean-reverts. Lakonishok et al. report that value stocks did not underperform in down markets or recessions over their sample. Piotroski (2000) shows that the premium is concentrated among financially healthy value firms, which suggests that the market underreacts to fundamental information. McLean and Pontiff (2016) find that anomaly returns decline after publication, which is consistent with mispricing being partly arbitraged away.
+
+Discriminating evidence includes: the covariance of value returns with consumption growth or with recessions; the behaviour of the premium after publication; the predictability of earnings surprises for value and growth stocks around announcements, which under mispricing should be systematically positive for value stocks; and the cross-country and cross-asset consistency of the premium.
+
+\textit{Marking:} definition 2, risk explanation 2, behavioural explanation 2, use of the cited evidence 2, discriminating evidence 2.}

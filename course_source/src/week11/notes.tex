@@ -1,0 +1,104 @@
+\section*{Learning objectives}
+
+After this week students should be able to (1) explain why income is not a source of return distinct from total return and why investors nevertheless value it; (2) decompose corporate bond spreads into expected default losses and risk premia and discuss the credit spread puzzle; (3) analyse covered call and put writing strategies with put-call parity; (4) define the variance risk premium and explain the evidence that option writing earns it; (5) recognise the tail risks embedded in yield-seeking strategies; and (6) evaluate income strategies as components of a broader portfolio.
+
+\section{Income and total return}
+
+Income strategies seek regular cash flows: dividends from equities, coupons from bonds and credit, rents from real estate investment trusts, and premiums from writing options. As the introduction to the course noted, income is frequently a component of other strategy families rather than a family of its own: high-dividend stocks are a tilt towards value and low risk (Week 5), credit is a combination of interest rate and default risk, and option writing is a form of insurance provision. This week examines what investors earn when they seek income and which risks they bear in exchange.
+
+\subsection{Dividend irrelevance and the dividend disconnect}
+
+\citet{millermodigliani1961} show that, in a frictionless market, dividend policy does not affect firm value: a euro paid as dividend reduces the share price by a euro, and an investor who wants income can create it by selling shares. Total return, not its split between income and capital gains, is what matters. \citet{hartzmarksolomon2019} document that many investors behave as if this were not true. They treat dividends as a separate, ``free'' stream of income, fail to account for the price drop on the ex-dividend date, and reinvest dividends differently from capital gains. The resulting demand affects prices in two ways that the authors document. Demand for dividend-paying stocks rises when interest rates are low and when the market has performed poorly, which is followed by lower returns on those stocks; and because investors rarely reinvest dividends in the stocks that paid them, aggregate dividend payments create predictable price pressure. For an investor, the implication is that a high-dividend strategy should be evaluated on its total return and factor exposures, not on its yield.
+
+\section{Credit}
+
+\subsection{Spreads and expected losses}
+
+A corporate bond yields more than a government bond of the same maturity. The yield spread $s$ compensates for expected default losses and for several premia. Over a short horizon the expected loss is approximately the probability of default times the loss given default,
+\begin{equation}
+\mathit{EL} = \mathit{PD}\times(1 - \mathit{RR}), \label{eq:el}
+\end{equation}
+where $\mathit{RR}$ is the recovery rate. If the spread and the default environment remain unchanged, the expected excess return of a credit position over a government bond is approximately $s - \mathit{EL}$. This quantity is the credit risk premium that a credit income strategy seeks to harvest.
+
+\subsection{Risk-neutral and real-world default intensities}
+
+A convenient rule of thumb, sometimes called the credit triangle, links the spread to a risk-neutral default intensity: $s \approx \lambda^{\mathbb Q}(1 - \mathit{RR})$. A spread of 180 basis points with a recovery rate of 40\% implies a risk-neutral default intensity of $0.018/0.6 = 3\%$ a year. If the real-world default probability is 0.4\% a year, the ratio of risk-neutral to real-world intensities is 7.5. Ratios well above one, which are typical for investment-grade issuers, are another expression of the credit spread puzzle: investors price defaults as if they were much more likely than they are, because defaults occur in bad times and because corporate bonds are illiquid and taxed.
+
+\subsection{Spread risk}
+
+Defaults are not the only source of loss. The price of a bond with spread duration $D_s$ changes by approximately $-D_s\,\Delta s$ when its spread changes by $\Delta s$. A portfolio with a spread duration of five years whose average spread widens from 150 to 350 basis points in a recession loses about $5\times2\% = 10\%$ before any default occurs. Practitioners therefore measure credit risk with duration times spread, which captures the empirical regularity that spreads widen roughly in proportion to their level, so that high-spread bonds are riskier per unit of duration.
+
+\subsection{The credit spread puzzle}
+
+\citet{egam2001} decompose the spread between US corporate and Treasury bonds and find that expected default losses explain only a small part of it, particularly for investment-grade bonds. State taxes on corporate bond income explain a further part, and a large residual is related to the factors that explain equity risk premia, indicating systematic risk compensation. The structural model of \citet{merton1974} studied in Week 9 relates the spread to leverage and asset volatility, but calibrated versions tend to produce spreads that are too low for high-grade firms, a discrepancy known as the credit spread puzzle. A credit investor is thus paid a premium well above actuarially fair compensation, but that premium is earned for losses that cluster in recessions, when spreads widen sharply and defaults rise together. Credit returns are correspondingly correlated with equity returns, and their distribution is negatively skewed.
+
+\subsection{Liquidity}
+
+Corporate bonds trade less frequently and at wider bid-ask spreads than government bonds or equities. Part of the spread is compensation for illiquidity, and part of the return of credit strategies comes from holding bonds that others need to sell. Illiquidity also affects the measurement of risk, through the smoothing effects discussed in Week 8.
+
+\section{Option writing}
+
+\subsection{Covered calls and put writing}
+
+A \emph{covered call} holds a stock and sells a call option on it, collecting the premium in exchange for giving up gains above the strike. By put-call parity, $C - P = S - Ke^{-rT}$ for European options on a non-dividend-paying stock, so
+\begin{equation}
+S - C = Ke^{-rT} - P. \label{eq:pcp}
+\end{equation}
+A covered call is therefore equivalent to holding cash equal to the present value of the strike and writing a put with the same strike. Both strategies earn a premium in calm or rising markets and suffer the full decline in falling markets: their payoff is concave in the underlying return, like the merger arbitrage and carry strategies of earlier weeks.
+
+\citet{whaley2002} studies the CBOE BuyWrite Monthly Index (BXM), which holds the S\&P 500 and writes one-month at-the-money calls each month. Over his sample period the index earned a return comparable to the S\&P 500 with roughly two thirds of its volatility, which implies a higher Sharpe ratio. Part of this result reflects the fact that the options written were, on average, expensive relative to the volatility subsequently realised.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Stock price at expiry $S_T$},ylabel={Value at expiry},
+  xmin=70,xmax=130,ymin=65,ymax=125,grid=both,legend pos=north west,legend style={font=\small}]
+\addplot[thick,black,dashed,domain=70:130] {x};
+\addlegendentry{Stock}
+\addplot[thick,blue,domain=70:130,samples=121] {min(x,105) + 1.5};
+\addlegendentry{Covered call (strike 105, premium 1.5)}
+\end{axis}
+\end{tikzpicture}
+\caption{Expiry value of a covered call compared with holding the stock. The covered call keeps the premium and the full downside but gives up gains above the strike; by put-call parity its payoff is that of cash plus a short put.}
+\label{fig:coveredcall}
+\end{figure}
+
+\subsection{Why option returns are extreme}
+
+An option's expected return is large in magnitude because the option is a levered position in the underlying. The elasticity $\Delta S/C$ measures the percentage change in the option's value for a one per cent change in the underlying, and under the CAPM the option's beta is the elasticity times the underlying's beta. For a one-month at-the-money option on an index with 20\% volatility, the elasticity is about 22 for the call and $-21$ for the put. With a monthly market risk premium of 0.5\%, the CAPM predicts expected monthly returns of roughly $+11\%$ for the call and $-11\%$ for the put. \citet{coval2001} use this logic to show that put returns are negative as the CAPM predicts but substantially more negative than it can explain, which points to an additional premium for bearing crash and volatility risk.
+
+\subsection{The variance risk premium}
+
+The \emph{variance risk premium} is the difference between the expected realised variance of an asset under the real-world probability measure and its risk-neutral expectation implied by option prices. \citet{carrwu2009} measure it with synthetic variance swaps, which pay the difference between realised variance and a fixed strike, and find that the premium is strongly negative for the S\&P 500 index and for many individual stocks: implied variance exceeds subsequently realised variance on average. Investors pay a premium to hedge against increases in variance, which tend to coincide with market declines.
+
+Two related studies confirm the pattern from different angles. \citet{bakshikapadia2003} show that delta-hedged long positions in index options earn negative returns on average, larger in magnitude when volatility is high, consistent with a negative market volatility risk premium. \citet{coval2001} find that index put options earn very negative average returns and that zero-beta straddles, which combine calls and puts so as to have no market exposure, lose on the order of three per cent per week, which the CAPM cannot explain. Option sellers earn these premia; option buyers pay them.
+
+Variance swaps are not traded on every asset, but their fair strike can be replicated. \citet{ddkz1999} show that a portfolio of out-of-the-money puts and calls across all strikes, each weighted in inverse proportion to the square of its strike, combined with a dynamic position in the underlying, pays the realised variance. The fair variance strike is therefore determined by the prices of options across strikes, and the variance risk premium can be measured from option prices and realised returns alone, which is the approach of \citet{carrwu2009}.
+
+\subsection{The nature of the premium}
+
+Selling options is selling insurance. The premium is earned steadily, but the losses arrive in market crashes and volatility spikes, when the investor's other assets also fall. A short variance swap position with vega notional $V$ pays $V/(2K_{\text{vol}})\cdot(K_{\text{vol}}^2 - \sigma^2_{\text{realised}})$ in variance points, so a rise in realised volatility from 15\% to 60\% produces a loss many times larger than the gain from a calm month. Problem Set 11 quantifies this asymmetry. Risk management of option-writing programmes therefore focuses on position size relative to capital, on stress scenarios rather than on volatility, and on the possibility of buying protection further out of the money to cap losses, at the cost of part of the premium.
+
+\section{Income strategies in a portfolio}
+
+Income strategies share a common risk profile: steady payments in normal times and losses concentrated in crises, when credit spreads widen, dividends are cut, volatility spikes and illiquid assets cannot be sold. In a low interest rate environment, investors who target a fixed level of income are pushed towards these strategies, a behaviour often described as ``reaching for yield''. A total-return perspective helps to avoid two mistakes: treating a high yield as a high expected return without accounting for expected losses, and adding several income strategies to a portfolio in the belief that they diversify each other, when they are exposed to the same crash risk. Week 12 shows how to combine strategies on the basis of their risk contributions rather than their stand-alone yields.
+
+The worked-examples notebook compares covered calls, put writing and the underlying index on simulated returns with a variance risk premium and occasional crashes, verifies put-call parity numerically, simulates a variance swap programme, and computes credit excess returns under a default model in which defaults cluster in recessions.
+
+\section{Summary}
+
+Income is not a separate source of return: by dividend irrelevance, total return is what matters, even though many investors behave as if dividends were a free income stream. Credit spreads exceed expected default losses by a wide margin, which offers a risk premium for bearing losses that cluster in recessions, together with spread risk and illiquidity. Covered calls and put writing are equivalent by put-call parity and earn the variance risk premium, the excess of implied over realised variance, at the cost of concave payoffs and crash exposure. All income strategies share this profile of steady gains and concentrated losses in bad times, so they should be evaluated on total return, sized by stress losses, and not assumed to diversify one another.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item Explain why a portfolio of high-yield bonds, a covered call fund and a put-writing fund may provide much less diversification than their pairwise correlations in calm periods suggest.
+\item Use the credit triangle to compare the spread of a bond with what expected default losses would justify. What explains the difference?
+\item An investor argues that selling one-month index puts is a good way to ``get paid for buying stocks cheaply''. Evaluate this argument using put-call parity and the evidence of \citet{coval2001}.
+\item Why is the variance risk premium likely to persist? Who are the natural buyers of index options?
+\item How would you size an option-writing programme so that it survives a crash comparable to the worst month in the historical record?
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet{carrwu2009}, \citet{coval2001} and \citet{egam2001} are the core readings; \citet{hartzmarksolomon2019} on dividends; \citet[chapters 9 and 13]{ang2014} on bonds, credit and illiquid assets.

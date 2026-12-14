@@ -1,0 +1,123 @@
+\section*{Learning objectives}
+
+After this week students should be able to (1) distinguish cross-sectional from time-series momentum and construct both; (2) implement volatility-scaled trend-following across futures markets; (3) relate trend-following profits to the autocorrelation of returns; (4) explain the convex, option-like payoff of trend-following and the crash risk of cross-sectional momentum; (5) evaluate behavioural and risk-based explanations of momentum; and (6) discuss the implementation of managed futures strategies.
+
+\section{Two forms of momentum}
+
+Momentum strategies buy assets that have risen and sell assets that have fallen. Two versions are distinguished by what they compare.
+
+\emph{Cross-sectional momentum} compares assets with each other. \citet{jt1993} sort US stocks on their returns over the previous three to twelve months and find that a portfolio long past winners and short past losers earned about one per cent per month over the subsequent holding periods of three to twelve months in their 1965--1989 sample. Standard implementations, such as the UMD factor used by \citet{carhart1997}, rank on returns from month $t-12$ to $t-2$ and skip the most recent month, because one-month returns tend to reverse. The strategy is market-neutral by construction in the sense that it holds as many winners as losers, but not necessarily beta-neutral.
+
+\emph{Time-series momentum} compares each asset with its own past. \citet{mop2012} show that the sign of an asset's excess return over the past twelve months predicts its return over the next month in each of 58 liquid futures and forward contracts covering equity indices, bonds, currencies and commodities. A time-series momentum strategy is long assets with positive past returns and short those with negative past returns, so its net exposure varies over time. It is the academic counterpart of the trend-following strategies run by managed futures funds, and \citet{hop2017} show that it delivered positive returns in each decade of a sample beginning in 1880.
+
+\section{Constructing a trend-following portfolio}
+
+\subsection{Volatility scaling}
+
+Futures markets differ greatly in volatility: a bond future may move 5\% per year and a natural gas future 50\%. Equal notional positions would make the portfolio a bet on the most volatile markets. \citet{mop2012} therefore scale each position to a constant ex ante volatility. With $\hat\sigma_{i,t}$ an estimate of the annualised volatility of asset $i$ made at time $t$, for instance from an exponentially weighted moving average of squared daily returns, the return of the time-series momentum position is
+\begin{equation}
+r^{\mathit{TSMOM}}_{i,t+1} = \operatorname{sign}\!\left(r_{i,t-11:t}\right)\cdot\frac{\sigma^*}{\hat\sigma_{i,t}}\cdot r_{i,t+1}, \label{eq:tsmom}
+\end{equation}
+where $r_{i,t-11:t}$ is the cumulative excess return over the past twelve months and $\sigma^*$ the target volatility per position. The portfolio averages these returns across assets. Because each position has roughly the same ex ante risk and trends in different markets are weakly correlated, the diversified portfolio has a substantially higher Sharpe ratio than the average single-market strategy.
+
+\subsection{Signals}
+
+The sign of the twelve-month return is one of many trend signals. Practitioners use moving-average crossovers, breakouts and combinations of several look-back horizons, often with continuous rather than binary positions. Most such signals can be written as weighted sums of past returns, $s_{i,t} = \sum_{k\ge0}c_k r_{i,t-k}$, with different weighting kernels. They are therefore highly correlated, and the choice of horizon matters more than the precise functional form. Combining short, medium and long horizons diversifies across the speed at which trends develop and reverse.
+
+\subsection{Moving averages as weighted sums of returns}
+
+The claim that most trend signals are weighted sums of past returns can be checked for the most common one, the moving-average crossover. Let $p_t$ be the log price and $\mathit{MA}_n(t) = n^{-1}\sum_{j=0}^{n-1}p_{t-j}$. Writing each past price as the current price minus the intervening returns, $p_{t-j} = p_t - \sum_{k=0}^{j-1}r_{t-k}$, gives
+\[
+p_t - \mathit{MA}_n(t) = \sum_{k=0}^{n-2}\frac{n-1-k}{n}\,r_{t-k},
+\]
+a weighted sum of the last $n-1$ returns with linearly declining weights. The crossover signal $\mathit{MA}_m(t) - \mathit{MA}_n(t)$ with $m < n$ is the difference of two such sums, which places tent-shaped weights on past returns: small weights on the most recent returns, larger weights at intermediate lags, and declining weights thereafter. Different signals therefore differ mainly in the horizon over which they average returns, and the twelve-month sign rule of \citet{mop2012} is a crude but robust member of the family.
+
+\section{Where do trend profits come from?}
+
+\subsection{Autocorrelation}
+
+Consider the simplest linear trend strategy, which holds a position equal to last period's return, $\pi_{t+1} = r_t\,r_{t+1}$. If returns have mean $\mu$, variance $\sigma^2$ and first-order autocorrelation $\rho$, the expected profit is
+\begin{equation}
+\E[\pi_{t+1}] = \Cov(r_t, r_{t+1}) + \mu^2 = \rho\sigma^2 + \mu^2. \label{eq:autocov}
+\end{equation}
+More generally, a linear signal $\sum_k c_k r_{t-k}$ earns $\sum_k c_k(\gamma_{k+1} + \mu^2)$, where $\gamma_k$ is the autocovariance at lag $k$. Trend-following therefore profits from positive autocorrelation at the horizons its signal uses and from persistent drift. Negative autocorrelation, as in short-term reversal, causes losses. The decomposition shows why the strategy is sensitive to its look-back horizon and why it can lose money for long periods in markets that move sideways or reverse frequently.
+
+\subsection{Economic explanations}
+
+Behavioural explanations attribute positive autocorrelation at horizons of months to an initial underreaction to news followed, sometimes, by delayed overreaction. Anchoring and conservatism slow the adjustment of beliefs; the disposition effect, which leads investors to sell winners too early and hold losers too long, slows the incorporation of news into prices. \citet{mop2012} find that time-series momentum partially reverses at horizons beyond one year, which is consistent with initial underreaction followed by overreaction. Other explanations emphasise the actions of economic agents who do not seek to maximise trading profits: central banks that smooth interest rate changes, hedgers who pay a premium to transfer price risk, and investors whose flows follow past performance.
+
+\subsection{An identity: trend-following is long long-horizon variance}
+
+A simple identity makes the option-like character of trend-following precise. Suppose a strategy holds, at the start of each period $t$ within a window of $T$ periods, a position equal to the cumulative return earned so far in the window, $s_t = \sum_{k<t}r_k$. Its total profit over the window is
+\begin{equation}
+\sum_{t=1}^{T}s_t r_t = \tfrac12\Big[\Big(\sum_{t=1}^{T}r_t\Big)^2 - \sum_{t=1}^{T}r_t^2\Big], \label{eq:trendidentity}
+\end{equation}
+which follows from expanding the square of the sum. The first term is the squared total move over the window; the second is the realised variance measured period by period. The strategy gains when the market makes a large cumulative move in either direction relative to its period-by-period volatility, and loses when prices oscillate without going anywhere. In other words, it is long variance measured over a long horizon and short variance measured over a short horizon. Positive autocorrelation makes long-horizon variance exceed the sum of short-horizon variances, which is exactly when the strategy profits, consistent with \eqref{eq:autocov}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Cumulative return over the window},ylabel={Profit of linear trend rule},
+  xmin=-0.5,xmax=0.5,ymin=-0.03,ymax=0.13,grid=both,legend pos=north east,legend style={font=\small},
+  yticklabel style={/pgf/number format/fixed},xticklabel style={/pgf/number format/fixed}]
+\addplot[thick,blue,domain=-0.5:0.5,samples=80] {0.5*(x^2 - 0.04)};
+\addlegendentry{Realised variance 0.04}
+\addplot[thick,red,dashed,domain=-0.5:0.5,samples=80] {0.5*(x^2 - 0.01)};
+\addlegendentry{Realised variance 0.01}
+\end{axis}
+\end{tikzpicture}
+\caption{Profit of the linear trend rule from equation \eqref{eq:trendidentity} as a function of the cumulative move over the window, for two levels of period-by-period realised variance. The payoff resembles that of a straddle: positive for large moves in either direction, negative in quiet, trendless markets, with the ``premium'' equal to half the realised variance.}
+\label{fig:trendsmile}
+\end{figure}
+
+\section{The payoff profile of trend-following}
+
+\subsection{Convexity and crisis performance}
+
+Trend-following has a distinctive relationship with the stock market. When equities fall persistently, as in 2008, trend strategies become short equities and long government bonds and profit from continued declines. When equities rise persistently, they are long. When markets move sideways or reverse sharply, they lose. Plotted against quarterly equity returns, trend returns form a ``smile'': positive in large up and large down markets, slightly negative in between. \citet{funghsieh2001} show that trend-follower returns resemble those of lookback straddles, options that pay the difference between the highest and lowest price over a period, and build factors from such straddles to explain hedge fund returns. The convexity is the mechanical consequence of increasing exposure in the direction of a sustained move, and it produces a positive coefficient on the squared market return in the \citet{treynormazuy1966} regression of Week 1.
+
+This ``crisis alpha'' is valuable for investors whose portfolios are dominated by equity risk. It is not guaranteed: crises that begin with a sudden crash after a calm rise, before any trend has been established, can hurt trend-followers, because their positions are still long. The protection is greatest in slow, prolonged bear markets.
+
+\begin{example}[Why trend-followers profited in a prolonged bear market]
+Suppose an equity index falls by 4\% in each of six consecutive months. A twelve-month time-series momentum rule that was long at the start may stay long for one or two months, losing on those, but once the twelve-month return turns negative it goes short and profits from each further decline. Government bond futures, which typically rally when equities fall persistently, generate a long position and further gains. By contrast, a single sudden fall of 25\% in one month, following a calm rise, finds the strategy still long equities and short bonds, and it loses. Whether trend-following hedges a crisis depends on whether the crisis unfolds over months or over days.
+\end{example}
+
+\subsection{Momentum crashes}
+
+Cross-sectional equity momentum behaves differently. \citet{danielmoskowitz2016} document that it experiences infrequent but severe crashes, typically when the market rebounds sharply after a prolonged decline, as in 1932 and in 2009. After a bear market, past losers are high-beta stocks that have fallen most, and the short side of the momentum portfolio is effectively short a call option on the market. When the market recovers, losers rebound violently and the strategy suffers large losses. Momentum crashes are partly forecastable from market conditions and from the strategy's own recent volatility, which motivates dynamic scaling.
+
+\subsection{Volatility management}
+
+Scaling a strategy inversely to its recent volatility targets a constant level of risk. \citet{moreiramuir2017} show that volatility-managed versions of the market and of several factors, including momentum, earn higher Sharpe ratios than their unmanaged counterparts, because volatility is persistent while expected returns do not rise proportionately in high-volatility periods. For momentum, volatility scaling reduces exposure ahead of many crash periods because momentum volatility tends to be high in panic states. Volatility scaling is also part of the construction \eqref{eq:tsmom}, so time-series momentum embeds a form of risk management by design.
+
+\subsection{Behavioural foundations in more detail}
+
+\citet{grinblatthan2005} formalise how the disposition effect generates momentum. Investors who are reluctant to realise losses and eager to realise gains create selling pressure on stocks that have risen and buying support for stocks that have fallen. Prices therefore adjust only partially to good and bad news, and the gap between price and fundamental value closes slowly as news continues to be incorporated. The model predicts that momentum should be stronger among stocks with large unrealised capital gains or losses for their holders, a prediction for which the authors find support. Similar mechanisms based on slow information diffusion, limited attention and herding apply to other asset classes and underpin the time-series momentum evidence of \citet{mop2012} and \citet{hop2017}.
+
+\section{Implementation}
+
+Trend-following is implemented almost entirely in futures and forwards. Futures provide cheap leverage, easy shorting and deep liquidity, and their returns are excess returns: collateral earns the risk-free rate separately. Positions must be rolled from expiring contracts to later ones, and the roll yield is part of the return, a link to the carry strategies of Week 10. Diversification across fifty or more markets is the most important driver of risk-adjusted returns. Transaction costs are low for liquid futures but rise with signal speed, and capacity is limited in smaller commodity markets. Managed futures funds charge fees that have historically been high relative to the returns of simple replicating strategies, which \citet{hop2017} and \citet[chapter 12]{pedersen2015} discuss.
+
+The worked-examples notebook simulates futures markets with trending and non-trending regimes, constructs a volatility-scaled time-series momentum portfolio, measures its Sharpe ratio and its smile against an equity index, and verifies the autocovariance decomposition \eqref{eq:autocov}.
+
+\subsection{Capacity, crowding and costs}
+
+Because trend-followers use similar signals, their positions are correlated, and their trades cluster when trends reverse. In large and liquid markets such as major equity index, bond and currency futures, this has limited effect on prices; in smaller commodity markets, it can raise transaction costs significantly. Slower signals trade less and therefore have more capacity, but they also react later to reversals. Managers address these trade-offs by blending horizons, trading over several days to reduce market impact and scaling positions by market liquidity as well as by volatility.
+
+\section{Summary}
+
+Momentum strategies buy recent winners and sell recent losers, either relative to other assets (cross-sectional) or relative to their own history (time-series). Time-series momentum, implemented with volatility-scaled futures positions across many markets, has delivered positive returns over more than a century of data and is the academic counterpart of managed futures. Its profits come from positive autocorrelation and drift, and an exact identity shows that a linear trend rule is long long-horizon variance and short short-horizon variance, which explains its straddle-like payoff and its tendency to perform well in prolonged crises. Cross-sectional equity momentum, by contrast, is exposed to severe crashes when markets rebound after declines. Volatility scaling improves the risk-adjusted returns of both, and diversification across markets and horizons is the main source of their robustness.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item Use equation \eqref{eq:trendidentity} to explain why a trend-following programme can lose money in a year in which the market is very volatile but ends roughly where it started.
+\item Why does volatility scaling make time-series momentum portfolios more diversified across asset classes?
+\item Explain the mechanism behind momentum crashes documented by \citet{danielmoskowitz2016}. Would you expect time-series momentum on equity indices to be exposed to the same mechanism?
+\item A pension fund considers allocating to managed futures as a crisis hedge. What evidence would you present on the benefits and limits of this hedge?
+\item Is momentum more plausibly explained by risk or by behaviour? Discuss with reference to the reversal of time-series momentum at long horizons.
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet{mop2012}, \citet{hop2017} and \citet{danielmoskowitz2016} are the core readings; \citet[chapter 12]{pedersen2015} on managed futures; \citet[chapter 7]{ang2014} on momentum as a factor.

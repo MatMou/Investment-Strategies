@@ -1,0 +1,103 @@
+\section*{Section A: The arithmetic of active management (10 marks)}
+
+\question{10}{In a stock market, 40\% of the market value is held by active investors and 60\% by passive investors. The market returns 7\% in a year. Passive investors pay 0.05\% in fees and negligible trading costs. Active investors pay 0.90\% in fees and incur 0.30\% in trading costs on average.}
+\begin{parts}
+\item Compute the average gross and net returns of active and passive investors. \marksof{3}
+\item Compute the aggregate cost of investment management as a fraction of total market value, in the spirit of French (2008). \marksof{2}
+\item Suppose a quarter of active money is managed by skilled investors who earn 2\% above the market before costs. Compute the gross and net returns of the remaining active money. \marksof{3}
+\item Give two reasons why the conclusion of Sharpe (1991) may fail to hold exactly in practice. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Passive gross $= \mathbf{7.00\%}$, net $= \mathbf{6.95\%}$. By the arithmetic, active gross $= \mathbf{7.00\%}$, active net $= 7.00 - 0.90 - 0.30 = \mathbf{5.80\%}$.
+
+(b) $0.4 \times 1.20\% + 0.6 \times 0.05\% = \mathbf{0.51\%}$ of market value per year.
+
+(c) Active money as a whole must earn 7\% gross. With $R_{\text{rest}}$ the gross return of the remaining three quarters, $0.25 \times 9\% + 0.75 R_{\text{rest}} = 7\%$, so $R_{\text{rest}} = \mathbf{6.33\%}$ gross and $\mathbf{5.13\%}$ net.
+
+(d) Any two of: passive investors must trade at index changes and new issues, possibly at unfavourable prices; ``active'' investors include non-professionals, so professionals as a group can outperform at their expense; the defined market may not include all assets held by the investors considered; securities lending income or fee differences.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 2 for the gross and 1 for the net return, (d) 1 per reason.}
+
+\section*{Section B: Fees and long horizons (8 marks)}
+
+\question{8}{An investor places \texteuro100{,}000 for 30 years in a portfolio with a gross return of 6\% per year.}
+\begin{parts}
+\item Compute terminal wealth with an annual fee of 0.10\% and with an annual fee of 1.00\%. \marksof{3}
+\item What fraction of the terminal wealth of the low-fee investment does the high-fee investor give up? \marksof{2}
+\item The high-fee fund claims an expected gross alpha of 0.5\% per year. Using Section 3 of the notes, discuss whether this claim changes the comparison. \marksof{3}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) $100{,}000 \times 1.059^{30} = $ \textbf{\texteuro558{,}314}. $100{,}000 \times 1.05^{30} = $ \textbf{\texteuro432{,}194}.
+
+(b) $1 - 432{,}194/558{,}314 = \mathbf{22.6\%}$, or \texteuro126{,}120.
+
+(c) Even if believed, an alpha of 0.5\% offsets only part of the 0.9\% fee gap, so the high-fee fund still loses in expectation (net return 5.5\% versus 5.9\%). Moreover, the evidence of Carhart (1997) and Fama and French (2010) gives little reason to expect persistent net alpha, and Berk and Green (2004) predict that any skill is captured by fees and fund growth. A credible answer notes that the claim cannot be verified with a short track record, linking to the Week 1 result that decades of data are needed.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 1 for the arithmetic and 2 for the discussion.}
+
+\section*{Section C: Tracking error (12 marks)}
+
+\question{12}{A benchmark contains three stocks with weights $\bm b = (0.5, 0.3, 0.2)'$ and covariance matrix of annual returns
+\[
+\bm\Sigma = \begin{pmatrix} 0.0400 & 0.0120 & 0.0100\\ 0.0120 & 0.0625 & 0.0150\\ 0.0100 & 0.0150 & 0.0900 \end{pmatrix}.
+\]
+An index fund wishes to hold only stocks 1 and 2.}
+\begin{parts}
+\item The fund holds $\bm w = (0.6, 0.4, 0)'$, which scales up the benchmark weights of the two stocks it holds. Compute its tracking error. \marksof{4}
+\item Let the fund hold $(x, 1-x, 0)'$. Write the active weights as $\bm d_0 + x\bm v$ and derive the value of $x$ that minimises tracking error. Compute it and the minimum tracking error. \marksof{6}
+\item Explain why the optimal weight on stock 1 exceeds the proportional weight of 0.6. \marksof{2}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) Active weights $\bm a = (0.1, 0.1, -0.2)'$. Then $\bm a'\bm\Sigma\bm a = 0.003865$, so $\mathit{TE} = \mathbf{6.22\%}$.
+
+(b) $\bm a(x) = (x - 0.5,\; 0.7 - x,\; -0.2)' = \bm d_0 + x\bm v$ with $\bm d_0 = (-0.5, 0.7, -0.2)'$ and $\bm v = (1, -1, 0)'$. Minimising $(\bm d_0 + x\bm v)'\bm\Sigma(\bm d_0 + x\bm v)$ gives the first-order condition $2\bm v'\bm\Sigma\bm d_0 + 2x\bm v'\bm\Sigma\bm v = 0$, so
+\[
+x^* = -\frac{\bm v'\bm\Sigma\bm d_0}{\bm v'\bm\Sigma\bm v} = -\frac{-0.04835}{0.0785} = \mathbf{0.616}.
+\]
+The minimum tracking error is $\mathbf{6.20\%}$.
+
+(c) The omitted stock 3 must be proxied by stocks 1 and 2. Stock 1 has a lower variance than stock 2 (0.040 against 0.0625), while the ratios of their covariances with stock 3 to their own variances are almost equal (0.25 and 0.24). The tracking-error-minimising proxy therefore tilts towards the less volatile stock 1. The gain is small here because stock 3 has large idiosyncratic risk that no combination of the other two stocks can replicate, so most of the tracking error is unavoidable without holding stock 3.
+
+\textit{Marking:} (a) 2 for active weights and 2 for the tracking error, (b) 2 for the set-up, 2 for the derivation, 2 for the numbers, (c) 2.}
+
+\section*{Section D: Luck versus skill (12 marks)}
+
+\question{12}{A database contains 1{,}000 equity managers with ten-year track records. Assume that 970 have no skill (true information ratio 0) and 30 have true information ratio 0.5. Use a one-sided test of zero alpha at critical value $t = 2$ and approximate the $t$-statistic of a manager with information ratio $\IR$ over $T$ years as normal with mean $\IR\sqrt{T}$ and unit variance.}
+\begin{parts}
+\item How many unskilled managers are expected to pass the test? \marksof{3}
+\item What is the probability that a skilled manager passes, and how many skilled managers are expected to pass? \marksof{4}
+\item What fraction of managers who pass are genuinely skilled? \marksof{2}
+\item Relate your answer to the bootstrap method of Fama and French (2010). \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $P(Z > 2) = 0.02275$, so $970 \times 0.02275 = \mathbf{22.1}$ unskilled managers pass. (Across all 1{,}000 managers under the null, 22.75.)
+
+(b) Mean $t = 0.5\sqrt{10} = 1.581$, so $P(Z > 2 - 1.581) = P(Z > 0.419) = \mathbf{0.338}$, and $30 \times 0.338 = \mathbf{10.1}$ skilled managers pass.
+
+(c) $10.1/(10.1 + 22.1) = \mathbf{31\%}$. Roughly two out of three ``significant'' managers are lucky.
+
+(d) Fama and French (2010) do not assume a prior share of skilled managers. They resample fund returns after setting each fund's alpha to zero, which produces the cross-sectional distribution of $t$-statistics expected under luck alone, and compare it with the actual distribution. If the actual right tail is no fatter than the simulated one, as they find for net returns, the observed winners are consistent with luck. The calculation above shows why: a small population of genuinely skilled managers is hard to distinguish from the lucky tail of a large population of unskilled ones.
+
+\textit{Marking:} (a) 3, (b) 2 for the probability and 2 for the count, (c) 2, (d) 3.}
+
+\section*{Section E: Index reconstitution (8 marks)}
+
+\question{8}{A stock is announced as an addition to a broad index when its price is 50. Its price rises to 53 at the close of the effective date, when index funds buy, and falls to 51 one month later. In the index the stock has a weight of 0.2\%.}
+\begin{parts}
+\item Compute the return of the stock from the effective-date close to one month later. \marksof{2}
+\item Compute the contribution of this addition to the index return over that month, in basis points. \marksof{2}
+\item Explain why this cost does not appear in the index fund's tracking error, and how a fund manager could reduce it. \marksof{4}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) $51/53 - 1 = \mathbf{-3.77\%}$.
+
+(b) $0.002 \times (-0.0377) = -0.0000755$, or $\mathbf{-0.75}$ basis points. Over many additions per year, such amounts accumulate to a material cost for index investors (Petajisto, 2011).
+
+(c) The index provider computes the index as if it bought the stock at the effective-date close, at 53. An index fund that buys at that close matches the index exactly, so its tracking error is zero even though both the fund and the index paid a temporarily inflated price. The cost is relative to a hypothetical investor who bought earlier or later. A fund manager can reduce it by spreading purchases around the effective date or trading in advance, accepting a small, temporary tracking error in exchange for better prices, or by choosing a benchmark whose reconstitution rules are less predictable.
+
+\textit{Marking:} (a) 2, (b) 2, (c) 2 for the explanation and 2 for the remedy.}

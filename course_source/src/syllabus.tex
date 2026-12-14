@@ -1,0 +1,68 @@
+\section{Course description}
+
+This course studies the main families of investment strategies used by asset managers and hedge funds: passive indexing, fundamental active investing, systematic factor investing, trend-following, relative value and arbitrage, event-driven investing, global macro, income and yield strategies, and the strategic and tactical allocation of capital across them. Each family is analysed through the same three questions. What risk does the strategy bear or what error does it exploit? Who is on the other side of the trade? What does the payoff look like, particularly in crises? The course combines theory, empirical evidence from the academic literature and hands-on implementation in Python with simulated data whose true parameters are known, so that students can see exactly how estimation error, transaction costs and tail risk affect measured performance.
+
+\section{Prerequisites}
+
+Students should be familiar with portfolio theory and the CAPM at the level of a first graduate course in finance, linear regression and hypothesis testing, basic probability (normal and lognormal distributions, conditional expectations), elementary option pricing, and introductory Python (numpy, pandas and matplotlib). Week 1 reviews the essential results.
+
+\section{Learning outcomes}
+
+On completing the course, students will be able to (1) explain the economic sources of return of each strategy family and distinguish risk premia, mispricing and liquidity provision; (2) construct and backtest each strategy in Python, including volatility scaling, hedging and transaction costs; (3) evaluate performance with appropriate statistical tools, accounting for multiple testing, autocorrelation and non-linear payoffs; (4) analyse the risks of leverage, funding and crowding that link apparently different strategies; and (5) combine strategies into a portfolio using shrinkage, Black--Litterman and risk budgeting methods.
+
+\section{Format and materials}
+
+Each week consists of a three-hour lecture and a ninety-minute computer laboratory. Every week has four documents: \emph{lecture notes} (read before the lecture), a \emph{problem set} (due before the following lecture), an \emph{answer set} with a marking scheme (released after the deadline), and a \emph{worked-examples notebook} (used in the laboratory). The notebooks rely exclusively on simulated data, so they run offline and give results that can be compared with known true values; each ends with exercises that extend the analysis.
+
+\textbf{Core texts.} \citet{pedersen2015} for the practice of each strategy family and \citet{ang2014} for the factor-based view of asset management. \textbf{Supplementary texts.} \citet{ilmanen2011} on expected returns across asset classes and styles; \citet{grinoldkahn2000} on active portfolio management; \citet{campbellviceira2002} on long-horizon allocation; \citet{damodaran2012} on valuation; and \citet{grahamdodd1934} for the historical foundations of security analysis. Weekly journal articles are listed in the schedule below and in the reference list of each set of lecture notes.
+
+\textbf{Software.} Python 3.10 or later with numpy, pandas, matplotlib, scipy, statsmodels and Jupyter. A \texttt{requirements.txt} file is provided with the course materials.
+
+\section{Assessment}
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.5cm}p{1.8cm}p{8.2cm}@{}}
+\toprule
+Component & Weight & Description \\
+\midrule
+Weekly problem sets & 30\% & Twelve sets of 50 marks; the best ten count. Submitted individually. \\
+Strategy replication project & 25\% & Groups of three replicate and extend one published strategy with real data, and present a 15-page report and a notebook in Week 13. \\
+Final examination & 45\% & Three hours, closed book, calculator permitted; covers all twelve weeks. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The replication project asks each group to choose one strategy studied in the course, obtain public data (for example from a factor data library, a central bank database or exchange settlement prices), implement the strategy as described in the original article, reproduce its main table, and extend the analysis in one direction of the group's choice: a later sample, another market, realistic transaction costs, or a risk analysis of the kind developed in Weeks 7 to 11. A one-page proposal is due in Week 5 and a progress note in Week 9.
+
+\section{Policies}
+
+Problem sets submitted after the deadline receive no credit, since answer sets are released immediately afterwards; the best-ten rule accommodates occasional absences. Students may discuss problem sets with each other but must write up their own answers and code. All sources, including software tools used to generate text or code, must be acknowledged in submitted work. Reported results in the replication project must be reproducible from the submitted notebook.
+
+\section{A note on the strategy taxonomy}
+
+The course follows a widely used grouping of strategies by how they seek returns. The families overlap in practice: many funds combine several of them, and the boundaries between factor investing, relative value and absolute return products have narrowed. The claim that the asset allocation decision explains most of a portfolio's return variation is examined in Week 12 against its primary sources, \citet{bhb1986} and \citet{ibbotsonkaplan2000}, which show that the answer depends on whether one asks about variation over time, variation across funds, or the level of returns.
+
+\section{Weekly schedule}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.7cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+Week & Topic & Core readings & Notebook focus \\
+\midrule
+1 & Foundations: returns, risk premia and performance measurement & \citet{sharpe1964}; \citet{jensen1968}; \citet{lo2002}; \citet{grossmanstiglitz1980} & Sharpe ratio inference, timing regressions \\
+2 & Passive investing and the arithmetic of active management & \citet{sharpe1991}; \citet{french2008}; \citet{berkgreen2004}; \citet{petajisto2011} & Index replication, luck versus skill \\
+3 & Fundamental active I: valuation, value and growth & \citet{ohlson1995}; \citet{campbellshiller1988}; \citet{lsv1994}; \citet{piotroski2000} & DDM, DCF and residual income; extrapolation \\
+4 & Fundamental active II: the theory of active management & \citet{treynorblack1973}; \citet{grinold1989}; \citet{clarke2002} & Fundamental law, transfer coefficient \\
+5 & Systematic factor strategies & \citet{famafrench1993,famafrench2015}; \citet{famamacbeth1973}; \citet{hlz2016} & Sorts, GRS, Fama--MacBeth, factor mining \\
+6 & Trend-following and momentum & \citet{jt1993}; \citet{mop2012}; \citet{danielmoskowitz2016} & Volatility-scaled TSMOM, convexity \\
+7 & Relative value I: pairs trading and statistical arbitrage & \citet{ggr2006}; \citet{avellanedalee2010}; \citet{shleifervishny1997} & Cointegration, OU half-lives \\
+8 & Relative value II: fixed-income and convertible arbitrage & \citet{dly2007}; \citet{brunnermeierpedersen2009}; \citet{mitchellpulvino2012}; \citet{glm2004} & PCA butterflies, spirals, gamma P\&L \\
+9 & Event-driven strategies & \citet{mitchellpulvino2001}; \citet{mackinlay1997}; \citet{merton1974} & Merger arbitrage, event studies, Merton model \\
+10 & Global macro: carry, rates and currencies & \citet{fama1984}; \citet{lrv2011}; \citet{kmpv2018}; \citet{bnp2009} & Carry factors and crashes, roll-down \\
+11 & Income and yield strategies & \citet{egam2001}; \citet{carrwu2009}; \citet{coval2001}; \citet{hartzmarksolomon2019} & Covered calls, variance swaps, credit \\
+12 & Strategic and tactical asset allocation & \citet{bhb1986}; \citet{ibbotsonkaplan2000}; \citet{blacklitterman1992}; \citet{afp2012} & Shrinkage, Black--Litterman, risk parity \\
+13 & Project presentations and review & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+

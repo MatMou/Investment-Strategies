@@ -1,0 +1,98 @@
+\section*{Section A: Ornstein--Uhlenbeck parameters (12 marks)}
+
+\question{12}{The daily spread between two log prices is regressed on its lagged value, giving $s_{t+1} = 0.02 + 0.95\,s_t + e_{t+1}$ with $\sigma(e) = 0.10$.}
+\begin{parts}
+\item Compute the long-run mean $\theta$, the speed of mean reversion $\kappa$ (per day) and the half-life in days. \marksof{4}
+\item Compute the stationary standard deviation of the spread and the entry thresholds at $z = \pm 2$. \marksof{3}
+\item The spread is at the upper threshold today. What is its expected value tomorrow, and the expected remaining deviation from $\theta$ after ten trading days? \marksof{3}
+\item Explain why parameters estimated on the same sample used to select the pair overstate mean reversion. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $\theta = 0.02/(1 - 0.95) = \mathbf{0.40}$. $\kappa = -\ln 0.95 = \mathbf{0.0513}$ per day. Half-life $= \ln 2/0.0513 = \mathbf{13.5}$ days.
+
+(b) $\sigma_s = 0.10/\sqrt{1 - 0.95^2} = \mathbf{0.320}$. Thresholds: $0.40 \pm 2 \times 0.320$, that is $\mathbf{1.041}$ and $\mathbf{-0.241}$.
+
+(c) $\E[s_{t+1}] = 0.02 + 0.95 \times 1.041 = \mathbf{1.008}$, an expected decline of $0.032$. The deviation of $0.641$ decays by the factor $0.95^{10} = 0.599$, leaving $\mathbf{0.383}$.
+
+(d) Among many candidate pairs, those selected appear most mean-reverting partly by chance. The estimated $b$ for selected pairs is biased downwards (stronger mean reversion), so half-lives and expected profits computed in-sample are too optimistic. Parameters should be re-estimated on a later sample or shrunk.
+
+\textit{Marking:} (a) 4, (b) 3, (c) 2 for tomorrow and 1 for ten days, (d) 2.}
+
+\section*{Section B: Cointegration (10 marks)}
+
+\question{10}{Regressing the log price of stock $Y$ on that of stock $X$ over two years of daily data gives a slope of 1.25. An augmented Dickey--Fuller test on the residuals gives a statistic of $-3.10$. The Engle--Granger critical values for two variables are $-3.90$ (1\%), $-3.34$ (5\%) and $-3.04$ (10\%); the ordinary Dickey--Fuller 5\% critical value is $-2.86$.}
+\begin{parts}
+\item State the null hypothesis and your conclusion at the 5\% and 10\% levels. \marksof{3}
+\item Explain why the ordinary Dickey--Fuller critical value would be inappropriate. \marksof{3}
+\item $Y$ trades at 50 and $X$ at 40. Construct a position that is long 1{,}000 shares of $Y$ and hedged according to the regression, and check whether it is neutral in monetary amounts. \marksof{2}
+\item Name two events that could break the cointegrating relation. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) The null is \emph{no cointegration} (the residuals have a unit root). Since $-3.10 > -3.34$, the null is \textbf{not rejected at 5\%}; since $-3.10 < -3.04$, it is \textbf{rejected at 10\%}. The evidence of cointegration is weak.
+
+(b) The residuals come from a regression that chooses the slope to minimise their variance, which makes them look more stationary than a randomly chosen combination. Under the null, the test statistic is therefore shifted to the left, and the ordinary critical value of $-2.86$ would reject too often.
+
+(c) Short $1.25 \times 1{,}000 = 1{,}250$ shares of $X$. Monetary amounts: long $1{,}000 \times 50 = 50{,}000$, short $1{,}250 \times 40 = 50{,}000$, so the position is \textbf{dollar-neutral} at these prices (the log-price hedge ratio coincides with the dollar ratio here only because of the chosen prices).
+
+(d) Any two of: a merger or acquisition involving one firm; a change in business model, product or regulation affecting one firm; a credit event or financial distress; an index inclusion or exclusion; a change in the capital structure.
+
+\textit{Marking:} (a) 1 for the null, 2 for the conclusions, (b) 3, (c) 2, (d) 2.}
+
+\section*{Section C: The distance method (10 marks)}
+
+\question{10}{In the formation period of a Gatev, Goetzmann and Rouwenhorst (2006) strategy, the difference between the normalised prices of stocks A and B had a standard deviation of 0.05. On day $d$ of the trading period, A's normalised price is 1.18 and B's is 1.07.}
+\begin{parts}
+\item Should a position be opened? If so, describe it for a commitment of \texteuro1 to each leg. \marksof{3}
+\item Over the following weeks A falls by 3\% and B rises by 2\%, at which point the prices cross. Compute the profit. \marksof{3}
+\item Alternatively, A rises by 4\% and B is unchanged, and the trading period ends. Compute the profit. \marksof{2}
+\item Why do the authors find that pairs within the same industry perform better? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) The difference is $0.11 = 2.2$ standard deviations $> 2$, so a position is opened: \textbf{short \texteuro1 of A} (relatively expensive) and \textbf{long \texteuro1 of B}.
+
+(b) Short A gains $0.03$; long B gains $0.02$; profit $= \mathbf{\texteuro0.05}$ per pair.
+
+(c) Short A loses $0.04$; long B earns $0$; profit $= \mathbf{-\texteuro0.04}$.
+
+(d) Stocks in the same industry share exposures to the same demand, cost and regulatory shocks, so their relative price is more likely to reflect temporary noise than a change in relative fundamentals. Their spread is therefore more reliably mean-reverting.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 2, (d) 2.}
+
+\section*{Section D: The limits of arbitrage (10 marks)}
+
+\question{10}{An arbitrage fund has capital of 100 and holds convergence positions with a gross value of 500. Its prime broker allows a maximum gross exposure of five times capital. The spreads move against the fund, producing a loss of 4\% of gross exposure. Investors then withdraw 30\% of the remaining capital.}
+\begin{parts}
+\item Compute the fund's capital after the loss and after the withdrawals. \marksof{3}
+\item Compute the maximum gross exposure the fund may now hold and the amount of positions it must sell. \marksof{3}
+\item Using Shleifer and Vishny (1997), explain why these sales are likely to widen the spreads further and why the fund is forced to sell when expected returns are highest. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Loss $= 0.04 \times 500 = 20$, so capital $= \mathbf{80}$. After withdrawals: $0.7 \times 80 = \mathbf{56}$.
+
+(b) Maximum gross $= 5 \times 56 = \mathbf{280}$. The fund must sell $500 - 280 = \mathbf{220}$, which is 44\% of its positions.
+
+(c) Investors evaluate the manager by past returns and interpret losses as evidence of poor skill, so they withdraw capital after losses (performance-based arbitrage). The wider spread has raised expected returns, yet the fund must reduce its positions. Other arbitrageurs holding similar positions face the same constraints, so their simultaneous selling pushes prices further from fundamental value, generating more losses and further withdrawals. Arbitrage capital is thus withdrawn when it is most needed, and mispricing can persist or deepen.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 4.}
+
+\section*{Section E: Statistical arbitrage and breadth (8 marks)}
+
+\question{8}{A statistical arbitrage strategy trades residual mean reversion in 500 stocks. Each daily forecast has an information coefficient of 0.03, and positions are held for about five trading days.}
+\begin{parts}
+\item Compute the information ratio implied by the fundamental law if every stock-day were an independent bet, and if bets are independent only once per holding period (252 trading days per year). \marksof{3}
+\item With a transfer coefficient of 0.3, what does the second figure become? \marksof{1}
+\item Explain why realised information ratios of statistical arbitrage are much lower than these figures. \marksof{4}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) Daily independence: $0.03\sqrt{500 \times 252} = \mathbf{10.6}$. Independence once per holding period: $0.03\sqrt{500 \times 252/5} = \mathbf{4.76}$.
+
+(b) $0.3 \times 4.76 = \mathbf{1.43}$.
+
+(c) Transaction costs are large relative to the expected profit per trade and rise with turnover; the residuals of different stocks are correlated, because factor models do not remove all common variation, which reduces effective breadth further; the IC is estimated with error and varies over time; capacity constraints and competition from other arbitrageurs reduce the IC; and constraints such as short-sale costs reduce the transfer coefficient.
+
+\textit{Marking:} (a) 3, (b) 1, (c) 4 (one per well-explained reason, up to four).}

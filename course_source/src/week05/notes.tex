@@ -1,0 +1,140 @@
+\section*{Learning objectives}
+
+After this week students should be able to (1) explain why factor premia can be interpreted as compensation for bearing risk in bad times; (2) construct characteristic-sorted and long-short factor portfolios; (3) estimate and interpret time-series factor regressions and Fama--MacBeth cross-sectional regressions; (4) describe the main equity factors (market, size, value, momentum, profitability, investment and low risk) and the evidence for them; (5) assess factor discoveries in the light of multiple testing and post-publication decay; and (6) discuss the implementation of factor strategies, including smart beta products and multi-factor combinations.
+
+\section{From anomalies to factors}
+
+Weeks 3 and 4 treated mispricing as something identified security by security. Systematic factor strategies instead hold diversified portfolios built by rules from characteristics such as valuation ratios, past returns or profitability. \citet{ang2014} frames the resulting returns as factor premia: rewards for exposures that perform badly in bad times, when investors' marginal utility is high. In this view a factor is to a portfolio what a nutrient is to food. Assets are bundles of factor exposures, and what matters for the investor is the exposure to the underlying factors rather than the label of the asset.
+
+Factors fall into two groups. \emph{Macroeconomic factors}, such as economic growth, inflation and volatility, drive the returns of all assets. \emph{Investment-style factors}, such as value and momentum, are constructed from security characteristics and can be traded directly. This week focuses on the second group within equities; Weeks 6 and 10 extend the same styles to other asset classes.
+
+The distinction between risk premia and mispricing introduced in Week 1 matters greatly here. If a factor premium compensates for risk, it should persist and the investor should hold it only if the risk suits him or her. If it reflects mispricing, it may decline as capital flows in. Both interpretations lead to the same portfolio construction, but they imply different expectations about future returns and different investors who should bear the strategy.
+
+\subsection{Why bad-times risk is priced}
+
+The idea that factor premia reward exposure to bad times can be stated precisely. In any arbitrage-free market there is a stochastic discount factor $m_{t+1}$, a random variable that is high in states in which investors value an extra unit of wealth most, such that every excess return satisfies $\E[m_{t+1}R^e_{t+1}] = 0$. Rearranging,
+\begin{equation}
+\E[R^e_{t+1}] = -\frac{\Cov(m_{t+1}, R^e_{t+1})}{\E[m_{t+1}]}. \label{eq:sdf}
+\end{equation}
+An asset that pays off poorly when $m$ is high, that is in bad times, has a negative covariance with $m$ and must offer a positive expected excess return. The CAPM is the special case in which $m$ is a linear function of the market return. Multifactor models arise when bad times are defined by several variables, such as recessions, financial distress or high volatility. Under this interpretation the question for each factor is which bad times it is exposed to: value to economic downturns and distress, momentum to sharp market reversals, low risk to funding constraints.
+
+\section{Constructing factor portfolios}
+
+\subsection{Characteristic sorts}
+
+The basic tool is the portfolio sort. At each rebalancing date, stocks are ranked on a characteristic, grouped into quantiles, and held in value-weighted or equal-weighted portfolios until the next date. The difference between the extreme portfolios is a zero-cost long-short return. Sorting averages away idiosyncratic noise and requires no assumption about the functional form linking the characteristic to expected returns.
+
+\citet{famafrench1993} construct their size and value factors with a double sort. Stocks are split at the median market capitalisation into small and big, and independently at the 30th and 70th percentiles of book-to-market into growth, neutral and value. This yields six value-weighted portfolios. The value factor HML (high minus low) is the average return of the two value portfolios minus the average of the two growth portfolios; the size factor SMB (small minus big) is the average of the three small portfolios minus the average of the three big ones. Averaging over the other dimension makes each factor approximately neutral to the other characteristic, and value weighting limits the influence of tiny stocks.
+
+\subsection{Practical construction choices}
+
+Seemingly technical choices affect factor returns substantially. Fama and French use NYSE breakpoints so that the many small stocks listed on other exchanges do not determine the size and value cut-offs; they form portfolios at the end of June each year using accounting data for the fiscal year ending in the previous calendar year, which ensures that the data were public at the time of portfolio formation; and they value-weight returns within portfolios. Alternative choices, such as monthly rebalancing with the most recent price, equal weighting, or industry neutralisation, change the premia, the turnover and the correlation with other factors. A factor is therefore a portfolio construction rule as much as an economic concept, and comparisons across studies and products should check that the rules are comparable.
+
+\subsection{The main equity factors}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{2.6cm}p{5.4cm}p{6.2cm}@{}}
+\toprule
+Factor & Construction & Principal references \\
+\midrule
+Market & Value-weighted market minus risk-free rate & \citet{sharpe1964} \\
+Size (SMB) & Small minus big market capitalisation & \citet{famafrench1993} \\
+Value (HML) & High minus low book-to-market & \citet{famafrench1992,famafrench1993} \\
+Momentum (UMD) & Past 12-month winners minus losers, skipping the most recent month & \citet{jt1993}, \citet{carhart1997} \\
+Profitability (RMW) & Robust minus weak operating profitability & \citet{novymarx2013}, \citet{famafrench2015} \\
+Investment (CMA) & Conservative minus aggressive asset growth & \citet{famafrench2015} \\
+Low risk (BAB) & Leveraged low-beta minus deleveraged high-beta & \citet{black1972}, \citet{frazzinipedersen2014} \\
+\bottomrule
+\end{tabular}
+\caption{Main equity factors. Momentum is treated in detail in Week 6.}
+\end{table}
+
+\citet{famafrench2015} add profitability and investment to the three-factor model, motivated by the residual income identity of Week 3: holding price-to-book constant, firms with higher expected profitability and lower expected investment should have higher expected returns. \citet{novymarx2013} shows that gross profitability predicts returns about as strongly as book-to-market and is negatively correlated with value, so combining the two improves both. The low-risk factor rests on a different mechanism. \citet{black1972} argues that investors who cannot borrow tilt towards high-beta stocks to obtain more risk, which flattens the security market line. \citet{frazzinipedersen2014} build a betting-against-beta factor that holds leveraged low-beta assets against deleveraged high-beta assets and find positive average returns in many asset classes.
+
+\subsection{The low-risk anomaly}
+
+The low-risk factor deserves special attention because it contradicts the most basic prediction of the CAPM. Stocks with low beta or low volatility have earned risk-adjusted returns well above those of high-risk stocks, and the security market line has been much flatter than the CAPM predicts. Two explanations are prominent. The leverage-constraint explanation of \citet{black1972} and \citet{frazzinipedersen2014} holds that investors who cannot borrow buy high-beta stocks to obtain risk. \citet{bbw2011} emphasise benchmarking: institutional managers evaluated against capitalisation-weighted benchmarks with tracking error limits have little incentive to overweight low-beta stocks, whose expected outperformance comes with tracking error, so the anomaly is not arbitraged away. Both explanations imply that the premium is related to the structure of the investment industry rather than to fundamental risk.
+
+\section{Testing factor models}
+
+\subsection{Time-series regressions}
+
+For traded factors, the natural test regresses the excess return of a test asset or a strategy on the factor returns,
+\begin{equation}
+R^e_{i,t} = \alpha_i + \bm\beta_i'\bm f_t + \varepsilon_{i,t}. \label{eq:ts}
+\end{equation}
+If the factors price the asset, $\alpha_i = 0$, and the expected excess return is $\E[R^e_i] = \bm\beta_i'\E[\bm f]$, so the loadings decompose average return into factor contributions. A manager's alpha relative to a multi-factor model measures performance that is not explained by cheap, mechanical factor exposures. For a set of $N$ test assets, \citet{grs1989} provide an $F$-test of the joint hypothesis that all alphas are zero, which is equivalent to testing whether the factors span the tangency portfolio of the test assets and factors combined.
+
+\subsection{Cross-sectional regressions}
+
+When characteristics or non-traded factors are the object of interest, \citet{famamacbeth1973} regressions are used. In each period $t$, the cross-section of returns is regressed on characteristics or estimated betas,
+\begin{equation}
+R_{i,t} = \lambda_{0,t} + \bm\lambda_t'\bm x_{i,t-1} + u_{i,t}, \label{eq:fm}
+\end{equation}
+and the time series of slope estimates $\hat{\bm\lambda}_t$ is averaged. The standard error of the average is the time-series standard deviation of $\hat{\bm\lambda}_t$ divided by $\sqrt T$, which accounts for cross-sectional correlation in the residuals automatically. Each slope $\hat\lambda_t$ is itself the return on a portfolio, so a Fama--MacBeth slope is the average return of a characteristic-mimicking portfolio, which links the regression to the portfolio sorts above.
+
+\begin{example}[Decomposing expected return with five factors]
+A smart beta fund has loadings of 0.95 on the market, $-0.10$ on SMB, 0.40 on HML, 0.30 on RMW and 0.20 on CMA, and a zero alpha. If the annual premia are 6\% for the market, 2\% for SMB, 3\% for HML, 3\% for RMW and 2.5\% for CMA, the fund's expected excess return is $5.7\% - 0.2\% + 1.2\% + 0.9\% + 0.5\% = 8.1\%$, of which 2.4 percentage points come from factor tilts. An investor who could obtain these tilts from cheap factor products should compare the fund's fee with their cost, not with that of a pure market index.
+\end{example}
+
+\subsection{Characteristics or covariances?}
+
+If factor premia are risk premia, expected returns should be related to a stock's \emph{covariance} with the factor, its loading, rather than to its \emph{characteristic}. \citet{danieltitman1997} test this by sorting stocks first on characteristics and then, within characteristic groups, on factor loadings. They find that, holding the characteristic constant, stocks with higher loadings on the value factor do not earn higher returns, which they interpret as evidence that characteristics rather than covariances drive returns, consistent with mispricing. Later work has qualified the conclusion, and the issue remains a central open question in the interpretation of factor premia.
+
+\section{Multiple testing and post-publication decay}
+
+Hundreds of variables have been proposed as predictors of the cross-section of stock returns. If researchers test many candidates and publish those with $t > 2$, many published factors are false discoveries. \citet{hlz2016} model this selection explicitly and argue that a new factor should clear a $t$-statistic of about 3 to be considered significant, with higher thresholds for factors lacking theoretical motivation. Two classical corrections help to understand the problem. With $M$ independent tests at level $a$, the expected number of false positives under the null is $Ma$. The Bonferroni correction controls the probability of any false positive by testing each hypothesis at level $a/M$.
+
+\citet{mcleanpontiff2016} provide out-of-sample evidence. They study 97 predictors and find that returns are lower after the end of the original sample period and lower still after publication. The decline after the sample period but before publication is consistent with some in-sample overfitting; the further decline after publication is consistent with investors trading on published results and partly arbitraging away mispricing. A factor investor should therefore expect future premia to be lower than historical backtests suggest.
+
+\section{Implementation}
+
+\subsection{Long-short factors and long-only tilts}
+
+Academic factors are long-short portfolios rebalanced monthly or annually, often with equal attention to small and large stocks. Practical implementations differ in four ways. Many investors cannot short, so they hold long-only portfolios tilted towards factors, which captures only part of the premium, in line with the transfer coefficient of Week 4. Small stocks are expensive to trade, so investable factors concentrate on liquid stocks, where some premia are weaker. Trading costs scale with turnover, which is low for value and high for momentum. And capacity is limited: the more capital follows a factor, the higher the price impact of rebalancing.
+
+\subsection{Smart beta}
+
+Smart beta products package factor tilts in index form: value, momentum, quality, low-volatility and multi-factor indices, and the fundamental indices of Week 2. They are passive in implementation and transparent, but active in the sense of \citet{sharpe1991}. Their returns should be evaluated with factor regressions such as \eqref{eq:ts}: an index whose excess return is fully explained by its loadings on known factors delivers factor exposure, not alpha, and should be priced accordingly.
+
+\subsection{Combining factors}
+
+Factors are imperfectly correlated, and some are negatively correlated. \citet{amp2013} document value and momentum premia in eight asset classes and a strong negative correlation between value and momentum returns, both within and across asset classes. Combining them produces a portfolio with a higher Sharpe ratio than either alone. If two strategies have equal Sharpe ratio $S$, equal volatility and correlation $\rho$, the equal-weighted combination has Sharpe ratio
+\begin{equation}
+S_{\text{combined}} = S\sqrt{\frac{2}{1+\rho}}, \label{eq:combo}
+\end{equation}
+which doubles the Sharpe ratio when $\rho = -0.5$. Diversification across factors is therefore the main tool for managing the long drawdowns that individual factors experience, such as the prolonged underperformance of value in the late 2010s.
+
+The worked-examples notebook simulates a cross-section of stocks with known characteristic premia, constructs sorted and Fama--French-style factors, runs time-series and Fama--MacBeth regressions, and simulates a factor-mining exercise to show how many spurious factors appear at conventional significance levels.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Correlation $\rho$ between the two strategies},ylabel={Sharpe ratio of 50/50 mix},
+  xmin=-0.9,xmax=1,ymin=0,ymax=1.9,grid=both]
+\addplot[thick,blue,domain=-0.9:1,samples=80] {0.4*sqrt(2/(1+x))};
+\addplot[only marks,mark=*,red] coordinates {(-0.5,0.8) (0,0.566) (0.5,0.462)};
+\end{axis}
+\end{tikzpicture}
+\caption{Sharpe ratio of an equal-weighted combination of two strategies, each with Sharpe ratio 0.4 and equal volatility, as a function of their correlation, from equation \eqref{eq:combo}. The points correspond to Problem Set 5, Question 5.}
+\label{fig:combo}
+\end{figure}
+
+\section{Summary}
+
+Factor strategies hold diversified portfolios built by rules from characteristics such as value, momentum, profitability, investment and low risk. Their premia can be understood as compensation for losses in bad times, through the stochastic discount factor, or as the persistent result of mispricing and institutional constraints; the characteristics-versus-covariances debate shows that the two are hard to separate empirically. Factors are tested with time-series regressions, for which the GRS test asks whether all alphas are jointly zero, and with Fama--MacBeth cross-sectional regressions. Because so many candidate factors have been tested, new factors should clear higher hurdles, and published premia should be expected to shrink. Implementation choices, constraints and costs determine how much of an academic factor premium an investor can capture, and combining weakly or negatively correlated factors is the most effective way to improve risk-adjusted returns.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item Using equation \eqref{eq:sdf}, explain why a factor that performs well in recessions should earn a low or negative premium. Give an example.
+\item Why might the low-volatility anomaly persist even if it is well known? Compare the explanations of \citet{frazzinipedersen2014} and \citet{bbw2011}.
+\item A fund's three-factor alpha is 2\% per year but its five-factor alpha is zero. What does this tell you about the fund, and which alpha is relevant for an investor?
+\item Describe the test of \citet{danieltitman1997}. What result would support a risk-based explanation of the value premium?
+\item Why does diversification across factors reduce the probability of a long drawdown more than diversification across stocks within a factor?
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet[chapters 6, 7 and 14]{ang2014} on factor theory, factors and factor investing; \citet[chapter 9]{pedersen2015} on quantitative equity strategies; \citet{amp2013} and \citet{hlz2016}.

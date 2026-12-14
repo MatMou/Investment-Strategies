@@ -1,0 +1,101 @@
+\section*{Section A: Credit spreads (10 marks)}
+
+\question{10}{A BBB-rated five-year corporate bond trades at a spread of 180 basis points over the government bond. The annual probability of default is 0.4\% and the expected recovery rate is 40\%.}
+\begin{parts}
+\item Compute the annual expected default loss and the part of the spread not explained by it. \marksof{3}
+\item Assuming an unchanged spread and default environment, compute the expected annual excess return over the government bond. \marksof{2}
+\item Summarise what Elton, Gruber, Agrawal and Mann (2001) find about the components of corporate spreads. \marksof{3}
+\item Why is the residual in (a) not a free lunch? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $\mathit{EL} = 0.004 \times 0.6 = \mathbf{0.24\%}$ (24 bp). Residual $= 180 - 24 = \mathbf{156}$ bp.
+
+(b) Approximately $\mathbf{1.56\%}$ per year.
+
+(c) Expected default losses explain only a small fraction of spreads, especially for investment-grade bonds; differential state taxation explains a further part; a large remainder is a risk premium related to the systematic factors that explain equity returns.
+
+(d) The residual compensates for systematic risk: defaults and spread widening cluster in recessions, when other assets also fall, and for illiquidity and taxes. An investor who earns it bears losses in bad states of the world.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 3, (d) 2.}
+
+\section*{Section B: Covered calls and put-call parity (12 marks)}
+
+\question{12}{A stock trades at 100. A one-month call with strike 105 costs 1.50. Ignore interest and dividends.}
+\begin{parts}
+\item Compute the expiry value of a covered call (long stock, short call, premium kept) for final stock prices of 90, 100 and 110. \marksof{3}
+\item Using put-call parity, compute the price of the one-month put with strike 105. Show that a portfolio of 105 in cash and a short put has the same initial cost and the same expiry value as the covered call. \marksof{5}
+\item Sketch the payoff of the covered call against the final stock price and explain why it is called concave. \marksof{2}
+\item Whaley (2002) reports that the BXM index earned a return similar to the S\&P 500 with lower volatility. What explains this? \marksof{2}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) $S_T - \max(S_T - 105, 0) + 1.5$: at 90, $\mathbf{91.5}$; at 100, $\mathbf{101.5}$; at 110, $\mathbf{106.5}$.
+
+(b) With zero rates, $P = C - S + K = 1.5 - 100 + 105 = \mathbf{6.50}$. Initial cost: the covered call costs $100 - 1.5 = 98.5$, and cash plus short put costs $105 - 6.5 = 98.5$. Expiry value: the covered call is worth $S_T - \max(S_T - 105, 0) = \min(S_T, 105)$, and cash plus short put is worth $105 - \max(105 - S_T, 0) = \min(S_T, 105)$. Both are worth 90, 100 and 105 at the three prices, so both earn profits of $-8.5$, $+1.5$ and $+6.5$, which equal the values in (a) minus the initial stock price of 100.
+
+(c) The payoff rises one-for-one with $S_T$ below 105 and is flat above it. The slope falls as $S_T$ rises, which is the definition of a concave function: the position gives up large gains in exchange for a fixed premium while keeping the full downside.
+
+(d) Index options have tended to be priced at implied volatilities above subsequently realised volatility (the variance risk premium), so the call premia collected more than compensated for the upside given up on average, while capping the upside reduced measured volatility.
+
+\textit{Marking:} (a) 3, (b) 2 for the put price and 3 for the equivalence, (c) 2, (d) 2.}
+
+\section*{Section C: Variance swaps (10 marks)}
+
+\question{10}{A fund sells a one-month variance swap on an equity index with a volatility strike of 20\% and a vega notional of \texteuro100{,}000, so the variance notional is \texteuro100{,}000$/(2 \times 20) = $ \texteuro2{,}500 per variance point. Volatilities are quoted in percentage points.}
+\begin{parts}
+\item Compute the fund's profit if realised volatility over the month is 15\%. \marksof{3}
+\item Compute the profit if a crash produces realised volatility of 60\%. \marksof{3}
+\item How many calm months like (a) are needed to recover the loss in (b)? What does this imply for position sizing? \marksof{2}
+\item Relate the average profitability of selling variance to the evidence of Carr and Wu (2009). \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $2{,}500 \times (20^2 - 15^2) = 2{,}500 \times 175 = $ \textbf{\texteuro437{,}500}.
+
+(b) $2{,}500 \times (400 - 3{,}600) = $ \textbf{$-$\texteuro8{,}000{,}000}.
+
+(c) $8{,}000{,}000/437{,}500 = \mathbf{18.3}$ months. Positions must be sized so that a crash-month loss is survivable relative to capital, which means much smaller positions than a volatility-based risk measure from calm periods would suggest.
+
+(d) Carr and Wu (2009) find that implied variance exceeds realised variance on average for the S\&P 500 and many stocks, so the variance risk premium is strongly negative: buyers of variance pay for insurance against volatility increases, and sellers earn the premium in exchange for crash losses.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 1 + 1, (d) 2.}
+
+\section*{Section D: Put writing (10 marks)}
+
+\question{10}{A one-month European put with strike 95 on an index at 100 is priced at an implied volatility of 20\%. Assume zero interest rates and dividends, and use the Black and Scholes (1973) formula.}
+\begin{parts}
+\item Compute $d_1$, $d_2$ and the put price. \marksof{4}
+\item Compute the put price at a volatility of 15\%, the volatility the writer expects to be realised. \marksof{2}
+\item Treating the difference between (a) and (b) as the writer's expected profit, compute it as a monthly and annualised return on collateral of 95. \marksof{2}
+\item Why does this calculation overstate the attractiveness of put writing? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $d_1 = [\ln(100/95) + 0.5 \times 0.04/12]/(0.20/\sqrt{12}) = \mathbf{0.917}$, $d_2 = \mathbf{0.860}$. $P = 95N(-0.860) - 100N(-0.917) = \mathbf{0.577}$.
+
+(b) $d_1 = 1.206$, $d_2 = 1.163$, $P = \mathbf{0.244}$.
+
+(c) $0.577 - 0.244 = 0.333$; $0.333/95 = \mathbf{0.35\%}$ per month, about $\mathbf{4.2\%}$ per year.
+
+(d) It ignores the real-world drift and, more importantly, the fat left tail: realised volatility is not constant, and crash months produce losses far larger than the lognormal model with 15\% volatility implies. The premium is compensation for these crash risks and for the correlation of losses with bad economic states, so the excess return comes with significant systematic risk. Transaction costs and margin requirements also reduce returns.
+
+\textit{Marking:} (a) 4, (b) 2, (c) 2, (d) 2.}
+
+\section*{Section E: Dividends (8 marks)}
+
+\question{8}{An investor wants an annual income of 4\% from an equity portfolio and argues that she should therefore hold only stocks with dividend yields above 4\%.}
+\begin{parts}
+\item Using Miller and Modigliani (1961), explain why the investor can obtain the same income from any portfolio. \marksof{3}
+\item What does Hartzmark and Solomon (2019) find about how investors treat dividends? \marksof{2}
+\item What factor exposures and concentration risks might the high-dividend portfolio carry? \marksof{3}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) In frictionless markets, a dividend reduces the share price by the amount paid, so total return is unaffected by payout. The investor can sell shares worth 4\% of the portfolio each year (a ``homemade dividend'') and obtain the same cash flow and the same total wealth as with dividends, apart from taxes and transaction costs.
+
+(b) Many investors, funds and institutions trade as if dividends and capital gains were separate attributes and do not fully account for the price drop that a dividend causes. Demand for dividends is higher when interest rates are low and markets have done poorly, which is followed by lower returns on dividend-paying stocks.
+
+(c) High-dividend portfolios tend to tilt towards value and low-beta stocks and towards mature sectors such as utilities, financials, energy and consumer staples. They may be concentrated in a few sectors and in firms whose high yields reflect falling prices and possible dividend cuts, and they are sensitive to interest rates.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 3.}
