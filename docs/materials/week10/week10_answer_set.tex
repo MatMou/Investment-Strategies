@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\soltrue
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 10: Answer set\else Problem Set 10\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 10: Global Macro: Carry, Rates and Currencies}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due before the Week 11 lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: Interest parity and the carry trade (10 marks)}
+
+\question{10}{The spot rate is 1.10 US dollars per euro. The one-year interest rate is 5\% in US dollars and 2\% in euros.}
+\begin{parts}
+\item Compute the one-year forward rate implied by covered interest parity. \marksof{2}
+\item A euro-based investor borrows \texteuro1 for one year, converts it into dollars and invests at the dollar rate. Compute the return in euros if the spot rate is unchanged after one year. \marksof{3}
+\item Compute the spot rate at which the trade breaks even and the return if the spot rate moves to 1.16. \marksof{3}
+\item What does uncovered interest parity predict about the expected return of this trade? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $F = 1.10 \times 1.05/1.02 = \mathbf{1.1324}$ dollars per euro.
+
+(b) $1.10 \times 1.05 = 1.155$ dollars, converted back at 1.10 gives \texteuro1.05. After repaying \texteuro1.02 the profit is \texteuro0.03, a return of $\mathbf{3.0\%}$ on the notional.
+
+(c) Break-even at $1.155/1.02 = \mathbf{1.1324}$, the forward rate. At 1.16: $1.155/1.16 - 1.02 = -0.0243$, a return of $\mathbf{-2.43\%}$.
+
+(d) UIP predicts that the dollar depreciates against the euro to the forward rate on average, so the expected return is zero. Empirically, high-interest currencies have depreciated by less than the interest differential on average, which is the source of carry returns.
+
+\textit{Marking:} (a) 2, (b) 3, (c) 2 + 1, (d) 2.}
+
+\section*{Section B: The Fama regression (10 marks)}
+
+\question{10}{Let $s_t$ be the log dollar price of a foreign currency and $f_t$ the log one-month forward price. The Fama (1984) regression $\Delta s_{t+1} = a + b(f_t - s_t) + \varepsilon_{t+1}$ is estimated with $\hat a \approx 0$ and $\hat b = -0.8$ (standard error 0.6).}
+\begin{parts}
+\item Test the UIP hypothesis $b = 1$ at the 5\% level. \marksof{3}
+\item The foreign annual interest rate exceeds the US rate by 3 percentage points. Using the estimates, compute the expected annual excess return of a long forward position in the foreign currency. \marksof{4}
+\item Explain why a negative $b$ is not, by itself, evidence of a free lunch. \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $t = (-0.8 - 1)/0.6 = \mathbf{-3.0}$, so UIP is \textbf{rejected}.
+
+(b) By covered parity, $f_t - s_t \approx i_t - i^*_t = -0.03$ per year. The excess return is $rx = \Delta s - (f - s)$, so $\E[rx] = a + (b - 1)(f - s) = (-1.8)(-0.03) = \mathbf{5.4\%}$ per year.
+
+(c) The predictable excess return may be compensation for risk: carry returns are negatively skewed and fall when global volatility rises and funding liquidity dries up (Lustig, Roussanov and Verdelhan, 2011; Brunnermeier, Nagel and Pedersen, 2009). A time-varying risk premium that covaries with the interest differential produces $b < 1$ without any irrationality.
+
+\textit{Marking:} (a) 3, (b) 2 for the set-up and 2 for the number, (c) 3.}
+
+\section*{Section C: Bond carry and roll-down (10 marks)}
+
+\question{10}{The 10-year government bond yields 4.0\% and the 9-year bond yields 3.8\%. A 9-year bond has a modified duration of 7.8. The bond can be financed at 3.0\%.}
+\begin{parts}
+\item Compute the one-year carry, the roll-down and the total expected excess return of a financed 10-year position if the yield curve is unchanged. \marksof{4}
+\item How large a parallel rise in yields would eliminate this return? \marksof{3}
+\item According to Koijen, Moskowitz, Pedersen and Vrugt (2018), what is the evidence on carry as a predictor of returns across asset classes? \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Carry $= 4.0\% - 3.0\% = \mathbf{1.00\%}$. Roll-down $= 7.8 \times (4.0\% - 3.8\%) = \mathbf{1.56\%}$. Total $\approx \mathbf{2.56\%}$.
+
+(b) $2.56\%/7.8 = 0.328\%$, about $\mathbf{33}$ basis points.
+
+(c) Carry, defined as the return if prices do not change, predicts returns in global equities, bonds, currencies, commodities, credit and options. Carry strategies are only weakly correlated across asset classes, so a diversified carry portfolio has a high Sharpe ratio; carry strategies tend to suffer in global recessions and liquidity crises, consistent with a risk premium.
+
+\textit{Marking:} (a) 4, (b) 3, (c) 3.}
+
+\section*{Section D: Monetary policy rules (10 marks)}
+
+\question{10}{The equilibrium real rate is estimated at 2\%, inflation over the past year was 4\% against a target of 2\%, and the output gap is $-1\%$. The central bank's policy rate is 5\%.}
+\begin{parts}
+\item Compute the policy rate prescribed by the Taylor (1993) rule. \marksof{3}
+\item The two-year swap rate implies an average policy rate of 5.1\% over the next two years. Describe a position consistent with the view that the central bank will move towards the rule. \marksof{3}
+\item Give four reasons why this position could lose money even if inflation stays at 4\%. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $i = 2 + 4 + 0.5(4 - 2) + 0.5(-1) = \mathbf{6.5\%}$.
+
+(b) The rule implies hikes of about 1.5 percentage points, while the market prices almost none. Pay fixed on a two-year swap (or sell two-year government bond futures), which gains if short rates rise more than priced.
+
+(c) The equilibrium real rate may be lower than assumed; the output gap may be more negative than estimated; the central bank may tolerate above-target inflation or respond to financial stability concerns; inflation expectations may be anchored so that the bank sees no need to tighten; the market may already price hikes through term premia; a global shock may lead to easing. Any four well-explained reasons earn full marks.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 1 per reason.}
+
+\section*{Section E: Carry crashes (10 marks)}
+
+\question{10}{Write a short essay (about 300 words) that explains why currency carry trades are exposed to crashes, drawing on Lustig, Roussanov and Verdelhan (2011) and Brunnermeier, Nagel and Pedersen (2009), and propose two ways in which a systematic macro manager could reduce this exposure. Discuss what each method costs.}
+\workspace{8cm}
+\solution{
+A strong answer explains that carry returns are negatively skewed, with high-interest currencies appreciating slowly and depreciating abruptly. Lustig et al. (2011) show that high-interest currencies load more heavily on a common carry factor that loses when global equity volatility rises, so carry returns are compensation for a systematic global risk. Brunnermeier et al. (2009) show that crashes coincide with rising risk aversion (higher VIX) and falling funding liquidity, as speculators who financed similar positions unwind simultaneously; carry positions are largest when risk appetite is high, which increases crash risk.
+
+Mitigation methods include: buying out-of-the-money options on the high-interest currencies, which caps losses but costs the option premium, typically a significant fraction of the carry; scaling positions down when volatility or the VIX rises, which reduces crash exposure but sacrifices carry in periods when volatility rises without a crash and depends on timely signals; combining carry with momentum or value signals, which tend to reduce exposure to currencies that have started to fall and diversify returns, at the cost of turnover and lower average carry; diversifying carry across asset classes as in Koijen et al. (2018).
+
+\textit{Marking:} explanation of crash risk with the two references 5, two methods 2.5 each including cost.}
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}

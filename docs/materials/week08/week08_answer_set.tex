@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\soltrue
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 8: Answer set\else Problem Set 8\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 8: Relative Value II: Fixed-Income and Convertible Arbitrage}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due before the Week 9 lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: A DV01-neutral butterfly (12 marks)}
+
+\question{12}{The DV01 per 100 of face value is 0.019 for a 2-year bond, 0.046 for a 5-year bond and 0.085 for a 10-year bond. A trader buys 100 million face value of the 5-year bond and sells the 2-year and 10-year bonds, splitting the 5-year DV01 equally between the two wings.}
+\begin{parts}
+\item Compute the DV01 of the 5-year position and the face values of the two short positions. \marksof{4}
+\item Compute the profit or loss for a parallel rise of 10 basis points in all yields. \marksof{2}
+\item Compute the profit or loss if the 2-year yield falls by 5 basis points, the 5-year yield is unchanged and the 10-year yield rises by 5 basis points. \marksof{3}
+\item Compute the profit if the 5-year yield falls by 5 basis points while the wings are unchanged. What risk remains, and how would a PCA-neutral butterfly differ? \marksof{3}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) $\mathrm{DV01}_5 = 100{,}000{,}000 \times 0.046/100 = \mathbf{46{,}000}$ per basis point. Each wing carries 23{,}000: 2-year face $= 23{,}000/0.00019 = \mathbf{121.05}$ million; 10-year face $= 23{,}000/0.00085 = \mathbf{27.06}$ million.
+
+(b) The position is DV01-neutral: $-46{,}000 \times 10 + 23{,}000 \times 10 + 23{,}000 \times 10 = \mathbf{0}$ to first order.
+
+(c) The short 2-year loses $23{,}000 \times 5 = 115{,}000$ as its price rises; the short 10-year gains $23{,}000 \times 5 = 115{,}000$; the 5-year is unchanged. Net $= \mathbf{0}$: the 50/50 split is neutral to a linear twist pivoting at 5 years.
+
+(d) Profit $= 46{,}000 \times 5 = \mathbf{230{,}000}$. The remaining risks are curvature itself, non-linear twists that do not pivot at 5 years, convexity (second-order effects) and changes in financing costs. A PCA-neutral butterfly chooses the wing notionals to set exposure to the estimated level and slope factors to zero, which accounts for the fact that short yields typically move more than long yields, rather than assuming a pivot at the body.
+
+\textit{Marking:} (a) 2 for DV01 and 2 for the notionals, (b) 2, (c) 3, (d) 1 for the profit and 2 for the discussion.}
+
+\section*{Section B: Repo financing and haircuts (10 marks)}
+
+\question{10}{A fund buys 100 million of a bond financed by repo with a haircut of 2\%.}
+\begin{parts}
+\item How much capital does the fund commit and what is its leverage? \marksof{2}
+\item The bond's price falls by 1\%. What fraction of the committed capital is lost? \marksof{2}
+\item The lender then raises the haircut to 5\%. Assuming the fund cannot raise new capital, what is the largest position it can hold, and what fraction of its position must it sell? \marksof{3}
+\item Explain how such episodes create the liquidity spirals of Brunnermeier and Pedersen (2009). \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Capital $= 0.02 \times 100 = \mathbf{2}$ million; leverage $= 1/0.02 = \mathbf{50}$.
+
+(b) Loss $= 1$ million $= \mathbf{50\%}$ of capital.
+
+(c) Remaining capital is 1 million, so the maximum position is $1/0.05 = \mathbf{20}$ million. The fund must sell $\mathbf{80\%}$ of its position.
+
+(d) The price decline reduces speculators' capital (a loss spiral), and the rise in volatility leads lenders to raise margins (a margin spiral). Both force sales by many leveraged holders at the same time, which depresses prices and market liquidity further, which in turn reduces capital and raises margins again. Funding liquidity and market liquidity reinforce each other, so liquidity can dry up suddenly and across many assets.
+
+\textit{Marking:} (a) 2, (b) 2, (c) 3, (d) 3.}
+
+\section*{Section C: Convertible arbitrage (12 marks)}
+
+\question{12}{A convertible bond trading at 105 converts into 10 shares, and the share price is 9. The convertible's delta is 6 shares per bond and its gamma is 0.3 shares per bond per euro of share price. The convertible is priced at an implied volatility of 30\%.}
+\begin{parts}
+\item Compute the parity and describe the hedged position per bond. \marksof{2}
+\item Using $d\Pi \approx \tfrac12\Gamma S^2(\sigma^2_{\text{realised}} - \sigma^2_{\text{implied}})dt$, compute the expected daily and annual profit per bond if realised volatility is 40\%. Express the annual profit as a percentage of the bond price. \marksof{4}
+\item What daily share price move (in euro) is needed for the gamma gain to offset the daily time decay implied by a 30\% volatility? \marksof{3}
+\item Name three risks of the hedged position other than realised volatility. \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Parity $= 10 \times 9 = \mathbf{90}$. Long one convertible at 105, short 6 shares (54 euro) per bond.
+
+(b) Daily: $0.5 \times 0.3 \times 81 \times (0.16 - 0.09)/252 = \mathbf{0.00338}$ per bond. Annual: $\mathbf{0.851}$ per bond, or $\mathbf{0.81\%}$ of 105 (before coupon, short rebate and financing).
+
+(c) The gamma gain from a move $\Delta S$ is $\tfrac12\Gamma(\Delta S)^2$, and the daily decay is $\tfrac12\Gamma S^2\sigma^2_{\text{implied}}/252$. Equating them gives $|\Delta S| = S\sigma_{\text{implied}}/\sqrt{252} = 9 \times 0.30/15.87 = \mathbf{0.170}$ euro, the one-standard-deviation daily move at the implied volatility.
+
+(d) Any three of: widening of the issuer's credit spread; a fall in implied volatility (vega risk) that lowers the convertible's market value; interest rate changes; loss of the ability to borrow the stock or a short squeeze; withdrawal of financing; market illiquidity in a crisis; changes in dividends or corporate events such as takeovers.
+
+\textit{Marking:} (a) 2, (b) 2 + 1 + 1, (c) 3, (d) 1 per risk.}
+
+\section*{Section D: Return smoothing (8 marks)}
+
+\question{8}{A hedge fund's true monthly returns are independent with standard deviation $\sigma$. Its reported returns follow $R^o_t = 0.6R_t + 0.3R_{t-1} + 0.1R_{t-2}$.}
+\begin{parts}
+\item Compute the standard deviation of reported returns relative to $\sigma$ and the factor by which the reported Sharpe ratio overstates the true one. \marksof{4}
+\item Compute the first-order and second-order autocorrelations of reported returns. \marksof{3}
+\item Why would you expect this pattern in a convertible arbitrage fund? \marksof{1}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) $\Var(R^o) = (0.36 + 0.09 + 0.01)\sigma^2 = 0.46\sigma^2$, so $\sigma^o = \mathbf{0.678}\sigma$. The mean is unchanged, so the Sharpe ratio is overstated by $1/0.678 = \mathbf{1.47}$.
+
+(b) $\rho_1 = (0.6 \times 0.3 + 0.3 \times 0.1)/0.46 = \mathbf{0.457}$; $\rho_2 = 0.6 \times 0.1/0.46 = \mathbf{0.130}$.
+
+(c) Convertible bonds trade infrequently, so month-end marks rely on stale quotes or models, which spreads the effect of true price changes over several months (Getmansky, Lo and Makarov, 2004).
+
+\textit{Marking:} (a) 2 + 2, (b) 2 + 1, (c) 1.}
+
+\section*{Section E: Arbitrage crashes (8 marks)}
+
+\question{8}{Using Mitchell and Pulvino (2012), explain why convertible bonds traded far below the value of their components in late 2008, why the dislocation persisted for months, and what this implies for how an investor should evaluate the risk of relative value strategies.}
+\workspace{6cm}
+\solution{
+When prime brokers cut financing to hedge funds in 2008, convertible arbitrageurs, who held a large share of the convertible market with leverage, were forced to sell at the same time. The natural buyers were themselves constrained, so prices fell well below the value implied by the straight bond and the embedded option; the same happened in other arbitrage markets. The dislocation persisted because new arbitrage capital arrives slowly: investors need time to raise funds, establish financing and build expertise. The implication is that relative value strategies carry systematic exposure to funding conditions, which are correlated across strategies and with market crises. Their risk should be judged by stress scenarios involving financing withdrawals and by unsmoothed returns, not by volatility measured in calm periods.
+
+\textit{Marking:} cause 3, persistence 2, implication 3.}
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}

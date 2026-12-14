@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 3: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 3: Fundamental Active Investing I: Valuation, Value and Growth}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) value equity with the dividend discount model, the discounted free cash flow model and the residual income model, and show that they are equivalent under consistent assumptions; (2) decompose price into the value of assets in place and the present value of growth opportunities; (3) explain the log-linear present value identity and what it implies for the predictability of returns from valuation ratios; (4) summarise the evidence on the value premium and the competing risk and behavioural explanations; and (5) describe how discretionary fundamental managers turn valuation into positions.
+
+\section{Fundamental analysis}
+
+Fundamental active investors estimate the intrinsic value of a security from its expected cash flows and compare it with the market price. \citet{grahamdodd1934} set out the method for both bonds and stocks and introduced the principle of the \emph{margin of safety}: buy only when price is sufficiently below a conservative estimate of value to absorb errors of analysis. Modern discretionary equity investing, described by \citet[chapters 6 and 7]{pedersen2015}, retains this logic but relies on explicit present value models. Valuation also underlies the systematic value factor of Week 5 and the event-driven strategies of Week 9, so the models of this week are used throughout the course.
+
+\section{Present value models}
+
+\subsection{The dividend discount model}
+
+If $r$ is the constant required return on equity and $D_t$ the dividend paid at the end of year $t$, the price today is
+\begin{equation}
+P_0 = \sum_{t=1}^{\infty}\frac{\E[D_t]}{(1+r)^t}. \label{eq:ddm}
+\end{equation}
+With dividends growing at a constant rate $g < r$, the sum collapses to the \citet{gordon1959} formula
+\begin{equation}
+P_0 = \frac{D_1}{r-g} \qquad\Longleftrightarrow\qquad r = \frac{D_1}{P_0} + g. \label{eq:gordon}
+\end{equation}
+The second form is the most useful one for an investor. It states that the expected return on a stock bought at $P_0$ equals its dividend yield plus its expected growth rate. A fundamental investor who forecasts growth more accurately than the market obtains a better estimate of the expected return than the market's.
+
+\begin{example}[A two-stage dividend discount model]
+A firm has just paid a dividend of 2.00. Dividends are expected to grow at 12\% for five years and at 4\% thereafter, and the required return is 9\%. The dividends in years 1 to 5 are 2.24, 2.51, 2.81, 3.15 and 3.52, with a present value of 10.86. The year-6 dividend is $3.52\times1.04 = 3.67$, so the value at the end of year 5 is $3.67/(0.09 - 0.04) = 73.31$, worth 47.65 today. The share is worth $10.86 + 47.65 = 58.51$, of which more than 80\% comes from dividends beyond year 5. A constant-growth model at 4\% would value the share at only $2.08/0.05 = 41.60$: five years of high growth add about 40\% to the value.
+\end{example}
+
+\subsection{Growth, payout and the value of growth opportunities}
+
+Let $E_1$ be next year's earnings, $b$ the fraction of earnings retained and $\mathit{ROE}$ the return on retained earnings. Then $D_1 = (1-b)E_1$ and, if the firm reinvests at a constant return, $g = b\cdot\mathit{ROE}$. Substituting into \eqref{eq:gordon} and rearranging gives
+\begin{equation}
+P_0 = \frac{E_1}{r} + \mathit{PVGO}, \qquad \mathit{PVGO} = \frac{E_1}{r}\cdot\frac{b(\mathit{ROE} - r)}{r - b\cdot\mathit{ROE}}. \label{eq:pvgo}
+\end{equation}
+The first term is the value of the current earnings stream if the firm stopped growing; the second is the present value of growth opportunities. Growth adds value only when $\mathit{ROE} > r$. A firm that reinvests at $\mathit{ROE} = r$ grows its earnings but not its value, a result that goes back to \citet{millermodigliani1961}. This decomposition explains the distinction between value and growth stocks: growth stocks are those whose prices are dominated by $\mathit{PVGO}$, and their valuation is therefore highly sensitive to assumptions about future profitability and to the discount rate.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Growth rate $g = b\cdot\mathit{ROE}$},ylabel={Price-to-earnings ratio},
+  xmin=0,xmax=0.055,ymin=0,ymax=22,grid=both,legend pos=north west,legend style={font=\small},
+  xticklabel style={/pgf/number format/fixed}]
+\addplot[thick,blue,domain=0:0.055,samples=60] {(1 - x/0.12)/(0.08 - x)};
+\addlegendentry{$\mathit{ROE} = 12\%$}
+\addplot[thick,black,dashed,domain=0:0.055] {12.5};
+\addlegendentry{$\mathit{ROE} = 8\% = r$}
+\addplot[thick,red,domain=0:0.055,samples=60] {(1 - x/0.06)/(0.08 - x)};
+\addlegendentry{$\mathit{ROE} = 6\%$}
+\end{axis}
+\end{tikzpicture}
+\caption{Price-to-earnings ratio implied by the Gordon model, $P_0/E_1 = (1 - g/\mathit{ROE})/(r - g)$, for a cost of equity of 8\%. Higher growth raises the multiple only when the return on reinvested earnings exceeds the cost of equity; at $\mathit{ROE} = r$ the multiple is $1/r$ whatever the growth rate.}
+\label{fig:pe}
+\end{figure}
+
+\subsection{Equity duration and the sensitivity of growth stocks to discount rates}
+
+Differentiating the Gordon formula with respect to the discount rate gives
+\begin{equation}
+\frac{\partial\ln P_0}{\partial r} = -\frac{1}{r - g}, \label{eq:eqduration}
+\end{equation}
+so $1/(r-g)$ plays the role of the duration of an equity. A stock whose value rests on distant cash flows behaves like a long-duration bond. With $r = 9\%$, a mature firm growing at 2\% has an equity duration of 14.3, while a growth firm growing at 6\% has a duration of 33.3. If the discount rate rises by one percentage point, the mature firm's price falls by $1 - 0.07/0.08 = 12.5\%$ and the growth firm's by $1 - 0.03/0.04 = 25\%$. The relative performance of value and growth stocks therefore depends partly on movements in interest rates and risk premia, which is one reason why the value factor of Week 5 has periods of prolonged underperformance.
+
+\subsection{Discounted free cash flow}
+
+Dividends depend on payout policy, which is a financing decision. The discounted cash flow (DCF) model values the whole enterprise from the free cash flow to the firm, $\mathit{FCFF}_t = \mathit{EBIT}_t(1-\tau) + \text{depreciation} - \text{capital expenditure} - \Delta\text{working capital}$, discounted at the weighted average cost of capital:
+\begin{equation}
+V_0^{\text{firm}} = \sum_{t=1}^{T}\frac{\mathit{FCFF}_t}{(1+\mathit{WACC})^t} + \frac{1}{(1+\mathit{WACC})^T}\cdot\frac{\mathit{FCFF}_{T+1}}{\mathit{WACC} - g_\infty}. \label{eq:dcf}
+\end{equation}
+Equity value is enterprise value minus net debt. The second term, the terminal value, typically accounts for well over half of the total, so DCF valuations are dominated by assumptions about long-run growth and the discount rate. \citet{damodaran2012} gives a comprehensive treatment of the inputs. Good practice reports a valuation as a range obtained from sensitivity analysis rather than a point estimate.
+
+\subsection{Residual income}
+
+Accounting data provide a third route. Under the \emph{clean surplus} relation $B_t = B_{t-1} + E_t - D_t$, where $B_t$ is book equity, the dividend discount model can be rewritten as
+\begin{equation}
+V_0 = B_0 + \sum_{t=1}^{\infty}\frac{\E[E_t - rB_{t-1}]}{(1+r)^t} = B_0 + \sum_{t=1}^{\infty}\frac{\E[(\mathit{ROE}_t - r)B_{t-1}]}{(1+r)^t}. \label{eq:rim}
+\end{equation}
+\citet{ohlson1995} develops this residual income model. Its advantage is that a large part of value is anchored in observed book equity, and the remaining terms depend on abnormal profitability, which competition tends to erode. Dividing by $B_0$ shows that the price-to-book ratio exceeds one exactly when the market expects the firm to earn more than its cost of equity. A low price-to-book ratio therefore signals either low expected profitability, a high discount rate, or mispricing, and the value investor's task is to determine which.
+
+\textit{Derivation of \eqref{eq:rim}.} Clean surplus implies $D_t = E_t - (B_t - B_{t-1})$. Substitute into \eqref{eq:ddm} and add and subtract $rB_{t-1}$:
+\[
+\sum_{t\ge1}\frac{E_t - B_t + B_{t-1}}{(1+r)^t} = \sum_{t\ge1}\frac{E_t - rB_{t-1}}{(1+r)^t} + \sum_{t\ge1}\frac{(1+r)B_{t-1} - B_t}{(1+r)^t}.
+\]
+The second sum telescopes to $B_0 - \lim_{T\to\infty}B_T/(1+r)^T$, which equals $B_0$ provided book value grows more slowly than $r$. $\square$
+
+\begin{remark}
+The three models are equivalent when their inputs are consistent: the same expected cash flows, the same discount rate, and clean surplus accounting. In practice they differ because each requires forecasts of different quantities over a finite horizon, followed by a terminal value. The choice of model is therefore a choice of which quantities the analyst can forecast best.
+\end{remark}
+
+\section{Valuation ratios and expected returns}
+
+\citet{campbellshiller1988} linearise the definition of the return to obtain an approximate identity for the log dividend-price ratio $dp_t = d_t - p_t$:
+\begin{equation}
+dp_t \approx \kappa + \sum_{j=0}^{\infty}\rho^j\left(r_{t+1+j} - \Delta d_{t+1+j}\right), \label{eq:cs}
+\end{equation}
+where $\rho$ is a constant slightly below one and $\kappa$ a constant. A high dividend yield must be followed either by high returns or by low dividend growth. The identity holds for any asset and has a direct implication for fundamental strategies. If a stock's valuation ratio is low relative to its peers, then either its future cash flows will grow more slowly or its future returns will be higher. The empirical question is which. For the aggregate stock market, \citet{cochrane2011} reviews the evidence that variation in valuation ratios is mostly explained by variation in expected returns rather than in expected dividend growth, which motivates the tactical asset allocation of Week 12. For individual stocks, both components matter, and the analyst's ability to separate them is the source of value in fundamental research.
+
+\subsection{Where the identity comes from}
+
+Define the log return $r_{t+1} = \ln(P_{t+1} + D_{t+1}) - \ln P_t$. Rewriting it in terms of the log dividend-price ratio and taking a first-order Taylor expansion around the average dividend-price ratio gives
+\[
+r_{t+1} \approx \kappa + dp_t - \rho\,dp_{t+1} + \Delta d_{t+1},
+\]
+where $\rho = 1/(1 + \exp(\overline{dp}))$ is slightly below one. Solving this difference equation forward, and assuming that $\rho^j dp_{t+j}$ vanishes as $j$ grows, yields \eqref{eq:cs}. The identity holds approximately for each realisation and therefore also for expectations, so that $dp_t$ equals the discounted sum of expected future returns minus expected future dividend growth, plus a constant.
+
+\section{Value and growth investing}
+
+\subsection{The value premium}
+
+\citet{famafrench1992} show that, in US data from 1963 to 1990, the ratio of book equity to market equity and firm size together explain the cross-section of average stock returns, while the CAPM beta does not. Stocks with high book-to-market ratios (value stocks) earned higher average returns than stocks with low ratios (growth stocks). Similar patterns hold for earnings-to-price and cash-flow-to-price ratios and in international markets, a result that \citet{amp2013} extend to other asset classes in Week 5.
+
+\subsection{Risk or mispricing}
+
+Two broad explanations compete. The risk explanation, developed by Fama and French and formalised in Week 5, holds that value firms are distressed or inflexible and perform badly in bad times, so their higher return compensates for systematic risk. The behavioural explanation, associated with \citet{lsv1994}, holds that investors extrapolate past growth too far into the future. Growth stocks are then overpriced and value stocks underpriced, and the value premium arises as earnings growth reverts towards the mean and prices correct. \citet{lsv1994} report that value stocks did not perform worse than growth stocks in down markets or recessions over their sample, which they interpret as evidence against the risk explanation. The debate is not settled, and the answer has practical consequences: a risk premium should persist after discovery, while a mispricing may be competed away. \citet{mcleanpontiff2016} find that the returns of published anomalies decline after publication, consistent with partial arbitrage of mispricing.
+
+\subsection{Separating cheap from cheap for a reason}
+
+A low valuation ratio is a noisy signal, because many cheap stocks are cheap because their fundamentals are deteriorating. Fundamental analysis seeks to separate genuinely undervalued firms from these value traps. \citet{piotroski2000} shows that a simple score of nine binary signals of financial health, covering profitability, leverage and liquidity, and operating efficiency, separates winners from losers within the highest book-to-market quintile. This idea, combining value with measures of quality or profitability, reappears in the factor models of Week 5.
+
+\subsection{Earnings quality}
+
+Earnings consist of cash flows and accruals, the accounting adjustments that allocate revenues and expenses to periods. \citet{sloan1996} shows that the accrual component of earnings is less persistent than the cash flow component, but that investors appear to treat the two as equally persistent: firms with high accruals subsequently earn lower returns and firms with low accruals higher returns. Fundamental analysts therefore look beyond reported earnings to the cash flows that support them, and quantitative managers include accruals-based measures among their quality signals. The broader lesson is that accounting numbers are inputs to valuation, not valuations in themselves.
+
+\subsection{A worked comparison of value signals}
+
+Different valuation ratios capture different information. Book-to-market relates price to the accounting value of net assets and is most informative for asset-intensive firms; earnings-to-price relates price to current profitability but is distorted by temporary items and is undefined for loss-making firms; cash-flow-to-price is less affected by accruals; dividend yield reflects payout policy as much as value. Since each ratio is a noisy proxy for the ratio of intrinsic value to price, composite measures that average several ratios across firms are usually more robust than any single one. In the language of Week 4, each ratio is a signal with a modest information coefficient, and combining imperfectly correlated signals raises the information ratio.
+
+\section{From valuation to positions}
+
+A discretionary manager typically combines a valuation estimate, a view on why the market misprices the stock, and a \emph{catalyst} that may close the gap, such as an earnings announcement, a change of management or a corporate event. The size of the position depends on conviction and on risk. Week 4 formalises this step: given forecasts of mispricing and their reliability, how should a manager construct a portfolio, and how much value can such a process add?
+
+The worked-examples notebook values a firm with each of the three models, checks their equivalence, performs sensitivity analysis on the discount rate and terminal growth, and simulates a cross-section of firms whose prices extrapolate past growth, so that a value strategy earns a premium that arises from mispricing rather than risk.
+
+\section{Summary}
+
+The dividend discount, discounted cash flow and residual income models are equivalent ways of computing the present value of expected cash flows; they differ in which quantities the analyst must forecast. Growth creates value only when reinvested capital earns more than its cost, and the value of growth firms is highly sensitive to the discount rate because of their long equity duration. The present value identity implies that low valuation ratios must be followed by high returns, low growth, or both, and the task of fundamental analysis is to tell which. Value stocks have historically earned higher returns than growth stocks; whether this reflects risk or mispricing remains debated, and the evidence of post-publication decay suggests some of both. Accounting quality and profitability help to separate cheap stocks that are undervalued from those that are cheap for a reason.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item A company announces that it will raise its payout ratio from 30\% to 60\% while keeping its investment opportunities unchanged. Under what conditions should its share price rise, fall or stay the same?
+\item Why does the terminal value dominate most DCF valuations, and what does this imply for how analysts should spend their time?
+\item Explain, using equation \eqref{eq:eqduration}, why a rise in long-term interest rates might cause value stocks to outperform growth stocks.
+\item Design a test that would distinguish the risk-based and behavioural explanations of the value premium using earnings announcement returns.
+\item Is the value premium likely to persist now that it is widely known? Discuss with reference to \citet{mcleanpontiff2016} and the limits of arbitrage introduced in Week 7.
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet[chapters 6 and 7]{pedersen2015} on discretionary equity investing; \citet{damodaran2012} for valuation practice; \citet[chapter 8]{ang2014} on equity risk premia and value.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Ang(2014)]{ang2014} Ang, A. (2014). \textit{Asset Management: A Systematic Approach to Factor Investing}. Oxford University Press.
+\bibitem[Asness et~al.(2013)Asness, Moskowitz, and Pedersen]{amp2013} Asness, C. S., Moskowitz, T. J., \& Pedersen, L. H. (2013). Value and momentum everywhere. \textit{Journal of Finance}, 68(3), 929--985.
+\bibitem[Campbell and Shiller(1988)]{campbellshiller1988} Campbell, J. Y., \& Shiller, R. J. (1988). Stock prices, earnings, and expected dividends. \textit{Journal of Finance}, 43(3), 661--676.
+\bibitem[Cochrane(2011)]{cochrane2011} Cochrane, J. H. (2011). Presidential address: Discount rates. \textit{Journal of Finance}, 66(4), 1047--1108.
+\bibitem[Damodaran(2012)]{damodaran2012} Damodaran, A. (2012). \textit{Investment Valuation: Tools and Techniques for Determining the Value of Any Asset} (3rd ed.). Wiley.
+\bibitem[Fama and French(1992)]{famafrench1992} Fama, E. F., \& French, K. R. (1992). The cross-section of expected stock returns. \textit{Journal of Finance}, 47(2), 427--465.
+\bibitem[Gordon(1959)]{gordon1959} Gordon, M. J. (1959). Dividends, earnings, and stock prices. \textit{Review of Economics and Statistics}, 41(2), 99--105.
+\bibitem[Graham and Dodd(1934)]{grahamdodd1934} Graham, B., \& Dodd, D. L. (1934). \textit{Security Analysis}. Whittlesey House, McGraw-Hill.
+\bibitem[Lakonishok et~al.(1994)Lakonishok, Shleifer, and Vishny]{lsv1994} Lakonishok, J., Shleifer, A., \& Vishny, R. W. (1994). Contrarian investment, extrapolation, and risk. \textit{Journal of Finance}, 49(5), 1541--1578.
+\bibitem[McLean and Pontiff(2016)]{mcleanpontiff2016} McLean, R. D., \& Pontiff, J. (2016). Does academic research destroy stock return predictability? \textit{Journal of Finance}, 71(1), 5--32.
+\bibitem[Miller and Modigliani(1961)]{millermodigliani1961} Miller, M. H., \& Modigliani, F. (1961). Dividend policy, growth, and the valuation of shares. \textit{Journal of Business}, 34(4), 411--433.
+\bibitem[Ohlson(1995)]{ohlson1995} Ohlson, J. A. (1995). Earnings, book values, and dividends in equity valuation. \textit{Contemporary Accounting Research}, 11(2), 661--687.
+\bibitem[Pedersen(2015)]{pedersen2015} Pedersen, L. H. (2015). \textit{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}. Princeton University Press.
+\bibitem[Piotroski(2000)]{piotroski2000} Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. \textit{Journal of Accounting Research}, 38(Supplement), 1--41.
+\bibitem[Sloan(1996)]{sloan1996} Sloan, R. G. (1996). Do stock prices fully reflect information in accruals and cash flows about future earnings? \textit{The Accounting Review}, 71(3), 289--315.
+\end{thebibliography}
+
+\end{document}

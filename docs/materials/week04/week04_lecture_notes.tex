@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 4: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 4: Fundamental Active Investing II: The Theory of Active Management}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) derive the optimal active portfolio of \citet{treynorblack1973} and its contribution to the Sharpe ratio; (2) define value added, active risk and the information ratio, and derive the optimal level of active risk; (3) state, derive and interpret the fundamental law of active management, including the transfer coefficient; (4) convert raw forecasts into alphas with the rule $\alpha = \text{volatility}\times\mathit{IC}\times\text{score}$; and (5) use these tools to compare discretionary and quantitative investment processes.
+
+\section{From valuation to portfolios}
+
+Week 3 produced estimates of intrinsic value. This week asks how a manager should turn such estimates into portfolio weights and how much value a forecasting process can add. The framework, developed by \citet{treynorblack1973} and systematised by \citet{grinold1989} and \citet{grinoldkahn2000}, applies equally to a discretionary stock picker and to a quantitative manager trading thousands of securities. It also supplies the vocabulary used for the systematic strategies of Weeks 5 to 7.
+
+Throughout, decompose the excess return of security $i$ as $R^e_i = \alpha_i + \beta_i R^e_m + \varepsilon_i$, where $\alpha_i$ is the manager's forecast of residual return and $\varepsilon_i$ has variance $\omega_i^2$. Residuals are assumed uncorrelated across securities unless stated otherwise.
+
+\section{The Treynor--Black model}
+
+\citet{treynorblack1973} split the investor's problem in two. The investor holds the market portfolio for its risk premium and an \emph{active portfolio} of mispriced securities for its alpha. Because the active portfolio is built from residual returns, it is uncorrelated with the market, and the two-asset version of the mean-variance solution of Week 1 applies.
+
+\begin{proposition}[Treynor and Black, 1973]
+The weights of the active portfolio are proportional to $\alpha_i/\omega_i^2$. The maximal Sharpe ratio of the combination of the market and the active portfolio is
+\begin{equation}
+\SR^2 = \SR^2_m + \sum_{i=1}^{N}\left(\frac{\alpha_i}{\omega_i}\right)^2. \label{eq:tb}
+\end{equation}
+\end{proposition}
+
+\textit{Proof sketch.} With uncorrelated residuals, the covariance matrix of residual returns is diagonal, so $\bm\Sigma^{-1}\bm\alpha$ has elements $\alpha_i/\omega_i^2$. The appraisal ratio of the active portfolio with these weights is $\sqrt{\sum_i(\alpha_i/\omega_i)^2}$, and the Sharpe ratio of two uncorrelated assets combined optimally is the square root of the sum of their squared Sharpe ratios. $\square$
+
+The result has two intuitive features. A security with a large alpha deserves a large position, but only in proportion to the precision of the bet, measured by the inverse residual variance. And every additional independent source of alpha raises the attainable Sharpe ratio, but in quadrature: doubling the number of equally good independent bets multiplies the active contribution by $\sqrt 2$, not by two.
+
+\subsection{How much to invest in the active portfolio}
+
+The proposition gives the composition of the active portfolio; the investor must also decide how much to hold relative to the market. Let the active portfolio have alpha $\alpha_A$, residual variance $\omega_A^2$ and beta $\beta_A$, and let the market have expected excess return $\mu_m$ and variance $\sigma_m^2$. The initial weight of the active portfolio in a two-asset mean-variance problem is the ratio of their reward-to-risk ratios, and an adjustment accounts for the market exposure the active portfolio already carries:
+\begin{equation}
+w_A^0 = \frac{\alpha_A/\omega_A^2}{\mu_m/\sigma_m^2}, \qquad w_A^* = \frac{w_A^0}{1 + (1-\beta_A)w_A^0}. \label{eq:tbweight}
+\end{equation}
+
+\begin{example}[Sizing the active portfolio]
+An active portfolio has $\alpha_A = 2\%$, $\omega_A = 15\%$ and $\beta_A = 1.2$; the market has $\mu_m = 6\%$ and $\sigma_m = 16\%$. Then $w_A^0 = (0.02/0.0225)/(0.06/0.0256) = 0.379$ and $w_A^* = 0.379/(1 - 0.2\times0.379) = 0.410$. The investor holds 41\% in the active portfolio and 59\% in the market. A seemingly modest alpha justifies a large position because it is uncorrelated with the market; the size falls quickly, however, if the alpha forecast is shrunk to reflect estimation error, as Section 5 recommends.
+\end{example}
+
+\section{Value added and the information ratio}
+
+Grinold and Kahn measure a manager's performance against a benchmark. Let $\alpha_P$ be the expected active return of the portfolio and $\psi_P$ its active risk (tracking error). The \emph{information ratio} is $\IR = \alpha_P/\psi_P$. A manager or investor with aversion to active risk $\lambda$ evaluates the portfolio by its \emph{value added}
+\begin{equation}
+\mathit{VA} = \alpha_P - \lambda\psi_P^2 = \IR\cdot\psi_P - \lambda\psi_P^2.
+\end{equation}
+Because the information ratio does not depend on the scale of active positions, the manager chooses the level of active risk by maximising over $\psi_P$, which gives
+\begin{equation}
+\psi^*_P = \frac{\IR}{2\lambda}, \qquad \mathit{VA}^* = \frac{\IR^2}{4\lambda}. \label{eq:va}
+\end{equation}
+The value a manager can add is therefore proportional to the square of the information ratio. Skill determines the information ratio; risk preferences determine only how aggressively that skill is used. A manager with a high information ratio should take more active risk, which explains why the information ratio is the central measure of an active investment process.
+
+\subsection{Active risk and residual risk}
+
+Two related notions of risk are used. \emph{Residual risk} is the volatility of the return not explained by the benchmark, $\omega = \sigma(\varepsilon)$ in the regression $R_p = \beta R_B + \varepsilon$. \emph{Active risk} is the volatility of the difference $R_p - R_B$, and it includes the effect of any deviation of beta from one: $\psi^2 = (\beta - 1)^2\sigma_B^2 + \omega^2$. A manager who holds a beta of 1.1 against a benchmark with 16\% volatility incurs 1.6\% of active risk from the beta bet alone. Grinold and Kahn recommend separating benchmark timing, which is a bet on the market, from residual return, which is the subject of stock selection, so that each can be evaluated with its own information ratio.
+
+\section{The fundamental law of active management}
+
+\subsection{Statement}
+
+The \emph{information coefficient} $\mathit{IC}$ is the correlation between a manager's forecasts of residual returns and the residual returns that subsequently occur. \emph{Breadth} $\mathit{BR}$ is the number of independent forecasts made per year.
+
+\begin{proposition}[Fundamental law, Grinold 1989]
+If each forecast has the same information coefficient and forecasts are independent, the information ratio of the optimal active portfolio is approximately
+\begin{equation}
+\IR \approx \mathit{IC}\cdot\sqrt{\mathit{BR}}. \label{eq:fl}
+\end{equation}
+\end{proposition}
+
+\subsection{A derivation}
+
+Standardise residual returns as $\theta_i = \varepsilon_i/\omega_i$ with unit variance, and suppose the manager observes a standardised score $z_i$ with unit variance and correlation $\mathit{IC}$ with $\theta_i$. The best linear forecast of the standardised residual return is $\E[\theta_i\mid z_i] = \mathit{IC}\cdot z_i$, so the forecast alpha in return units is
+\begin{equation}
+\alpha_i = \omega_i\cdot\mathit{IC}\cdot z_i. \label{eq:refine}
+\end{equation}
+The Treynor--Black weights give an appraisal ratio of $\sqrt{\sum_i(\alpha_i/\omega_i)^2} = \mathit{IC}\sqrt{\sum_i z_i^2}$. Since the scores have unit variance, $\sum_i z_i^2 \approx N$, which gives \eqref{eq:fl} for a single period with $N$ independent bets. Repeating the exercise in independent periods adds breadth in the same way. The derivation is an approximation because it treats the forecast as known exactly in conditional expectation and ignores the variation of realised IC around its mean.
+
+\subsection{Interpretation and limits}
+
+Equation \eqref{eq:fl} formalises a trade-off between skill and breadth. A concentrated discretionary manager who holds twenty positions for a year and forecasts each with an IC of 0.10 achieves an information ratio of about $0.10\sqrt{20} = 0.45$. A quantitative manager who forecasts 1{,}000 stocks each quarter with an IC of 0.02 can in principle achieve $0.02\sqrt{4000} = 1.26$. Small forecasting skill applied widely can therefore match or exceed large skill applied narrowly.
+
+Three qualifications reduce the theoretical figure substantially in practice. First, forecasts are rarely independent. If $N$ bets have pairwise correlation $\rho$, the effective breadth is approximately $N/(1+(N-1)\rho)$, which is bounded by $1/\rho$ as $N$ grows. A thousand bets that share a common component with correlation 0.01 contribute fewer than one hundred effective bets per period. Second, constraints prevent the manager from holding the Treynor--Black portfolio. \citet{clarke2002} introduce the \emph{transfer coefficient} $\mathit{TC}$, the correlation between the risk-adjusted forecasts and the risk-adjusted active weights actually held, and extend the law to
+\begin{equation}
+\IR \approx \mathit{TC}\cdot\mathit{IC}\cdot\sqrt{\mathit{BR}}. \label{eq:fl_tc}
+\end{equation}
+A long-only constraint is particularly costly: it prevents underweighting stocks below zero, so negative views on small benchmark constituents are almost entirely lost, and transfer coefficients of long-only portfolios are often well below 0.5. Third, transaction costs grow with breadth and turnover, so the gain from high breadth must be weighed against the cost of trading, a theme that returns in the factor and statistical arbitrage strategies of Weeks 5 and 7.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Breadth (independent bets per year)},ylabel={Information ratio},
+  xmode=log,xmin=10,xmax=10000,ymin=0,ymax=2.2,grid=both,legend pos=north west,legend style={font=\small}]
+\addplot[thick,blue,domain=10:10000,samples=80] {0.01*sqrt(x)};
+\addlegendentry{$\mathit{IC} = 0.01$}
+\addplot[thick,orange,domain=10:10000,samples=80] {0.02*sqrt(x)};
+\addlegendentry{$\mathit{IC} = 0.02$}
+\addplot[thick,red,domain=10:10000,samples=80] {0.05*sqrt(x)};
+\addlegendentry{$\mathit{IC} = 0.05$}
+\addplot[thick,black,domain=10:10000,samples=80] {0.10*sqrt(x)};
+\addlegendentry{$\mathit{IC} = 0.10$}
+\end{axis}
+\end{tikzpicture}
+\caption{The fundamental law: information ratio as a function of breadth for four information coefficients, assuming independent bets and a transfer coefficient of one.}
+\label{fig:fl}
+\end{figure}
+
+\section{From raw signals to alphas}
+
+Equation \eqref{eq:refine} gives a practical recipe, often summarised as ``alpha equals volatility times IC times score''. A raw signal, such as a valuation discount or an analyst's conviction ranking, is first standardised across the investable universe to a score $z_i$ with mean zero and unit variance. It is then multiplied by the residual volatility of the stock and by an estimate of the signal's IC. This refinement has three effects. It puts forecasts in return units, so they can be compared with costs. It shrinks forecasts towards zero in proportion to the signal's demonstrated reliability, which protects the portfolio from noise. And it scales forecasts by volatility, because a given amount of skill implies larger return deviations for more volatile stocks. Combining \eqref{eq:refine} with the Treynor--Black weights gives positions proportional to $\mathit{IC}\cdot z_i/\omega_i$: stronger scores and less volatile stocks receive larger positions.
+
+\subsection{Measuring and combining signals}
+
+In practice the information coefficient is measured each period as the cross-sectional correlation, often the rank correlation, between the signal and subsequent residual returns. Its time series has a mean and a standard deviation, and the ratio of the two is approximately the per-period information ratio of a portfolio that trades on the signal. A signal with a mean monthly IC of 0.03 and a standard deviation of 0.10 has a per-period information ratio of about 0.3, or $0.3\sqrt{12} = 1.04$ annualised, and over ten years the mean IC has a $t$-statistic of $0.03/(0.10/\sqrt{120}) = 3.3$. The variability of the IC over time, which the simple fundamental law ignores, is therefore as important as its average level.
+
+Managers rarely rely on a single signal. If two standardised signals have information coefficients $\mathit{IC}_1$ and $\mathit{IC}_2$ and are correlated with each other with coefficient $\rho$, the optimally weighted combination has
+\begin{equation}
+\mathit{IC}_{\text{combined}} = \sqrt{\frac{\mathit{IC}_1^2 + \mathit{IC}_2^2 - 2\rho\,\mathit{IC}_1\mathit{IC}_2}{1-\rho^2}}. \label{eq:iccombo}
+\end{equation}
+Two signals with an IC of 0.03 each combine to an IC of 0.042 if they are uncorrelated, but only 0.035 if their correlation is 0.5, and 0.051 if it is $-0.3$. Diversification across signals is therefore valuable in the same way as diversification across assets, which anticipates the combination of value and momentum in Week 5.
+
+\subsection{Costs and the net information ratio}
+
+Every forecast must be traded, and trading costs reduce alpha in proportion to turnover. If a strategy turns over its portfolio $k$ times a year and each unit of turnover costs $c$, the net expected active return is approximately $\alpha - kc$. Signals that decay quickly require high turnover; their gross information ratio may be high but their net information ratio low. A practical portfolio construction process therefore weighs the expected alpha of each trade against its cost, trades partially towards the target portfolio, and favours signals whose information decays slowly. These considerations explain why breadth, in the sense of the fundamental law, is costly to obtain.
+
+\section{Discretionary and quantitative processes}
+
+The framework clarifies the difference between the two main styles of fundamental active management described by \citet[chapters 7 and 9]{pedersen2015}. Discretionary managers rely on high IC from deep research on a small number of companies, accept low breadth and typically hold concentrated portfolios. Quantitative managers apply many weak signals systematically to large universes and depend on breadth, diversification across signals and careful control of costs. Neither style is superior in principle. The fundamental law shows instead what each must achieve: a discretionary manager with twenty independent annual bets needs an IC of about 0.11 for an information ratio of 0.5, while a quantitative manager with 2{,}000 effective bets per year needs an IC of only about 0.011.
+
+The worked-examples notebook simulates signals with a known IC, builds Treynor--Black portfolios, and verifies the fundamental law, including the effects of correlated bets and of a long-only constraint on the transfer coefficient.
+
+\section{Summary}
+
+The Treynor--Black model shows that positions should be proportional to alpha divided by residual variance and that each independent source of alpha raises the attainable Sharpe ratio in quadrature. Value added is proportional to the square of the information ratio, which is therefore the central measure of skill, while risk aversion determines only how aggressively that skill is used. The fundamental law decomposes the information ratio into skill (IC), breadth and the efficiency of implementation (TC), and shows that weak signals applied widely can rival strong signals applied narrowly. Raw signals must be converted into alphas by scaling with volatility and IC, which shrinks noisy forecasts towards zero. In practice correlated bets, constraints, variable ICs and transaction costs reduce realised information ratios well below their theoretical values.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item A manager claims an IC of 0.05 on 500 stocks rebalanced monthly. Compute the implied information ratio and explain why you would doubt it.
+\item Why does the long-only constraint reduce the transfer coefficient more for small-cap benchmarks than for large-cap benchmarks?
+\item Two analysts cover the same stocks with ICs of 0.06 and 0.04, and their forecasts have a correlation of 0.6. Use equation \eqref{eq:iccombo} to compute the IC of the optimal combination. Should the firm keep both analysts?
+\item Explain the difference between active risk and residual risk, and why a manager might want to report them separately.
+\item In what sense is the fundamental law an upper bound rather than a forecast of performance?
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet{grinold1989} and \citet{clarke2002} are the core readings; \citet[chapters 5, 6 and 10]{grinoldkahn2000} give the full treatment; \citet[chapter 9]{pedersen2015} describes quantitative equity processes.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Clarke et~al.(2002)Clarke, de Silva, and Thorley]{clarke2002} Clarke, R., de Silva, H., \& Thorley, S. (2002). Portfolio constraints and the fundamental law of active management. \textit{Financial Analysts Journal}, 58(5), 48--66.
+\bibitem[Grinold(1989)]{grinold1989} Grinold, R. C. (1989). The fundamental law of active management. \textit{Journal of Portfolio Management}, 15(3), 30--37.
+\bibitem[Grinold and Kahn(2000)]{grinoldkahn2000} Grinold, R. C., \& Kahn, R. N. (2000). \textit{Active Portfolio Management} (2nd ed.). McGraw-Hill.
+\bibitem[Pedersen(2015)]{pedersen2015} Pedersen, L. H. (2015). \textit{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}. Princeton University Press.
+\bibitem[Treynor and Black(1973)]{treynorblack1973} Treynor, J. L., \& Black, F. (1973). How to use security analysis to improve portfolio selection. \textit{Journal of Business}, 46(1), 66--86.
+\end{thebibliography}
+
+\end{document}

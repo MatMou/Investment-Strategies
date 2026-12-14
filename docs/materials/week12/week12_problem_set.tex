@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\solfalse
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 12: Answer set\else Problem Set 12\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 12: Strategic and Tactical Asset Allocation}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due one week after the final lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: The long-horizon investor (10 marks)}
+
+\question{10}{An investor with constant relative risk aversion can invest in an equity index with expected excess return 5\% and volatility 18\%, and in a risk-free asset.}
+\begin{parts}
+\item Using Merton (1969), compute the optimal equity share for risk aversion $\gamma = 3$ and $\gamma = 2$. \marksof{3}
+\item Does the optimal share depend on the investment horizon in this model? Explain. \marksof{2}
+\item Explain, following Campbell and Viceira (2002), how predictability of returns from valuation ratios changes the answer for a long-horizon investor. \marksof{3}
+\item Why is the Merton allocation an unreliable guide in practice even if the model is correct? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $w^* = 0.05/(3 \times 0.0324) = \mathbf{0.514}$; with $\gamma = 2$, $w^* = \mathbf{0.772}$.
+
+(b) No. With constant investment opportunities and constant relative risk aversion, the investor solves the same one-period problem at every date, so the optimal share is the same for every horizon.
+
+(c) If high valuations predict low future returns, equity returns are negatively correlated with changes in expected future returns: a price fall raises expected returns. This mean reversion makes equities less risky over long horizons, and a long-horizon investor adds an intertemporal hedging demand, holding more equities than a short-horizon investor with the same risk aversion.
+
+(d) The allocation is proportional to the expected excess return, which is estimated very imprecisely. A one percentage point error in the equity premium changes the optimal share by 20\% of its value here. Risk aversion is also hard to measure.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 3, (d) 2.}
+
+\section*{Section B: Risk parity (12 marks)}
+
+\question{12}{Equities have volatility 16\% and expected excess return 5\%; government bonds have volatility 6\% and expected excess return 2\%. The correlation is 0.2.}
+\begin{parts}
+\item Compute the equal-risk-contribution weights, the portfolio volatility and the leverage needed to reach 10\% volatility. \marksof{4}
+\item Compute the volatility of a 60/40 portfolio and the share of its risk contributed by equities. \marksof{4}
+\item Compute the expected excess returns and Sharpe ratios of the levered risk parity portfolio and the 60/40 portfolio. \marksof{2}
+\item Explain the argument of Asness, Frazzini and Pedersen (2012) for why risk parity can earn a higher Sharpe ratio, and name one risk of the strategy. \marksof{2}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) With two assets, $w_i \propto 1/\sigma_i$: $w_{\text{eq}} = (1/16)/(1/16 + 1/6) = \mathbf{0.273}$, $w_{\text{bond}} = \mathbf{0.727}$. Variance $= 0.273^2 \times 0.0256 + 0.727^2 \times 0.0036 + 2 \times 0.273 \times 0.727 \times 0.2 \times 0.16 \times 0.06 = 0.00457$, so $\sigma_p = \mathbf{6.76\%}$. Leverage $= 10/6.76 = \mathbf{1.48}$.
+
+(b) $\sigma_{60/40} = \mathbf{10.35\%}$. Equity risk contribution $= 0.6 \times (0.6 \times 0.0256 + 0.4 \times 0.00192)/0.1035 = 0.0935$, which is $\mathbf{90.3\%}$ of total risk.
+
+(c) Unlevered risk parity: $0.273 \times 5\% + 0.727 \times 2\% = 2.82\%$; levered: $1.48 \times 2.82\% = \mathbf{4.17\%}$ with Sharpe ratio $\mathbf{0.417}$. 60/40: $\mathbf{3.80\%}$ with Sharpe ratio $\mathbf{0.367}$.
+
+(d) Many investors cannot or will not borrow, so they overweight high-risk assets such as equities to reach their return targets, which lowers the risk-adjusted returns of those assets relative to low-risk assets. An investor who can use leverage holds a risk-balanced portfolio and levers it, earning the higher Sharpe ratio of low-risk assets. Risks: rising correlation between bonds and equities, for example when inflation rises; higher funding costs or the loss of access to leverage; losses in a sharp bond sell-off.
+
+\textit{Marking:} (a) 4, (b) 4, (c) 2, (d) 2.}
+
+\section*{Section C: The Black--Litterman model (12 marks)}
+
+\question{12}{Two asset classes have covariance matrix $\bm\Sigma = \begin{pmatrix}0.040 & 0.006\\0.006 & 0.010\end{pmatrix}$ and market weights $(0.6, 0.4)$. Market risk aversion is $\gamma = 2.5$ and $\tau = 0.05$.}
+\begin{parts}
+\item Compute the equilibrium expected excess returns $\bm\Pi$. \marksof{3}
+\item An investor believes asset 1 will outperform asset 2 by 2\% per year, with uncertainty $\Omega = \bm P\tau\bm\Sigma\bm P'$ where $\bm P = (1, -1)$. Compute $\Omega$ and the equilibrium outperformance $\bm P\bm\Pi$. \marksof{3}
+\item Compute the posterior expected returns $\bm\mu_{\mathit{BL}}$ and the implied outperformance. \marksof{4}
+\item Compute the optimal weights $\bm w = (\gamma\bm\Sigma)^{-1}\bm\mu_{\mathit{BL}}$ and interpret the change from the market weights. \marksof{2}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) $\bm\Sigma\bm w_{\text{mkt}} = (0.0264, 0.0076)'$, so $\bm\Pi = 2.5 \times (0.0264, 0.0076)' = (\mathbf{6.60\%}, \mathbf{1.90\%})'$.
+
+(b) $\bm P\bm\Sigma\bm P' = 0.040 + 0.010 - 2 \times 0.006 = 0.038$, so $\Omega = 0.05 \times 0.038 = \mathbf{0.0019}$. $\bm P\bm\Pi = \mathbf{4.70\%}$.
+
+(c) $\tau\bm\Sigma\bm P' = 0.05 \times (0.034, -0.004)' = (0.0017, -0.0002)'$. The scalar $(\bm P\tau\bm\Sigma\bm P' + \Omega)^{-1} = 1/0.0038$, and $\bm q - \bm P\bm\Pi = -0.027$. Thus
+\[\bm\mu_{\mathit{BL}} = \begin{pmatrix}0.066\\0.019\end{pmatrix} + \begin{pmatrix}0.0017\\-0.0002\end{pmatrix}\frac{-0.027}{0.0038} = \begin{pmatrix}\mathbf{5.39\%}\\\mathbf{2.04\%}\end{pmatrix},\]
+with implied outperformance $\mathbf{3.35\%}$, halfway between equilibrium and the view because the view and the prior have equal precision.
+
+(d) $\bm w = (\mathbf{0.458}, \mathbf{0.542})$. The view, which implies a smaller outperformance of asset 1 than equilibrium does, shifts weight from asset 1 to asset 2, only along the direction of the view portfolio and by an amount governed by the investor's confidence.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 4, (d) 1 + 1.}
+
+\section*{Section D: Brinson attribution (8 marks)}
+
+\question{8}{A balanced fund's benchmark holds 60\% equities and 40\% bonds, which returned 10\% and 3\%. The fund held 70\% equities and 30\% bonds, and its equity and bond portfolios returned 9\% and 4\%.}
+\begin{parts}
+\item Compute the benchmark and fund returns. \marksof{2}
+\item Compute the allocation, selection and interaction effects, and check that they sum to the active return. \marksof{4}
+\item Interpret the results. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $R_b = 0.6 \times 10\% + 0.4 \times 3\% = \mathbf{7.2\%}$; $R_p = 0.7 \times 9\% + 0.3 \times 4\% = \mathbf{7.5\%}$; active return $= 0.3\%$.
+
+(b) Allocation $= 0.1 \times (10 - 7.2) + (-0.1)(3 - 7.2) = \mathbf{+0.70\%}$. Selection $= 0.6 \times (-1) + 0.4 \times 1 = \mathbf{-0.20\%}$. Interaction $= 0.1 \times (-1) + (-0.1)(1) = \mathbf{-0.20\%}$. Sum $= 0.30\%$.
+
+(c) The fund added value by overweighting equities, which outperformed; its equity managers underperformed their benchmark while its bond managers outperformed; the interaction is negative because the fund overweighted the asset class in which its selection was poor. One year of attribution says nothing about skill.
+
+\textit{Marking:} (a) 2, (b) 4, (c) 2.}
+
+\section*{Section E: Rebalancing rules (8 marks)}
+
+\question{8}{An investor holds 50\% in a stock index and 50\% in cash earning zero, starting with wealth 1. Consider two two-period scenarios: in the \emph{reversal} scenario the index returns $+50\%$ and then $-33.3\%$; in the \emph{trend} scenario it returns $+50\%$ twice.}
+\begin{parts}
+\item Compute terminal wealth for buy-and-hold and for constant mix (rebalancing to 50/50 after the first period) in both scenarios. \marksof{4}
+\item Explain the results using Perold and Sharpe (1988), and relate them to the trend-following strategies of Week 6. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Reversal: buy-and-hold $= 0.5 \times 1.5 \times 0.667 + 0.5 = \mathbf{1.000}$; constant mix $= 1.25 \times (0.5 \times 0.667 + 0.5) = \mathbf{1.042}$. Trend: buy-and-hold $= 0.5 \times 2.25 + 0.5 = \mathbf{1.625}$; constant mix $= 1.25 \times 1.25 = \mathbf{1.5625}$.
+
+(b) Constant mix sells the risky asset after rises and buys after falls, which produces a concave payoff: it beats buy-and-hold when prices oscillate and lags when they trend. It is effectively short volatility, or short a straddle. Trend-following does the opposite, buying after rises and selling after falls, and has a convex payoff like CPPI. Rebalancing investors and trend-followers are thus natural counterparties.
+
+\textit{Marking:} (a) 1 per value, (b) 4.}
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}

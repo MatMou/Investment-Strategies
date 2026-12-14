@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\solfalse
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 5: Answer set\else Problem Set 5\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 5: Systematic Factor Strategies}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due before the Week 6 lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: Portfolio sorts (10 marks)}
+
+\question{10}{Stocks are sorted each month into quintiles on a characteristic. Over the sample, the quintile portfolios have the following average monthly excess returns and market betas, and the market's average monthly excess return is 0.50\%.
+
+\begin{center}\begin{tabular}{lccccc}\toprule
+Quintile & 1 (low) & 2 & 3 & 4 & 5 (high)\\\midrule
+Mean excess return (\%) & 0.55 & 0.70 & 0.80 & 0.95 & 1.20\\
+Market beta & 1.10 & 1.02 & 0.98 & 0.97 & 1.05\\\bottomrule
+\end{tabular}\end{center}}
+\begin{parts}
+\item Compute the average return and the market beta of the long-short portfolio (quintile 5 minus quintile 1). \marksof{3}
+\item Compute the CAPM alpha of the long-short portfolio, monthly and annualised. \marksof{3}
+\item What pattern in the table would be required for the CAPM to explain the spread? \marksof{2}
+\item State two advantages of portfolio sorts over a pooled regression of returns on the characteristic. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Mean $= 1.20 - 0.55 = \mathbf{0.65\%}$ per month; beta $= 1.05 - 1.10 = \mathbf{-0.05}$.
+
+(b) $\alpha = 0.65 - (-0.05)(0.50) = \mathbf{0.675\%}$ per month, or $\mathbf{8.1\%}$ per year.
+
+(c) Betas would have to rise from quintile 1 to quintile 5, with a beta spread of $0.65/0.50 = 1.3$. In the table betas are flat, so the CAPM cannot explain the spread.
+
+(d) Any two of: no functional form is imposed; the long-short return is a tradable portfolio whose Sharpe ratio and drawdowns can be studied; averaging within portfolios removes idiosyncratic noise; outliers have limited influence.
+
+\textit{Marking:} (a) 3, (b) 2 for the monthly and 1 for the annual alpha, (c) 2, (d) 2.}
+
+\section*{Section B: Time-series factor regressions (12 marks)}
+
+\question{12}{The monthly excess returns of a ``quality value'' smart beta fund are regressed on the Fama and French (1993) factors. The estimates are: $\hat\alpha = 0.15\%$ (standard error 0.10\%), $\hat b_{\text{MKT}} = 1.02$, $\hat s_{\text{SMB}} = 0.45$, $\hat h_{\text{HML}} = 0.30$. The annual factor premia are 6\% for MKT, 2\% for SMB and 3\% for HML.}
+\begin{parts}
+\item Decompose the fund's expected annual excess return into alpha and factor contributions. \marksof{4}
+\item Test whether the alpha differs significantly from zero at the 5\% level. \marksof{2}
+\item The fund charges 0.60\% per year, while a combination of cheap index products could replicate its factor exposures for 0.15\%. Is the fee justified? \marksof{3}
+\item Explain why adding profitability and investment factors (Fama and French, 2015) could change the estimated alpha of this fund. \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Alpha $= 12 \times 0.15 = \mathbf{1.80\%}$; market $= 1.02 \times 6 = \mathbf{6.12\%}$; size $= 0.45 \times 2 = \mathbf{0.90\%}$; value $= 0.30 \times 3 = \mathbf{0.90\%}$; total $= \mathbf{9.72\%}$.
+
+(b) $t = 0.15/0.10 = \mathbf{1.5} < 1.96$: not significant.
+
+(c) The fund delivers mostly factor exposure, worth about 7.9\% per year of expected excess return, available more cheaply. The fee premium of 0.45\% is justified only if the alpha of 1.8\% is genuine; with $t = 1.5$ the evidence is weak, and the Week 1 analysis shows that a long sample would be needed to confirm it. A cautious investor would not pay the extra fee on this evidence.
+
+(d) A ``quality'' fund is likely to load positively on profitability (RMW) and possibly on investment (CMA). These factors carried positive premia over most samples, so part of the three-factor alpha may be compensation for exposures omitted from the model. Adding them would reallocate that return from alpha to factor contributions, and the estimated alpha would probably fall.
+
+\textit{Marking:} (a) 4, (b) 2, (c) 3, (d) 3.}
+
+\section*{Section C: Fama--MacBeth regressions (10 marks)}
+
+\question{10}{In five consecutive months the cross-sectional slope on log book-to-market is estimated as $0.8\%$, $-0.3\%$, $0.5\%$, $1.1\%$, $0.2\%$.}
+\begin{parts}
+\item Compute the Fama--MacBeth estimate, its standard error and its $t$-statistic. \marksof{4}
+\item Suppose the same mean and standard deviation had been obtained over 600 months. Recompute the $t$-statistic. \marksof{2}
+\item Explain why the Fama--MacBeth standard error is robust to cross-sectional correlation of residuals but not to serial correlation in the slopes, and how the latter can be addressed. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Mean $= \mathbf{0.46\%}$; standard deviation $= 0.541\%$; standard error $= 0.541/\sqrt5 = \mathbf{0.242\%}$; $t = \mathbf{1.90}$.
+
+(b) $t = 0.46/(0.541/\sqrt{600}) = \mathbf{20.8}$. (The example is purely arithmetical; a realistic monthly slope has a much larger standard deviation relative to its mean.)
+
+(c) Each month's slope uses the whole cross-section, so any cross-sectional correlation of residuals in that month is reflected in the dispersion of the slope over time. The standard error is computed from that time-series dispersion, so it captures the effect automatically. It assumes, however, that the monthly slopes are independent over time. If characteristics are persistent and returns are measured over overlapping horizons, slopes are serially correlated and the standard error is too small; a Newey and West (1987) correction to the time series of slopes addresses this.
+
+\textit{Marking:} (a) 4, (b) 2, (c) 2 for cross-sectional robustness, 2 for serial correlation and remedy.}
+
+\section*{Section D: Multiple testing (10 marks)}
+
+\question{10}{A researcher tests 200 candidate characteristics, none of which truly predicts returns. The tests are independent and two-sided at the 5\% level.}
+\begin{parts}
+\item How many characteristics are expected to appear significant? What is the probability of at least one false discovery? \marksof{3}
+\item Compute the Bonferroni significance level per test that keeps the probability of any false discovery at 5\%, and the corresponding critical $t$-statistic. \marksof{3}
+\item Compare your answer with the threshold of about 3 recommended by Harvey, Liu and Zhu (2016), and explain the evidence of McLean and Pontiff (2016) on what happens to anomaly returns after publication. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $200 \times 0.05 = \mathbf{10}$ expected false discoveries. $P(\geq 1) = 1 - 0.95^{200} \approx \mathbf{1.000}$.
+
+(b) $0.05/200 = \mathbf{0.00025}$, two-sided, so the critical value is $\Phi^{-1}(1 - 0.000125) = \mathbf{3.66}$.
+
+(c) Bonferroni is conservative because it controls the probability of any false discovery and ignores correlation among tests; Harvey, Liu and Zhu (2016) model the publication process and the number of tests implicitly conducted in the literature and arrive at a threshold near 3, between the conventional 1.96 and the Bonferroni 3.66. McLean and Pontiff (2016) find that anomaly returns are lower after the original sample ends, which indicates overfitting, and lower again after publication, which indicates that investors trade on published findings. Both results imply that backtested factor premia overstate future premia.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 2 for the comparison and 2 for McLean and Pontiff.}
+
+\section*{Section E: Combining factors (8 marks)}
+
+\question{8}{Value and momentum strategies each have a Sharpe ratio of 0.40 and the same volatility. Their correlation is $-0.5$.}
+\begin{parts}
+\item Compute the Sharpe ratio of the equal-weighted combination. \marksof{3}
+\item Recompute it for correlations of 0 and 0.5. \marksof{2}
+\item Give an economic explanation of the negative correlation between value and momentum. \marksof{3}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) With volatility $\sigma$ each, the combination has mean $0.4\sigma$ and volatility\[\sigma\sqrt{0.25 + 0.25 + 2(0.25)(-0.5)} = 0.5\sigma,\]so $\SR = \mathbf{0.80}$.
+
+(b) $\rho = 0$: $0.4\sqrt{2} = \mathbf{0.566}$. $\rho = 0.5$: $0.4\sqrt{2/1.5} = \mathbf{0.462}$.
+
+(c) A stock whose price has fallen sharply becomes cheap relative to fundamentals (a value buy) while being a recent loser (a momentum sell), and vice versa for stocks that have risen. The two signals are therefore mechanically opposed for many stocks, and their returns tend to move in opposite directions when prices revert or trend.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 3.}
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}

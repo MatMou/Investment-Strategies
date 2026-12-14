@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\soltrue
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 4: Answer set\else Problem Set 4\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 4: Fundamental Active Investing II: The Theory of Active Management}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due before the Week 5 lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: The Treynor--Black model (12 marks)}
+
+\question{12}{An analyst covers three stocks with forecast alphas $\alpha = (2.0\%, 1.0\%, -1.5\%)$ per year and residual volatilities $\omega = (20\%, 15\%, 25\%)$. Residuals are uncorrelated. The market has a Sharpe ratio of 0.40.}
+\begin{parts}
+\item Compute the unscaled Treynor--Black weights $\alpha_i/\omega_i^2$ and express them as fractions of their sum. Interpret the sign of the third weight. \marksof{4}
+\item Compute the appraisal ratio of the active portfolio and the maximal Sharpe ratio of the combination with the market. \marksof{4}
+\item Verify the appraisal ratio by computing the alpha and residual volatility of the active portfolio with the unscaled weights. \marksof{2}
+\item The analyst's forecasts are in fact noisy. Explain qualitatively how the weights should change if the forecast for stock 1 is known to be less reliable than the others. \marksof{2}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) $0.02/0.04 = 0.500$; $0.01/0.0225 = 0.444$; $-0.015/0.0625 = -0.240$. Their sum is $0.704$, so the normalised weights are $\mathbf{0.710}$, $\mathbf{0.631}$ and $\mathbf{-0.341}$. The negative weight is a short position in stock 3, which is expected to underperform its CAPM return.
+
+(b) The appraisal ratio is\[\mathit{AR} = \sqrt{0.10^2 + 0.0667^2 + 0.06^2} = \sqrt{0.018044} = \mathbf{0.134}.\] Combined Sharpe ratio $= \sqrt{0.40^2 + 0.018044} = \mathbf{0.422}$.
+
+(c) The alpha and residual variance of the active portfolio are\[\alpha_A = 0.5 \times 0.02 + 0.444 \times 0.01 + 0.24 \times 0.015 = 0.01804,\]\[\omega_A^2 = 0.5^2 \times 0.04 + 0.444^2 \times 0.0225 + 0.24^2 \times 0.0625 = 0.018044,\]so residual volatility $= 0.1343$ and the ratio is $0.01804/0.1343 = 0.134$, as in (b).
+
+(d) The forecast alpha of stock 1 should be shrunk towards zero, in proportion to its lower information coefficient, before computing the weight (alpha refinement, $\alpha_i = \omega_i \cdot \mathit{IC}_i \cdot z_i$). Its position falls, and the active portfolio's expected appraisal ratio falls too.
+
+\textit{Marking:} (a) 3 for the weights and 1 for the interpretation, (b) 2 + 2, (c) 2, (d) 2.}
+
+\section*{Section B: The fundamental law (12 marks)}
+
+\question{12}{Manager A forecasts 20 stocks once a year with an information coefficient of 0.10. Manager B forecasts 1{,}000 stocks once a quarter with an information coefficient of 0.02.}
+\begin{parts}
+\item Assuming independent forecasts and no constraints, compute each manager's information ratio. \marksof{3}
+\item Manager B runs a long-only fund with a transfer coefficient of 0.35. Compute its information ratio. \marksof{2}
+\item Suppose instead that B's forecasts within each quarter have a pairwise correlation of 0.01, while forecasts in different quarters are independent. Compute B's effective breadth per year and its information ratio without the long-only constraint. \marksof{4}
+\item Combine (b) and (c). Which manager would you hire, and what else would you need to know? \marksof{3}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) $\IR_A = 0.10\sqrt{20} = \mathbf{0.447}$. $\IR_B = 0.02\sqrt{4000} = \mathbf{1.265}$.
+
+(b) $0.35 \times 1.265 = \mathbf{0.443}$.
+
+(c) Effective bets per quarter $= 1000/(1 + 999 \times 0.01) = 91.0$, so effective breadth per year $= 4 \times 91.0 = \mathbf{364}$ and $\IR = 0.02\sqrt{364} = \mathbf{0.382}$.
+
+(d) Combining both, $\IR_B \approx 0.35 \times 0.382 = \mathbf{0.134}$, far below A's 0.447 (which would itself be lower under any correlation or constraint affecting A). On these numbers A is preferable. A complete answer also asks about the evidence behind each IC (track record length, as in Week 1), the correlation of A's twenty bets, A's own constraints, transaction costs and capacity, and fees.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 2 for breadth and 2 for the IR, (d) 1 for the number, 2 for the discussion.}
+
+\section*{Section C: Value added and aggressiveness (10 marks)}
+
+\question{10}{Value added is $\mathit{VA} = \alpha_P - \lambda\psi_P^2$, with returns and active risk measured in per cent, and $\lambda = 0.10$.}
+\begin{parts}
+\item Derive the optimal active risk $\psi^*$ and the maximal value added as functions of $\IR$ and $\lambda$. \marksof{3}
+\item Compute $\psi^*$, the expected active return and $\mathit{VA}^*$ for a manager with $\IR = 0.5$. \marksof{3}
+\item The client becomes twice as averse to active risk. Recompute $\psi^*$ and $\mathit{VA}^*$. \marksof{2}
+\item By how much must the information ratio rise to restore the original value added? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $\mathit{VA} = \IR\,\psi - \lambda\psi^2$. Setting $d\mathit{VA}/d\psi = \IR - 2\lambda\psi = 0$ gives $\psi^* = \IR/(2\lambda)$ and $\mathit{VA}^* = \IR^2/(4\lambda)$.
+
+(b) $\psi^* = 0.5/0.2 = \mathbf{2.5\%}$, expected active return $= 0.5 \times 2.5 = \mathbf{1.25\%}$, $\mathit{VA}^* = 0.25/0.4 = \mathbf{0.625\%}$.
+
+(c) With $\lambda = 0.2$: $\psi^* = \mathbf{1.25\%}$ and $\mathit{VA}^* = \mathbf{0.3125\%}$.
+
+(d) $\mathit{VA}^*$ is proportional to $\IR^2/\lambda$, so the information ratio must rise by a factor $\sqrt 2$, to $\mathbf{0.707}$.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 2, (d) 2.}
+
+\section*{Section D: Alpha refinement (8 marks)}
+
+\question{8}{A quantitative signal has an information coefficient of 0.05. Stock X has a standardised score of $+1.5$ and residual volatility of 30\%; stock Y has a score of $-2.0$ and residual volatility of 15\%.}
+\begin{parts}
+\item Compute the refined alphas of the two stocks. \marksof{3}
+\item Compute the Treynor--Black weights $\alpha_i/\omega_i^2$ and explain why Y receives the larger absolute position even though its alpha is smaller in absolute value. \marksof{3}
+\item Why is it a mistake to use raw scores as alphas? \marksof{2}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) $\alpha_X = 0.30 \times 0.05 \times 1.5 = \mathbf{2.25\%}$; $\alpha_Y = 0.15 \times 0.05 \times (-2.0) = \mathbf{-1.50\%}$.
+
+(b) $w_X \propto 0.0225/0.09 = \mathbf{0.25}$; $w_Y \propto -0.015/0.0225 = \mathbf{-0.667}$. Equivalently $w_i \propto \mathit{IC}\,z_i/\omega_i$. Y has a stronger score and half the residual volatility, so each unit of position carries less risk per unit of expected alpha.
+
+(c) Raw scores are not in return units and ignore both the signal's reliability and the stock's volatility. Using them directly overstates alphas when the IC is small, ignores costs, and gives too much weight to volatile stocks relative to their information content.
+
+\textit{Marking:} (a) 3, (b) 2 for the weights and 1 for the explanation, (c) 2.}
+
+\section*{Section E: Constraints and the transfer coefficient (8 marks)}
+
+\question{8}{Explain, with reference to Clarke, de Silva and Thorley (2002), why a long-only constraint reduces the transfer coefficient, and why the reduction is larger for benchmarks with many small constituents. Suggest two ways in which a manager can raise the transfer coefficient.}
+\workspace{6cm}
+\solution{
+The unconstrained optimal active weight on stock $i$ is proportional to $\alpha_i/\omega_i^2$ and can be positive or negative. A long-only portfolio cannot hold an active weight below $-b_i$, where $b_i$ is the stock's benchmark weight. For a stock with a negative forecast and a small benchmark weight, the desired underweight is truncated at $-b_i$, so most of the information in negative forecasts is lost; in addition, the funds that would have come from short positions are unavailable to finance overweights. The correlation between the forecasts and the active weights actually held, the transfer coefficient, therefore falls. Benchmarks with many small constituents have many stocks with tiny $b_i$, so the truncation binds more often. Ways to raise the transfer coefficient include relaxing the long-only constraint (for example 130/30 structures), choosing a broader or equal-weighted benchmark, loosening sector or turnover constraints, and using an optimiser that accounts for constraints when forming the portfolio rather than truncating ex post.
+
+\textit{Marking:} mechanism 3, small constituents 2, two remedies 3 (1.5 each).}
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}

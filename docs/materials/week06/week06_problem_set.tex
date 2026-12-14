@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\solfalse
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 6: Answer set\else Problem Set 6\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 6: Trend-Following and Momentum}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due before the Week 7 lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: Time-series momentum positions (10 marks)}
+
+\question{10}{A trend-follower trades an equity index future, a bond future and an oil future, targeting 10\% annual volatility per position. The estimated annual volatilities are 18\%, 6\% and 35\%; the past twelve-month excess returns are $+8\%$, $-3\%$ and $+20\%$; next month's excess returns turn out to be $-2.0\%$, $+0.5\%$ and $+4.0\%$.}
+\begin{parts}
+\item Compute the notional position in each future per unit of capital. \marksof{3}
+\item Compute the return contribution of each position and the return of the equal-weighted portfolio of the three positions. \marksof{4}
+\item If the three positions were uncorrelated, what would be the ex ante annual volatility of the equal-weighted portfolio? Why do practitioners often scale the portfolio up afterwards? \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Equity: $+0.10/0.18 = \mathbf{+0.556}$. Bond: $-0.10/0.06 = \mathbf{-1.667}$. Oil: $+0.10/0.35 = \mathbf{+0.286}$.
+
+(b) Equity: $0.556 \times (-0.02) = -1.111\%$. Bond: $-1.667 \times 0.005 = -0.833\%$. Oil: $0.286 \times 0.04 = +1.143\%$. Sum $= -0.802\%$; equal-weighted portfolio $= -0.802/3 = \mathbf{-0.267\%}$.
+
+(c) $10\%/\sqrt3 = \mathbf{5.77\%}$. Diversification lowers portfolio volatility below the per-position target, so managers lever the portfolio to reach an overall risk target (for example 10\% or 15\%), which is cheap with futures because they require only margin.
+
+\textit{Marking:} (a) 3, (b) 3 for contributions and 1 for the portfolio, (c) 1 for the number and 2 for the explanation.}
+
+\section*{Section B: Cross-sectional momentum (10 marks)}
+
+\question{10}{Six stocks have the following returns from month $t-12$ to $t-2$ and in month $t+1$.
+
+\begin{center}\begin{tabular}{lcccccc}\toprule
+Stock & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+Formation return & $+25\%$ & $+12\%$ & $-8\%$ & $+30\%$ & $-15\%$ & $+2\%$\\
+Return in $t+1$ & $+1\%$ & $+2\%$ & $+3\%$ & $-1\%$ & $+5\%$ & $0\%$\\\bottomrule
+\end{tabular}\end{center}}
+\begin{parts}
+\item Form an equal-weighted portfolio long the two past winners and short the two past losers, and compute its return in $t+1$. \marksof{4}
+\item Why do standard momentum strategies skip month $t-1$ when forming the signal? \marksof{2}
+\item The month in this example is typical of what situation identified by Daniel and Moskowitz (2016)? Explain the mechanism. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Winners: stocks 4 and 1, average return $(-1\% + 1\%)/2 = 0\%$. Losers: stocks 5 and 3, average $(5\% + 3\%)/2 = 4\%$. Winners minus losers $= \mathbf{-4.0\%}$.
+
+(b) Returns over one month tend to reverse, because of bid-ask bounce, liquidity provision and short-term overreaction. Including the latest month would contaminate the momentum signal with this reversal effect.
+
+(c) It resembles a \emph{momentum crash}: past losers rebound strongly while winners lag. Daniel and Moskowitz (2016) show that crashes occur when the market recovers sharply after a prolonged decline. Losers are then stocks that fell most in the bear market and have high betas, so the short side of the portfolio behaves like a short call on the market, producing large losses when the market rebounds.
+
+\textit{Marking:} (a) 2 for the selection and 2 for the return, (b) 2, (c) 1 for the identification and 3 for the mechanism.}
+
+\section*{Section C: Autocorrelation and trend profits (10 marks)}
+
+\question{10}{Monthly excess returns of a futures contract have mean $\mu = 0.5\%$, standard deviation $\sigma = 4\%$ and first-order autocorrelation $\rho$. A simple trend strategy holds a position equal to last month's return, so its profit is $\pi_{t+1} = r_t r_{t+1}$.}
+\begin{parts}
+\item Show that $\E[\pi_{t+1}] = \rho\sigma^2 + \mu^2$. \marksof{3}
+\item Compute the expected monthly and annual profit when $\rho = 0.1$. \marksof{2}
+\item Compute the expected profit when $\rho = 0$ and when $\rho = -0.1$, and interpret. \marksof{3}
+\item Explain why a trend-follower prefers to diversify across many markets rather than increase its position in the market with the highest estimated autocorrelation. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $\E[r_t r_{t+1}] = \Cov(r_t, r_{t+1}) + \E[r_t]\E[r_{t+1}] = \rho\sigma^2 + \mu^2$, using stationarity.
+
+(b) $0.1 \times 0.0016 + 0.000025 = \mathbf{0.000185}$ per month, or $\mathbf{0.222\%}$ per year per unit of position (the units are return squared times notional, so the scale depends on position sizing).
+
+(c) $\rho = 0$: $\mathbf{0.000025}$, a small profit from the drift alone, since the position tends to be long when the mean is positive. $\rho = -0.1$: $-0.00016 + 0.000025 = \mathbf{-0.000135}$, a loss: in mean-reverting markets trend-following loses money.
+
+(d) Autocorrelations are estimated with large error (Week 1) and vary over time, so concentrating on the market with the highest estimate exposes the strategy to estimation error and regime change. Trends in different markets are weakly correlated, so diversification raises the Sharpe ratio roughly in proportion to the square root of the number of independent markets.
+
+\textit{Marking:} (a) 3, (b) 2, (c) 2 for the numbers and 1 for the interpretation, (d) 2.}
+
+\section*{Section D: Convexity (10 marks)}
+
+\question{10}{Over three stylised quarters the equity market returns $-20\%$, $0\%$ and $+20\%$, and a trend-following fund returns $+15\%$, $-2\%$ and $+10\%$ respectively.}
+\begin{parts}
+\item Fit exactly the quadratic $r_{\text{trend}} = a + b\,r_m + c\,r_m^2$ through the three points. \marksof{4}
+\item Interpret the signs of $b$ and $c$. \marksof{3}
+\item Explain why Fung and Hsieh (2001) model trend-follower returns with lookback straddles. \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) At $r_m = 0$: $a = \mathbf{-0.02}$. From the other two points, $-0.02 + 0.2b + 0.04c = 0.10$ and $-0.02 - 0.2b + 0.04c = 0.15$. Adding: $0.08c = 0.29$, so $c = \mathbf{3.625}$. Subtracting: $0.4b = -0.05$, so $b = \mathbf{-0.125}$.
+
+(b) $c > 0$ indicates a convex payoff: the fund gains in large moves in either direction, as in the Treynor and Mazuy (1966) regression. $b$ slightly negative indicates that, in these three quarters, the fund did a little better in the down market than in the up market; the average exposure is close to zero, so the fund is not a disguised long equity position. The negative intercept reflects the cost of the convexity: in a flat market the fund loses, like an option buyer paying a premium.
+
+(c) A lookback straddle pays the difference between the maximum and minimum price over the period. A trend-follower that enters long when prices have risen and short when they have fallen captures a large part of any sustained move in either direction, which is what the lookback straddle pays. Its losses in trendless markets correspond to the option premium. Fung and Hsieh show that portfolios of such options explain trend-follower returns far better than linear factor models.
+
+\textit{Marking:} (a) 4, (b) 3, (c) 3.}
+
+\section*{Section E: Volatility management (10 marks)}
+
+\question{10}{A momentum strategy targets 12\% annual volatility. Its realised volatility over the past month was 40\% annualised.}
+\begin{parts}
+\item What scaling factor does a volatility-managed version apply to next month's position? \marksof{2}
+\item Using Moreira and Muir (2017), explain why volatility management can raise the Sharpe ratio. \marksof{4}
+\item Explain why volatility scaling is particularly helpful for cross-sectional momentum but offers no guarantee against crashes. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $0.12/0.40 = \mathbf{0.30}$.
+
+(b) Volatility is highly persistent and predictable, whereas expected returns do not rise in proportion to volatility. Reducing exposure when volatility is high therefore reduces risk more than it reduces expected return, and increasing exposure when volatility is low does the opposite, which raises the average return per unit of risk. Moreira and Muir (2017) show this for the market and for several factors.
+
+(c) Momentum's volatility rises in panic states after market declines, which are also the states in which crashes occur when the market rebounds. Scaling down in those states cuts exposure ahead of many crashes. But volatility is measured with a lag, and a crash that begins from a calm state, or a rebound that comes faster than the volatility estimate adjusts, will still hit the strategy at close to full exposure.
+
+\textit{Marking:} (a) 2, (b) 4, (c) 2 for the benefit and 2 for the limitation.}
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}

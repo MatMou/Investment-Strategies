@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 2: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 2: Passive Investing and the Arithmetic of Active Management}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) state and prove the arithmetic of active management and identify the assumptions on which it rests; (2) summarise the empirical evidence on the performance of active managers and explain why it is consistent with the existence of skill; (3) compare capitalisation-weighted, equal-weighted and fundamentally weighted indices; (4) compute the tracking error of a replicating portfolio and explain full, sampled and optimised replication; and (5) quantify the long-run effect of fees and identify the hidden costs of indexing.
+
+\section{What ``passive'' means}
+
+A passive strategy holds a portfolio defined by a published rule and trades only when the rule changes. The canonical rule is capitalisation weighting: each security is held in proportion to its market value, usually adjusted for the fraction of shares available to the public (free float). Capitalisation weighting has a property that no other rule shares. If all investors held the market portfolio, they would together hold every security in exactly the amount outstanding, and price changes would leave their weights in line with the index without any trading. The market portfolio is therefore the only portfolio that every investor can hold at the same time, and it is the portfolio that the CAPM of Week 1 recommends.
+
+Passive investment in practice is less passive than this ideal. Indices add and delete securities, companies issue and repurchase shares, and free-float factors change. Each event forces index funds to trade, and because the trades are predictable, other investors can position themselves ahead of them. These frictions, studied in Section 5, are the main reason why index funds do not deliver exactly the index return.
+
+\section{The arithmetic of active management}
+
+\citet{sharpe1991} gives an argument that relies only on accounting identities. Define the market as a set of securities, a passive investor as one who holds every security in market proportions, and an active investor as anyone who does not.
+
+\begin{proposition}[Sharpe, 1991]
+Before costs, the return on the average actively managed euro equals the return on the average passively managed euro. After costs, the return on the average actively managed euro is lower than the return on the average passively managed euro.
+\end{proposition}
+
+\textit{Proof.} Let $R_m$ be the market return, and let the market be held by passive investors with share $s_p$ and active investors with share $s_a = 1 - s_p$. Since passive investors hold market weights, their gross return is $R_m$. Because passive and active holdings together equal the market, $R_m = s_p R_m + s_a R_a$, which implies $R_a = R_m$. Active management costs more than passive management in fees and trading, so the net average active return is lower. $\square$
+
+The argument is about averages weighted by money. It does not say that no active manager outperforms; it says that outperformance by some active investors must be matched by underperformance of others, before costs. It also depends on the definition of the market. Three caveats are discussed in the literature. First, the passive investor must trade when the market itself changes (new issues, index reconstitutions), and these trades may be made at unfavourable prices. Second, ``active'' investors include households, governments and corporate insiders, not only professional managers, so professionals as a group can outperform if non-professional active investors underperform. Third, the argument applies to a single market, not to choices across asset classes that are not part of the defined market.
+
+\subsection{How active is an active fund?}
+
+The arithmetic applies to money that deviates from market weights, and many funds labelled active deviate very little. \citet{cremerspetajisto2009} measure the degree of activity by \emph{active share},
+\begin{equation}
+\mathit{AS} = \tfrac12\sum_{i=1}^N\left|w_{p,i} - w_{b,i}\right|, \label{eq:activeshare}
+\end{equation}
+the fraction of the portfolio that differs from the benchmark. An index fund has an active share of zero and a portfolio with no holdings in common with its benchmark has an active share of one. They document that a substantial fraction of US mutual fund assets is held in funds with low active share, so-called closet indexers, which charge active fees for portfolios close to the benchmark, and that funds with high active share have historically outperformed their benchmarks more than funds with low active share.
+
+\begin{example}[The effective fee of a closet indexer]
+A fund holds four stocks with weights $(0.5, 0.2, 0.1, 0.2)$ against benchmark weights $(0.4, 0.3, 0.2, 0.1)$. Its active share is $\tfrac12(0.1 + 0.1 + 0.1 + 0.1) = 0.2$. The fund can be viewed as 80\% index fund and 20\% active portfolio. If it charges 1.00\% and an index fund charges 0.05\%, the fee paid for the active part is $(1.00\% - 0.8\times0.05\%)/0.2 = 4.8\%$ of the active assets per year. For the investor to break even, the active 20\% must outperform by almost five percentage points a year.
+\end{example}
+
+\section{Evidence on active management}
+
+\citet{french2008} estimates the aggregate cost of active investing in US equities, comprising fees, trading costs and the expenses of searching for alpha, at roughly two-thirds of one per cent of aggregate market capitalisation per year over 1980 to 2006. Since the arithmetic implies that this cost is a transfer away from investors as a group, French concludes that the typical investor would gain by switching to a passive market portfolio.
+
+At the level of individual funds, the evidence points the same way. \citet{carhart1997} finds that the persistence in mutual fund returns is explained almost entirely by common factor exposures, momentum in particular, and by expenses, with little persistence in risk-adjusted performance except among the worst funds. \citet{famafrench2010} use bootstrap simulations to compare the cross-section of fund alphas with what luck alone would produce. Net of fees, the distribution of fund $t$-statistics is close to what one would expect if no fund had positive true alpha; before fees, there is some evidence of skill in both tails.
+
+These findings do not imply that skill is absent. \citet{berkgreen2004} show that a rational model with skilled managers and decreasing returns to scale can reproduce them. Investors chase past performance, so money flows to managers who appear skilled until the costs of managing a larger fund absorb their alpha. In equilibrium, the skill is rewarded through fees and assets under management, while investors earn the passive return net of fees. The model implies that the absence of persistence in investors' net returns is a sign of competition for skilled managers rather than of the absence of skill.
+
+\subsection{Interpreting the evidence: three cautions}
+
+Three methodological issues recur in studies of active management and should be kept in mind when reading them. First, \emph{survivorship bias}: funds that perform badly are closed or merged, so databases that include only surviving funds overstate average performance and persistence. Second, \emph{benchmark choice}: a fund that tilts towards small or value stocks will show positive CAPM alpha in periods when those factors earn premia, so evaluation should use multifactor benchmarks such as those of Week 5. Third, \emph{statistical power}: as Week 1 showed, a ten-year record cannot reliably distinguish a genuine information ratio of 0.3 from zero, so tests of skill in individual funds have low power. Cross-sectional methods such as the bootstrap of \citet{famafrench2010} gain power by considering the whole distribution of fund returns at once.
+
+\subsection{Why skill and underperformance can coexist}
+
+The model of \citet{berkgreen2004} rests on three assumptions: managers differ in skill, the returns to skill decrease with assets under management because larger funds incur larger price impact, and investors learn about skill from past returns and allocate capital competitively. A manager who outperforms attracts inflows until the expected net alpha falls to zero, at which point investors are indifferent between the fund and the index. Three predictions follow and are consistent with the data: flows chase past performance, net-of-fee alphas are not persistent, and the best managers run the largest funds and earn the highest fee revenue. The model shifts the question from whether skill exists to who captures its rents, and its answer is that, in competitive markets, managers do.
+
+\section{Index design}
+
+\subsection{Weighting schemes}
+
+Let $N$ securities have prices $P_{i,t}$ and shares outstanding $S_{i}$. A capitalisation-weighted index has weights $w_{i,t} = P_{i,t}S_i/\sum_j P_{j,t}S_j$. Between rebalancing dates the weights drift with prices, which is consistent with buy-and-hold. An equal-weighted index has $w_i = 1/N$ at each rebalancing date and must sell winners and buy losers to restore equal weights. \citet{demiguel2009} show that the naive $1/N$ rule is hard to beat out of sample by mean-variance optimisation because the estimation error in expected returns is so large; their result anticipates the discussion of estimation error in Week 12.
+
+\citet{arnott2005} propose \emph{fundamental indexation}, in which weights are proportional to accounting measures of size such as sales, book value, cash flow or dividends. Their argument is that capitalisation weighting overweights overvalued stocks and underweights undervalued ones whenever prices contain noise around fundamental value. A fundamental index breaks the link between price and weight and therefore tilts towards value stocks. Whether the outperformance of fundamental indices is a free lunch or simply a value tilt, which Week 5 interprets as a factor exposure, has been the subject of considerable debate. Such ``smart beta'' indices are passive in implementation but active in the sense of \citet{sharpe1991}, because they do not hold market weights.
+
+\subsection{The diversification return of rebalanced indices}
+
+Rebalancing to fixed weights has a mechanical effect on compound returns. \citet{boothfama1992} show that the compound return of a rebalanced portfolio exceeds the weighted average of the compound returns of its constituents by approximately half the difference between the weighted average variance and the portfolio variance:
+\begin{equation}
+G_p \approx \sum_i w_iG_i + \tfrac12\Big(\sum_i w_i\sigma_i^2 - \sigma_p^2\Big). \label{eq:divreturn}
+\end{equation}
+The second term, the \emph{diversification return}, follows from applying the volatility drag approximation of Week 1 to each asset and to the portfolio. It is positive whenever assets are imperfectly correlated. For two assets with volatilities of 30\%, correlation 0.3 and equal weights, the average variance is 0.09 and the portfolio variance is $0.25\times0.09\times2 + 2\times0.25\times0.3\times0.09 = 0.0585$, so the diversification return is $\tfrac12(0.09 - 0.0585) = 1.6\%$ per year. Part of the historical advantage of equal-weighted over capitalisation-weighted indices comes from this effect, which is a consequence of rebalancing rather than of any mispricing, although it requires trading and therefore incurs costs.
+
+\subsection{Rebalancing and turnover}
+
+Capitalisation-weighted indices have low turnover, typically a few per cent per year for broad indices, generated only by index changes and corporate actions. Equal-weighted and fundamental indices have substantially higher turnover because they rebalance against price movements. Turnover matters because trading costs reduce net returns one-for-one, which is why the comparison of indices should always be made after realistic costs.
+
+\section{Replication and tracking error}
+
+An index fund seeks to minimise the tracking error relative to its benchmark. If the fund holds weights $\bm w$, the benchmark has weights $\bm b$ and the covariance matrix of security returns is $\bm\Sigma$, the ex ante tracking error is
+\begin{equation}
+\mathit{TE} = \sqrt{(\bm w - \bm b)'\bm\Sigma(\bm w - \bm b)}. \label{eq:te}
+\end{equation}
+\emph{Full replication} sets $\bm w = \bm b$, which eliminates tracking error from holdings but is expensive for indices with many small or illiquid constituents. \emph{Stratified sampling} holds a subset of securities chosen to match the benchmark's exposures to sectors, countries and size buckets. \emph{Optimised replication} chooses $\bm w$ to minimise \eqref{eq:te} subject to a limit on the number of holdings or on trading costs, usually with $\bm\Sigma$ estimated from a factor model $\bm\Sigma = \bm B\bm F\bm B' + \bm D$, where $\bm B$ contains factor exposures, $\bm F$ is the factor covariance matrix and $\bm D$ is the diagonal matrix of idiosyncratic variances. A factor model reduces the number of parameters and makes it possible to compute the tracking error of portfolios with hundreds of securities.
+
+Holdings are not the only source of tracking difference. Management fees reduce the fund's return deterministically. Cash held for dividends and redemptions creates a drag in rising markets. Withholding taxes on foreign dividends may differ between the fund and the index methodology. Securities lending income works in the other direction and allows some large funds to track their indices with a tracking difference smaller than their fee.
+
+\begin{example}[Cash drag]
+An index fund holds 3\% of its assets in cash to meet redemptions. If the index has volatility 16\% and an expected excess return of 5\% a year, the cash position creates a tracking error of approximately $0.03\times16\% = 0.48\%$ a year and an expected shortfall of $0.03\times5\% = 0.15\%$ a year. Funds reduce this drag by holding index futures against their cash balances, which restores market exposure without investing the cash.
+\end{example}
+
+\subsection{Fund structures}
+
+Index exposure is offered through traditional mutual funds and through exchange-traded funds (ETFs). An ETF trades on an exchange throughout the day, and its price is kept close to the value of its holdings by authorised participants, who can create new ETF shares by delivering the underlying securities to the fund or redeem shares in exchange for securities. Because creations and redemptions are usually in kind, the fund rarely needs to sell securities to meet outflows, which reduces transaction costs borne by remaining investors and, in some tax systems, the realisation of capital gains. For less liquid underlying markets, such as corporate bonds, the ETF price can deviate noticeably from the value of its holdings in periods of stress, so the liquidity of the wrapper should not be confused with the liquidity of the assets.
+
+\subsection{The hidden cost of index changes}
+
+When an index provider announces that a stock will be added, index funds must buy it at the close of the effective date to avoid tracking error. Other investors buy between announcement and effective date and sell to the index funds at the close. \citet{petajisto2011} documents that additions to the S\&P 500 and the Russell 2000 earn substantial excess returns between announcement and effective date, with partial reversal afterwards, and estimates the resulting cost to index investors. The cost is hidden: it does not appear as tracking error, because the index itself is computed at the same unfavourable prices. An index fund that tolerated a little tracking error, by trading before or after the effective date, could avoid part of it.
+
+\section{The arithmetic of fees}
+
+Fees compound. An investment of $W_0$ earning a gross return $r$ with an annual fee $f$ grows to $W_0(1+r-f)^T$ after $T$ years. The fraction of terminal wealth lost relative to a zero-fee investment is
+\begin{equation}
+1 - \left(\frac{1+r-f}{1+r}\right)^T \approx 1 - e^{-fT/(1+r)}. \label{eq:feedrag}
+\end{equation}
+At a 6\% gross return, a 1\% fee consumes about a quarter of terminal wealth over thirty years, compared with less than 3\% for a fee of 0.1\%. Since the expected gross alpha of the average active manager is zero, \eqref{eq:feedrag} gives the expected cost of choosing an average active fund over an index fund.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Years},ylabel={Wealth},xmin=0,xmax=40,ymin=0,ymax=1050,
+  grid=both,legend pos=north west,legend style={font=\small}]
+\addplot[thick,blue,domain=0:40,samples=41] {100*(1.059)^x};
+\addlegendentry{Fee 0.10\%}
+\addplot[thick,orange,domain=0:40,samples=41] {100*(1.05)^x};
+\addlegendentry{Fee 1.00\%}
+\addplot[thick,red,domain=0:40,samples=41] {100*(1.04)^x};
+\addlegendentry{Fee 2.00\%}
+\end{axis}
+\end{tikzpicture}
+\caption{Growth of 100 at a gross return of 6\% under three fee levels. After forty years the investor paying 0.10\% has 990, the investor paying 1.00\% has 704 and the investor paying 2.00\% has 480.}
+\label{fig:fees}
+\end{figure}
+
+\section{Passive investing in equilibrium}
+
+The share of equity assets managed passively has grown steadily over recent decades. The \citet{grossmanstiglitz1980} argument of Week 1 implies that this cannot continue to the point where nobody gathers information, because prices would then become less informative and the returns to active management would rise. The equilibrium share of passive investment is therefore the point at which the marginal investor is indifferent between paying for information and free-riding on prices. The remaining weeks of the course study what active investors do to earn the returns that make this equilibrium possible.
+
+\section{Summary}
+
+Capitalisation-weighted passive investment is the only strategy that all investors can follow simultaneously, and the arithmetic of active management implies that, after costs, the average actively managed euro must underperform it. The empirical evidence on mutual funds is consistent with this arithmetic, but also with a world in which skilled managers exist and capture the value of their skill through fees and fund size. Index design choices, such as equal weighting or fundamental weighting, depart from market weights and are therefore active strategies with their own risks and costs, partly explained by rebalancing effects and factor tilts. Index funds differ from their indices because of fees, cash, sampling and the predictable trading around index changes, some of whose costs are hidden. Fees compound relentlessly and are the most reliable predictor of net performance.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item If all investors became passive, what would happen to the informational efficiency of prices and to the expected returns of active strategies? Relate your answer to \citet{grossmanstiglitz1980}.
+\item Is an equal-weighted index fund a passive or an active investment? Discuss in terms of \citet{sharpe1991} and of the diversification return.
+\item A fund with an active share of 0.15 charges 0.80\% per year. Compute the effective fee on its active assets and discuss whether such a fund can be expected to add value.
+\item Explain why the cost of index additions documented by \citet{petajisto2011} does not appear in tracking error. How could an index provider redesign its rules to reduce the cost?
+\item According to \citet{berkgreen2004}, why might past performance predict fund flows but not future net returns?
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet{sharpe1991} is three pages long and should be read in full. \citet{french2008} and \citet{berkgreen2004} give the two opposing readings of the evidence; \citet[chapter 16]{ang2014} surveys mutual fund performance.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Ang(2014)]{ang2014} Ang, A. (2014). \textit{Asset Management: A Systematic Approach to Factor Investing}. Oxford University Press.
+\bibitem[Arnott et~al.(2005)Arnott, Hsu, and Moore]{arnott2005} Arnott, R. D., Hsu, J., \& Moore, P. (2005). Fundamental indexation. \textit{Financial Analysts Journal}, 61(2), 83--99.
+\bibitem[Berk and Green(2004)]{berkgreen2004} Berk, J. B., \& Green, R. C. (2004). Mutual fund flows and performance in rational markets. \textit{Journal of Political Economy}, 112(6), 1269--1295.
+\bibitem[Booth and Fama(1992)]{boothfama1992} Booth, D. G., \& Fama, E. F. (1992). Diversification returns and asset contributions. \textit{Financial Analysts Journal}, 48(3), 26--32.
+\bibitem[Carhart(1997)]{carhart1997} Carhart, M. M. (1997). On persistence in mutual fund performance. \textit{Journal of Finance}, 52(1), 57--82.
+\bibitem[Cremers and Petajisto(2009)]{cremerspetajisto2009} Cremers, K. J. M., \& Petajisto, A. (2009). How active is your fund manager? A new measure that predicts performance. \textit{Review of Financial Studies}, 22(9), 3329--3365.
+\bibitem[DeMiguel et~al.(2009)DeMiguel, Garlappi, and Uppal]{demiguel2009} DeMiguel, V., Garlappi, L., \& Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? \textit{Review of Financial Studies}, 22(5), 1915--1953.
+\bibitem[Fama and French(2010)]{famafrench2010} Fama, E. F., \& French, K. R. (2010). Luck versus skill in the cross-section of mutual fund returns. \textit{Journal of Finance}, 65(5), 1915--1947.
+\bibitem[French(2008)]{french2008} French, K. R. (2008). Presidential address: The cost of active investing. \textit{Journal of Finance}, 63(4), 1537--1573.
+\bibitem[Grossman and Stiglitz(1980)]{grossmanstiglitz1980} Grossman, S. J., \& Stiglitz, J. E. (1980). On the impossibility of informationally efficient markets. \textit{American Economic Review}, 70(3), 393--408.
+\bibitem[Petajisto(2011)]{petajisto2011} Petajisto, A. (2011). The index premium and its hidden cost for index funds. \textit{Journal of Empirical Finance}, 18(2), 271--288.
+\bibitem[Sharpe(1991)]{sharpe1991} Sharpe, W. F. (1991). The arithmetic of active management. \textit{Financial Analysts Journal}, 47(1), 7--9.
+\end{thebibliography}
+
+\end{document}

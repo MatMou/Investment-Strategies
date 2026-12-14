@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 1: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 1: Foundations: Returns, Risk Premia and Performance Measurement}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) compute and annualise simple, logarithmic, arithmetic and geometric average returns and explain the difference between them; (2) derive the capital asset pricing model as the benchmark against which the strategies of this course are measured; (3) compute the Sharpe ratio, Jensen's alpha, the Treynor ratio, the information ratio, the Sortino ratio and the maximum drawdown, and state what each measures; (4) assess whether an estimated Sharpe ratio or alpha is statistically distinguishable from zero; and (5) place each strategy family of the course within a common map of return sources.
+
+\section{The organising question of the course}
+
+Every investment strategy studied in this course is an answer to one question: why should an investor expect to earn a return above the risk-free rate, and who is on the other side of the trade? Three broad answers exist. The first is that the investor bears a risk that others wish to shed and is compensated for it. This is a \emph{risk premium}, and in equilibrium it does not disappear when it becomes widely known. The second is that prices deviate from fundamental value because other investors make errors or face constraints. This is \emph{mispricing}, and it is limited by the capital and the risk tolerance of those who correct it. The third is that the investor supplies a service, such as liquidity or insurance, to investors who need it at a particular moment. This is a \emph{liquidity or insurance premium}.
+
+The three answers are not mutually exclusive. \citet{grossmanstiglitz1980} show that informationally efficient prices cannot be an equilibrium when information is costly, because nobody would then pay to collect it. Prices must therefore be inefficient enough to reward those who gather information, but not more inefficient than that. \citet{pedersen2015} develops this idea into the view that markets are ``efficiently inefficient'', and his book is one of the two core texts of the course. The second, \citet{ang2014}, organises asset management around the factor risks that investors bear. \citet{ilmanen2011} provides the most complete empirical survey of expected returns across asset classes and strategy styles and is recommended background reading throughout.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Strategy family & Week & Principal return source \\
+\midrule
+Passive indexing & 2 & Market risk premium, low cost \\
+Fundamental active & 3--4 & Mispricing identified by analysis \\
+Systematic factor & 5 & Factor risk premia and persistent behavioural mispricing \\
+Trend-following and momentum & 6 & Slow diffusion of information, hedging demand \\
+Relative value and arbitrage & 7--8 & Convergence of related prices, liquidity provision \\
+Event-driven & 9 & Deal and default risk, liquidity provision around events \\
+Global macro & 10 & Carry, term and currency premia, discretionary views \\
+Income and yield & 11 & Credit, dividend and volatility risk premia \\
+Asset allocation & 12 & Combination and timing of all of the above \\
+\bottomrule
+\end{tabular}
+\caption{Course map. The return sources are hypotheses that the course examines; for most families the evidence supports a mixture of explanations.}
+\end{table}
+
+\subsection{Four lenses used throughout the course}
+
+Each strategy in the course is examined through the same four lenses, which together provide a checklist for evaluating any investment proposal.
+
+The first lens is the \emph{source of return}: a risk premium, a mispricing or a liquidity premium, as defined above. The answer determines whether the return should be expected to persist and which investors should hold the strategy. A risk premium is appropriate for an investor whose circumstances make the risk less painful than it is for the average investor; a mispricing is appropriate for an investor with an informational or analytical advantage; a liquidity premium is appropriate for an investor with stable capital who can wait.
+
+The second lens is the \emph{counterparty}. Every trade has two sides, and a strategy can only earn a positive expected return if someone else is willing to accept a lower one. Identifying that someone, whether a hedger, an index fund forced to trade, a central bank smoothing interest rates or an investor extrapolating past growth, is the most reliable test of whether a backtested return is likely to recur.
+
+The third lens is the \emph{payoff profile}. Some strategies have returns that are roughly linear in the market, some have convex payoffs that gain in large moves of either sign, and many have concave payoffs that earn steady small gains and occasionally suffer large losses. The shape of the payoff matters for risk measurement, because the standard deviation and the Sharpe ratio describe concave strategies poorly, and for portfolio construction, because convex and concave strategies diversify each other in crises.
+
+The fourth lens is \emph{implementation}: transaction costs, capacity, leverage and financing, and the operational and legal infrastructure needed. Many strategies that look profitable on paper fail this test once realistic costs are deducted, and the most profitable strategies on paper are often those with the least capacity.
+
+\section{Measuring returns}
+
+\subsection{Simple and logarithmic returns}
+
+Let $P_t$ be the price of an asset at the end of period $t$ and $D_t$ the cash distributed during the period. The \emph{simple return} is
+\begin{equation}
+R_t = \frac{P_t + D_t - P_{t-1}}{P_{t-1}},
+\end{equation}
+and the \emph{logarithmic} or continuously compounded return is $r_t = \ln(1+R_t)$. Simple returns aggregate across assets: the return of a portfolio with weights $w_i$ is $R_{p,t} = \sum_i w_i R_{i,t}$. Log returns aggregate across time: the log return over $T$ periods is $\sum_{t=1}^T r_t$, so the cumulative gross return is $\exp\left(\sum_t r_t\right) = \prod_t (1+R_t)$. Portfolio construction is therefore carried out with simple returns and multi-period compounding with log returns.
+
+\subsection{Arithmetic and geometric averages}
+
+The arithmetic mean $\bar R = T^{-1}\sum_t R_t$ is an unbiased estimate of the expected one-period return. The geometric mean $G = \left[\prod_t (1+R_t)\right]^{1/T} - 1$ is the constant per-period return that would have produced the same terminal wealth. A second-order expansion of $\ln(1+R)$ gives the widely used approximation
+\begin{equation}
+G \approx \bar R - \tfrac{1}{2}\sigma^2, \label{eq:voldrag}
+\end{equation}
+where $\sigma^2$ is the variance of the per-period return. The gap $\tfrac12\sigma^2$ is called \emph{volatility drag}. Two strategies with the same arithmetic mean but different volatility compound at different rates, which is one reason why leverage and volatility management (Week 6) matter for long-horizon investors.
+
+\begin{example}[Volatility drag]
+Consider two strategies with the same arithmetic mean annual return of 8\%, one with volatility 20\% and one with volatility 40\%. By \eqref{eq:voldrag} their geometric means are approximately $8\% - 0.5\times0.04 = 6\%$ and $8\% - 0.5\times0.16 = 0\%$. Over twenty years, the expected terminal wealth of either strategy per unit invested is $1.08^{20} = 4.66$, because expected wealth compounds at the arithmetic mean. The median terminal wealth of the low-volatility strategy, however, is only about $1.06^{20} = 3.21$, and that of the high-volatility strategy about $1.00^{20} = 1$. Expected wealth is pulled up by a small number of very favourable paths, while the typical investor experiences the geometric mean. Figure~\ref{fig:drag} shows how quickly the geometric mean falls as volatility rises.
+\end{example}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Volatility $\sigma$},ylabel={Return},
+  xmin=0,xmax=0.5,ymin=-0.05,ymax=0.10,grid=both,legend pos=south west,
+  yticklabel style={/pgf/number format/fixed},xticklabel style={/pgf/number format/fixed},
+  legend style={font=\small}]
+\addplot[thick,blue,domain=0:0.5] {0.08};
+\addlegendentry{Arithmetic mean}
+\addplot[thick,red,domain=0:0.5,samples=50] {0.08 - 0.5*x^2};
+\addlegendentry{Geometric mean $\approx \bar R - \sigma^2/2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Arithmetic and approximate geometric mean returns of a strategy with an arithmetic mean of 8\% as its volatility increases. At 40\% volatility the strategy no longer grows in the median.}
+\label{fig:drag}
+\end{figure}
+
+\subsection{Real and currency-adjusted returns}
+
+Two further conversions are used throughout the course. If $\pi_t$ is the inflation rate over the period, the \emph{real return} is $(1+R_t)/(1+\pi_t) - 1 \approx R_t - \pi_t$; a nominal return of 7\% with inflation of 3\% is a real return of $1.07/1.03 - 1 = 3.88\%$. If an investor whose home currency is the euro buys a US asset with local return $R^{\$}_t$, and the dollar appreciates against the euro by $\Delta S_t/S_{t-1}$, the return in euros is $(1+R^{\$}_t)(1+\Delta S_t/S_{t-1}) - 1$. A 5\% dollar return combined with a 4\% appreciation of the dollar is a euro return of $1.05\times1.04 - 1 = 9.2\%$. The cross term is small for monthly returns but matters for annual ones. Currency returns, and the question of whether they can be predicted, are the subject of Week 10.
+
+\subsection{Excess returns and annualisation}
+
+Performance is evaluated on \emph{excess returns} $R^e_t = R_t - R_{f,t}$, where $R_{f,t}$ is the risk-free rate known at the start of the period. A zero-cost long-short portfolio already has the form of an excess return. If monthly excess returns are independently and identically distributed with mean $\mu$ and standard deviation $\sigma$, the annual mean is approximately $12\mu$ and the annual standard deviation is $\sqrt{12}\,\sigma$. The square-root rule fails when returns are autocorrelated. With first-order autocorrelation $\rho$ the variance of a sum of $q$ returns is approximately $q\sigma^2\left[1 + 2\rho(q-1)/q\right]$ for small $\rho$, so positive autocorrelation, which arises in illiquid or smoothed returns (Week 8), makes the square-root rule understate annual risk.
+
+More generally, if $\rho_k$ denotes the autocorrelation at lag $k$, the variance of the sum of $q$ consecutive returns is
+\begin{equation}
+\Var\Big(\sum_{j=1}^{q}R_{t+j}\Big) = q\sigma^2\Big[1 + 2\sum_{k=1}^{q-1}\Big(1 - \frac{k}{q}\Big)\rho_k\Big], \label{eq:vr}
+\end{equation}
+and \citet{lo2002} shows that the correct annualisation factor for a Sharpe ratio estimated from monthly data is $q/\sqrt{q + 2\sum_{k=1}^{q-1}(q-k)\rho_k}$ with $q = 12$, rather than $\sqrt{12}$.
+
+\begin{example}[Annualising with autocorrelation]
+A strategy has a monthly Sharpe ratio of 0.15 and monthly returns with first-order autocorrelation 0.2 and no autocorrelation at longer lags. The naive annual Sharpe ratio is $0.15\sqrt{12} = 0.52$. By \eqref{eq:vr}, the annual variance is $12\sigma^2[1 + 2\times\tfrac{11}{12}\times0.2] = 12\sigma^2\times1.367$, so the correct annual Sharpe ratio is $0.52/\sqrt{1.367} = 0.44$. Ignoring a modest autocorrelation overstates the annual Sharpe ratio by about 17\%.
+\end{example}
+
+\section{The benchmark: mean-variance analysis and the CAPM}
+
+\citet{markowitz1952} formalised the idea that an investor who cares about the mean and variance of portfolio return should hold a portfolio on the efficient frontier. With $N$ risky assets, expected excess returns $\bm\mu$ and covariance matrix $\bm\Sigma$, an investor with risk aversion $\gamma$ who maximises $\bm w'\bm\mu - \tfrac{\gamma}{2}\bm w'\bm\Sigma\bm w$ chooses
+\begin{equation}
+\bm w^* = \frac{1}{\gamma}\bm\Sigma^{-1}\bm\mu. \label{eq:mv}
+\end{equation}
+The direction $\bm\Sigma^{-1}\bm\mu$ defines the \emph{tangency portfolio}, which has the highest Sharpe ratio among all portfolios of risky assets. Risk aversion affects only the scale of the position, a result known as two-fund separation. Equation \eqref{eq:mv} reappears throughout the course: in the Treynor--Black model (Week 4), in factor timing (Week 5), and in asset allocation (Week 12), where its sensitivity to estimation error in $\bm\mu$ becomes the central practical problem.
+
+\citet{sharpe1964} showed that if all investors hold mean-variance efficient portfolios with common beliefs, the market portfolio must be the tangency portfolio, and expected excess returns satisfy
+\begin{equation}
+\E[R_i] - R_f = \beta_i\left(\E[R_m] - R_f\right), \qquad \beta_i = \frac{\Cov(R_i,R_m)}{\Var(R_m)}. \label{eq:capm}
+\end{equation}
+The CAPM implies that only systematic risk is priced and that the market portfolio is the passive strategy that every investor should hold. Its empirical failures, documented from \citet{black1972} onwards, are the starting point of factor investing (Week 5). Even so, the CAPM remains the natural benchmark for measuring whether a strategy adds anything beyond market exposure.
+
+\subsection{Deriving the CAPM from mean-variance analysis}
+
+The CAPM follows in three steps from the mean-variance solution \eqref{eq:mv}. First, the first-order condition of the investor's problem states that $\bm\mu = \gamma\bm\Sigma\bm w^*$: the expected excess return of each asset equals the investor's risk aversion times the covariance of the asset with the investor's optimal portfolio. Second, if all investors share the same beliefs, they all hold the tangency portfolio, and market clearing requires that the tangency portfolio be the market portfolio, $\bm w^* \propto \bm w_m$. Third, for asset $i$ the first-order condition becomes $\mu_i = \gamma_m\Cov(R_i,R_m)$, where $\gamma_m$ is the aggregate risk aversion, and for the market itself $\mu_m = \gamma_m\Var(R_m)$. Dividing the two expressions eliminates $\gamma_m$ and gives \eqref{eq:capm}.
+
+The derivation makes clear what the CAPM requires: mean-variance preferences or normally distributed returns, a single period, common beliefs, and frictionless trading including unlimited borrowing and lending at the risk-free rate. Each assumption is relaxed somewhere in the course. Restricted borrowing leads to the zero-beta CAPM of \citet{black1972} and the low-risk factor of Week 5. Multiple periods with changing investment opportunities lead to the intertemporal CAPM of \citet{merton1973}, in which assets that hedge against deteriorations in future opportunities command lower expected returns. Without any equilibrium argument, the arbitrage pricing theory of \citet{ross1976} shows that if returns follow a factor structure with diversifiable residuals, the absence of arbitrage implies that expected returns are approximately linear in factor exposures. These extensions justify the multifactor benchmarks used from Week 5 onwards.
+
+Figure~\ref{fig:frontier} illustrates the geometry. The curve is the minimum-variance frontier of three risky assets; the straight line from the risk-free rate, the capital market line, touches it at the tangency portfolio. Every efficient portfolio is a combination of the risk-free asset and the tangency portfolio, and its Sharpe ratio is the slope of the line.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6cm,xlabel={Volatility},ylabel={Expected return},
+  xmin=0,xmax=0.27,ymin=0,ymax=0.14,grid=both,legend pos=south east,legend style={font=\small},
+  yticklabel style={/pgf/number format/fixed},xticklabel style={/pgf/number format/fixed}]
+\addplot[thick,blue,variable=\t,domain=0.01:0.14,samples=120]
+  ({sqrt((289.944*\t*\t - 2*12.6896*\t + 0.67179)/33.7558)},{\t});
+\addlegendentry{Minimum-variance frontier}
+\addplot[thick,red,domain=0:0.25] {0.02 + 0.5293*x};
+\addlegendentry{Capital market line}
+\addplot[only marks,mark=*,black] coordinates {(0.06,0.04) (0.15,0.08) (0.25,0.12)};
+\addlegendentry{Individual assets}
+\addplot[only marks,mark=square*,red] coordinates {(0.0768,0.0607)};
+\addlegendentry{Tangency portfolio}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean-variance frontier of three assets with expected returns 4\%, 8\% and 12\%, volatilities 6\%, 15\% and 25\% and pairwise correlations of 0.2, 0.1 and 0.5, with a risk-free rate of 2\%. The tangency portfolio has a Sharpe ratio of 0.53, above that of any individual asset.}
+\label{fig:frontier}
+\end{figure}
+
+\section{Performance measures}
+
+\begin{definition}[Sharpe ratio]
+The Sharpe ratio of a strategy with excess return $R^e$ is $\SR = \E[R^e]/\sigma(R^e)$ \citep{sharpe1966}. It measures reward per unit of total risk and is invariant to leverage, since scaling a position by $k$ scales both mean and standard deviation by $k$.
+\end{definition}
+
+The Sharpe ratio is appropriate when the strategy is the investor's entire risky portfolio. When the strategy is added to an existing portfolio, what matters is its contribution beyond what the portfolio already holds, which leads to regression-based measures. Consider the time-series regression
+\begin{equation}
+R^e_{p,t} = \alpha_p + \beta_p R^e_{m,t} + \varepsilon_{p,t}. \label{eq:jensen}
+\end{equation}
+\begin{definition}[Jensen's alpha and the appraisal ratio]
+The intercept $\alpha_p$ in \eqref{eq:jensen} is Jensen's alpha \citep{jensen1968}: the average return not explained by market exposure. The ratio $\alpha_p/\sigma(\varepsilon_p)$ is the appraisal ratio, which measures alpha per unit of residual risk.
+\end{definition}
+
+The appraisal ratio has a precise interpretation. If an investor holds the market and adds the strategy optimally, the Sharpe ratio of the combination satisfies
+\begin{equation}
+\SR^2_{\text{combined}} = \SR^2_m + \left(\frac{\alpha_p}{\sigma(\varepsilon_p)}\right)^2. \label{eq:sr_add}
+\end{equation}
+Equation \eqref{eq:sr_add} follows from \eqref{eq:mv} applied to two assets, the market and the hedged strategy, which are uncorrelated by construction of the regression. A strategy with a low stand-alone Sharpe ratio can therefore be valuable if its alpha is uncorrelated with the market, which is the argument for many hedge fund strategies studied from Week 6 onwards.
+
+\begin{definition}[Information ratio and tracking error]
+For a portfolio managed against a benchmark $B$, the active return is $R_p - R_B$, the tracking error is $\mathit{TE} = \sigma(R_p - R_B)$, and the information ratio is $\IR = \E[R_p - R_B]/\mathit{TE}$.
+\end{definition}
+
+The information ratio coincides with the appraisal ratio when the portfolio's beta relative to the benchmark equals one. The \emph{Treynor ratio} $(\E[R_p]-R_f)/\beta_p$ measures excess return per unit of systematic risk and is relevant for a strategy that will be one of many in a diversified portfolio. The \emph{$M^2$ measure} rescales the strategy to the market's volatility, $M^2 = R_f + \SR_p\,\sigma_m$, so that its return can be compared directly with the market's.
+
+\textit{Proof of \eqref{eq:sr_add}.} Write the strategy's excess return as $R^e_p = \alpha_p + \beta_pR^e_m + \varepsilon_p$. The investor can hold the market and the hedged strategy $H = R^e_p - \beta_pR^e_m = \alpha_p + \varepsilon_p$, which has mean $\alpha_p$ and volatility $\sigma(\varepsilon_p)$ and is uncorrelated with the market. For two uncorrelated assets, the tangency weights are proportional to $\mu_j/\sigma_j^2$, and the squared Sharpe ratio of the tangency portfolio equals $\bm\mu'\bm\Sigma^{-1}\bm\mu = \SR_m^2 + (\alpha_p/\sigma(\varepsilon_p))^2$. Any portfolio of the market and the original strategy can be replicated with the market and $H$, so this is also the best attainable Sharpe ratio. $\square$
+
+\begin{example}[Comparing two funds]
+Over the same period, the market earned 8\% with volatility 16\% and the risk-free rate was 2\%. Fund A earned 10\% with volatility 20\% and beta 1.1; fund B earned 7.5\% with volatility 9\% and beta 0.5. The table reports the measures defined above; residual volatilities follow from $\sigma_\varepsilon^2 = \sigma_p^2 - \beta_p^2\sigma_m^2$.
+
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+& Sharpe & Alpha & Treynor & Residual vol. & Appraisal & $M^2$\\
+\midrule
+Market & 0.375 & 0 & 6.0\% & 0 & -- & 8.0\%\\
+Fund A & 0.400 & 1.4\% & 7.3\% & 9.5\% & 0.147 & 8.4\%\\
+Fund B & 0.611 & 2.5\% & 11.0\% & 4.1\% & 0.606 & 11.8\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fund B dominates on every measure despite its lower raw return, because it achieves its return with half the market exposure and little residual risk. Fund A's alpha is earned with substantial idiosyncratic risk; by \eqref{eq:sr_add}, adding it optimally to the market raises the Sharpe ratio from 0.375 to only $\sqrt{0.375^2 + 0.147^2} = 0.403$, while adding fund B raises it to $\sqrt{0.375^2 + 0.606^2} = 0.713$.
+\end{example}
+
+\subsection{Choosing among measures}
+
+No single measure is appropriate for every question. The Sharpe ratio answers the question ``how good is this strategy as my only risky investment?''. The appraisal ratio and alpha answer ``how much does this strategy add to the market portfolio I already hold?''. The information ratio answers ``how well does this manager use the active risk budget relative to the benchmark I gave?''. The Treynor ratio is relevant when the strategy will be one of many, so that only its systematic risk matters. In each case the answer is only as good as the benchmark: a manager who holds small-cap value stocks will show a large CAPM alpha that largely disappears once the size and value factors of Week 5 are included in the regression.
+
+\subsection{Downside measures}
+
+Investors care about losses more than about symmetric volatility, and several strategy families of this course have strongly skewed returns. The \emph{Sortino ratio} replaces the standard deviation with the downside deviation $\sqrt{\E[\min(R - \tau, 0)^2]}$ for a target $\tau$, commonly zero or the risk-free rate. The \emph{drawdown} at time $t$ is $\mathit{DD}_t = V_t/\max_{s\le t}V_s - 1$, where $V_t$ is cumulative wealth, and the \emph{maximum drawdown} is the most negative value over the sample. Maximum drawdown depends on path and sample length and has no simple sampling distribution, so it is a description of experienced pain rather than an estimate of a population parameter.
+
+The \emph{Calmar ratio}, the annualised return divided by the absolute value of the maximum drawdown, is widely reported for hedge funds and managed futures programmes and shares the same limitation.
+
+\subsection{Manipulating performance measures}
+
+Performance measures can be gamed. \citet{gisw2007} show that a manager can raise the measured Sharpe ratio, alpha and several other common measures without any skill, by trading options or by adjusting leverage dynamically so as to give the return distribution a concave shape: selling out-of-the-money puts, for example, raises the mean and lowers the measured volatility in most samples while adding a large left tail. They derive a manipulation-proof measure based on the expected utility of a power-utility investor, which penalises negative skewness. The practical lesson is that a high Sharpe ratio should always be accompanied by an examination of the return distribution, its worst months and its behaviour in market stress.
+
+\subsection{Market timing}
+
+A manager who increases market exposure before rises and reduces it before falls produces a return that is a convex function of the market return. \citet{treynormazuy1966} test for this with the regression
+\begin{equation}
+R^e_{p,t} = \alpha + \beta R^e_{m,t} + \gamma\left(R^e_{m,t}\right)^2 + \varepsilon_t,
+\end{equation}
+where $\gamma > 0$ indicates timing ability. The same regression detects option-like payoffs that do not come from skill: a trend-following strategy (Week 6) produces positive $\gamma$ mechanically, and a strategy that sells options or bears deal risk (Weeks 9 and 11) produces negative $\gamma$. A positive alpha combined with a negative $\gamma$ often signals compensation for crash risk rather than skill.
+
+\section{Statistical inference on performance}
+
+Estimated Sharpe ratios and alphas are noisy. Under independent and identically distributed returns, \citet{lo2002} shows that the estimated per-period Sharpe ratio $\widehat\SR$ from $T$ observations has asymptotic standard error
+\begin{equation}
+\mathrm{SE}(\widehat\SR) \approx \sqrt{\frac{1 + \tfrac12\SR^2}{T}}. \label{eq:lo}
+\end{equation}
+The $t$-statistic for $\SR=0$ is approximately $\widehat\SR\sqrt{T}$ when $\SR$ is small. Expressed in annual units with $T_y$ years of data, $t \approx \SR_{\text{annual}}\sqrt{T_y}$. A strategy with a true annual Sharpe ratio of 0.5 therefore needs about $(2/0.5)^2 = 16$ years of data before its average $t$-statistic reaches 2. This simple calculation explains why the evaluation of active managers (Week 2) and the discovery of factors (Week 5) are fraught with false positives.
+
+Two refinements are routinely needed. When returns are serially correlated, the standard error must be adjusted; \citet{lo2002} derives the correction for Sharpe ratios, and regression alphas are tested with heteroskedasticity and autocorrelation consistent standard errors \citep{neweywest1987}. When many strategies are tested and the best is reported, the $t$-statistic of the winner overstates its significance. This multiple-testing problem is treated in Week 5.
+
+\begin{example}
+A strategy earns a monthly mean excess return of 0.6\% with monthly volatility 3.5\% over ten years. The monthly Sharpe ratio is $0.006/0.035 = 0.171$ and the annualised Sharpe ratio is $0.171\sqrt{12} = 0.594$. By \eqref{eq:lo}, the monthly standard error is $\sqrt{(1+0.5\times0.171^2)/120} = 0.092$, so $t = 1.86$. A respectable Sharpe ratio estimated over a decade is not significant at the 5\% level. Problem Set 1 asks how many years would be required.
+\end{example}
+
+\subsection{Non-normal returns}
+
+Equation \eqref{eq:lo} assumes normally distributed returns. \citet{mertens2002} derives the standard error for independent but non-normal returns:
+\begin{equation}
+\mathrm{SE}(\widehat\SR) \approx \sqrt{\frac{1 + \tfrac12\SR^2 - \gamma_3\SR + \tfrac{\gamma_4 - 3}{4}\SR^2}{T}}, \label{eq:mertens}
+\end{equation}
+where $\gamma_3$ is skewness and $\gamma_4$ kurtosis. Negative skewness and fat tails increase the standard error. For a monthly Sharpe ratio of 0.2, skewness of $-1$ and kurtosis of 6, the numerator is $1 + 0.02 + 0.2 + 0.03 = 1.25$ instead of $1.02$, and the standard error over ten years rises from 0.092 to 0.102. Since many of the strategies in this course have strongly negatively skewed returns, \eqref{eq:mertens} is often the more relevant formula.
+
+\subsection{How long a track record is needed?}
+
+Combining $t \approx \SR_{\text{annual}}\sqrt{T_y}$ with a required $t$-statistic gives the length of track record needed for a strategy with a given true Sharpe ratio to be detected on average:
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+True annual Sharpe ratio & 0.25 & 0.50 & 0.75 & 1.00\\
+\midrule
+Years for expected $t = 2$ & 64 & 16 & 7.1 & 4\\
+Years for expected $t = 1.645$ & 43 & 10.8 & 4.8 & 2.7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Even with an expected $t$-statistic of 2, the probability of actually observing $t > 2$ is only one half. The table therefore understates the difficulty: to detect a Sharpe ratio of 0.5 with 80\% probability at the 5\% one-sided level requires about $(1.645 + 0.84)^2/0.25 \approx 25$ years. Investors who allocate on the basis of three- or five-year track records are mostly selecting on luck, a conclusion that Week 2 develops for the mutual fund industry.
+
+\subsection{Bootstrap and regression-based inference}
+
+When returns are serially correlated or strongly non-normal, a block bootstrap provides a flexible alternative: resample blocks of consecutive returns, long enough to preserve the autocorrelation structure, recompute the Sharpe ratio or alpha in each resample, and use the dispersion of the resampled statistics as the standard error. For regression alphas, heteroskedasticity and autocorrelation consistent standard errors \citep{neweywest1987} are the standard choice. Note that the $t$-statistic of a regression alpha is, up to a degrees-of-freedom correction, the appraisal ratio multiplied by $\sqrt T$, so the track-record table above also applies to alphas, with the appraisal ratio in place of the Sharpe ratio.
+
+\section{Looking ahead}
+
+The worked-examples notebook for this week simulates strategies with known parameters and estimates their Sharpe ratios, alphas, drawdowns and timing coefficients. Simulation lets us compare estimates with the truth, which is never possible with historical data, and it shows directly how wide the sampling distribution of a ten-year Sharpe ratio is. Week 2 applies the measures to the most important practical question in asset management: whether active management as a whole can beat passive investment after costs.
+
+\section{Summary}
+
+Returns are measured as simple returns for aggregation across assets and as log returns for aggregation over time; the geometric mean, which governs typical long-run wealth, lies below the arithmetic mean by about half the variance. The CAPM, derived from mean-variance analysis and market clearing, provides the benchmark against which strategies are judged: their value lies in returns not explained by market exposure. Different performance measures answer different questions, and each can be distorted by non-linear payoffs. All performance statistics are noisy: a decade of data is rarely enough to distinguish a good strategy from a lucky one, especially when returns are autocorrelated, skewed or fat-tailed. These facts set the agenda for the rest of the course, in which each strategy is assessed by its source of return, its counterparty, its payoff profile and its implementation.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item A strategy reports a Sharpe ratio of 1.5 over three years with monthly returns that have skewness of $-2$. What further information would you request before investing, and why?
+\item Explain why the CAPM can be a useful benchmark for performance evaluation even if it does not describe expected returns accurately.
+\item Under what circumstances is a strategy with a negative Sharpe ratio a valuable addition to a portfolio? Use equation \eqref{eq:sr_add} and the Treynor--Mazuy regression in your answer.
+\item The argument of \citet{grossmanstiglitz1980} implies that some active managers must earn positive returns before costs. Does it imply that investors in active funds should expect positive returns after fees?
+\item Why does volatility drag matter more for leveraged strategies, and what does it imply for the choice of leverage by a long-horizon investor?
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet[chapters 1 to 4]{pedersen2015} for the efficiently inefficient view and performance measures; \citet[chapters 2, 3 and 10]{ang2014} for preferences, mean-variance investing and alpha; the introductory chapters of \citet{ilmanen2011} for the long-run evidence on expected returns.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Ang(2014)]{ang2014} Ang, A. (2014). \textit{Asset Management: A Systematic Approach to Factor Investing}. Oxford University Press.
+\bibitem[Black(1972)]{black1972} Black, F. (1972). Capital market equilibrium with restricted borrowing. \textit{Journal of Business}, 45(3), 444--455.
+\bibitem[Goetzmann et~al.(2007)Goetzmann, Ingersoll, Spiegel, and Welch]{gisw2007} Goetzmann, W., Ingersoll, J., Spiegel, M., \& Welch, I. (2007). Portfolio performance manipulation and manipulation-proof performance measures. \textit{Review of Financial Studies}, 20(5), 1503--1546.
+\bibitem[Grossman and Stiglitz(1980)]{grossmanstiglitz1980} Grossman, S. J., \& Stiglitz, J. E. (1980). On the impossibility of informationally efficient markets. \textit{American Economic Review}, 70(3), 393--408.
+\bibitem[Ilmanen(2011)]{ilmanen2011} Ilmanen, A. (2011). \textit{Expected Returns: An Investor's Guide to Harvesting Market Rewards}. Wiley.
+\bibitem[Jensen(1968)]{jensen1968} Jensen, M. C. (1968). The performance of mutual funds in the period 1945--1964. \textit{Journal of Finance}, 23(2), 389--416.
+\bibitem[Lo(2002)]{lo2002} Lo, A. W. (2002). The statistics of Sharpe ratios. \textit{Financial Analysts Journal}, 58(4), 36--52.
+\bibitem[Markowitz(1952)]{markowitz1952} Markowitz, H. (1952). Portfolio selection. \textit{Journal of Finance}, 7(1), 77--91.
+\bibitem[Mertens(2002)]{mertens2002} Mertens, E. (2002). Comments on variance of the IID estimator in Lo (2002). Working paper, University of Basel.
+\bibitem[Merton(1973)]{merton1973} Merton, R. C. (1973). An intertemporal capital asset pricing model. \textit{Econometrica}, 41(5), 867--887.
+\bibitem[Newey and West(1987)]{neweywest1987} Newey, W. K., \& West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \textit{Econometrica}, 55(3), 703--708.
+\bibitem[Pedersen(2015)]{pedersen2015} Pedersen, L. H. (2015). \textit{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}. Princeton University Press.
+\bibitem[Ross(1976)]{ross1976} Ross, S. A. (1976). The arbitrage theory of capital asset pricing. \textit{Journal of Economic Theory}, 13(3), 341--360.
+\bibitem[Sharpe(1964)]{sharpe1964} Sharpe, W. F. (1964). Capital asset prices: A theory of market equilibrium under conditions of risk. \textit{Journal of Finance}, 19(3), 425--442.
+\bibitem[Sharpe(1966)]{sharpe1966} Sharpe, W. F. (1966). Mutual fund performance. \textit{Journal of Business}, 39(1), 119--138.
+\bibitem[Treynor and Mazuy(1966)]{treynormazuy1966} Treynor, J. L., \& Mazuy, K. K. (1966). Can mutual funds outguess the market? \textit{Harvard Business Review}, 44(4), 131--136.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 12: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 12: Strategic and Tactical Asset Allocation}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) distinguish strategic from tactical asset allocation and derive the optimal allocation of a long-horizon investor in the simplest case; (2) interpret the evidence on how much of portfolio performance is explained by asset allocation; (3) explain why mean-variance optimisation is sensitive to estimation error and apply shrinkage, the Black--Litterman model and risk parity; (4) compare buy-and-hold, constant-mix and portfolio insurance strategies; (5) carry out a Brinson performance attribution; and (6) combine the strategy families of the course into a coherent portfolio.
+
+\section{Strategic and tactical allocation}
+
+The final week returns to the level at which most capital is actually allocated. \emph{Strategic asset allocation} sets the long-run policy weights of a portfolio across asset classes such as equities, government bonds, credit, real assets and private markets, and, increasingly, across the strategy families studied in this course. \emph{Tactical asset allocation} deviates from the policy weights temporarily in response to expected-return signals. The first is a decision about which risks an investor is willing to bear in the long run; the second is an active strategy, subject to the same arithmetic and the same fundamental law as any other.
+
+\subsection{The long-horizon investor}
+
+\citet{merton1969} shows that an investor with constant relative risk aversion $\gamma$ who can trade continuously in a risky asset with constant expected excess return $\mu - r$ and volatility $\sigma$ holds a constant fraction of wealth in the risky asset,
+\begin{equation}
+w^* = \frac{\mu - r}{\gamma\sigma^2}, \label{eq:merton}
+\end{equation}
+independently of the horizon. Horizon matters only when investment opportunities vary over time. \citet{campbellviceira2002} show that if expected returns are predictable, for instance from valuation ratios as discussed in Week 3, a long-horizon investor adds an \emph{intertemporal hedging demand}: stocks, whose returns are negatively correlated with changes in expected future returns, become less risky over long horizons and deserve a larger allocation, while the short-horizon investor ignores this effect. The analysis also shows why liabilities, labour income and inflation exposure belong in the strategic allocation decision.
+
+\subsection{How much does allocation explain?}
+
+\citet{bhb1986} regress the quarterly returns of 91 large US pension plans on the returns of their policy portfolios and find that the policy allocation explains, on average, more than 90 per cent of the time-series variation of plan returns. The finding is often misread as saying that allocation determines 90 per cent of performance. \citet{ibbotsonkaplan2000} clarify that three different questions are involved. Policy explains about 90 per cent of the variability of a fund's returns over time, mainly because all funds are exposed to market movements; it explains about 40 per cent of the variation of returns across funds; and on average it accounts for roughly all of the level of returns, because active management as a whole adds little after costs, which is the arithmetic of Week 2.
+
+\section{Mean-variance optimisation and estimation error}
+
+The mean-variance solution $\bm w^* = \gamma^{-1}\bm\Sigma^{-1}\bm\mu$ of Week 1 is the natural starting point for allocation, but its inputs are estimated with large error. \citet{michaud1989} argues that mean-variance optimisers act as ``estimation-error maximisers'': they overweight assets whose expected returns are overestimated and whose risks are underestimated, producing extreme and unstable portfolios that perform poorly out of sample. Expected returns are the main problem, because, as Week 1 showed, decades of data are needed to estimate a mean with any precision, while covariances can be estimated much more accurately from high-frequency data. \citet{demiguel2009} find that the naive $1/N$ portfolio is not consistently outperformed out of sample by a range of optimised portfolios for this reason.
+
+\begin{example}[How sensitive are optimal weights?]
+Two equity markets each have volatility 15\% and correlation 0.8, and an investor with risk aversion 3 uses the mean-variance rule $\bm w^* = \gamma^{-1}\bm\Sigma^{-1}\bm\mu$. If expected excess returns are 5\% and 6\%, the optimal weights are 0.08 and 0.82. If they are 6\% and 5\%, the weights reverse to 0.82 and 0.08. If both are 5.5\%, the weights are 0.45 each. A one-percentage-point difference in expected returns, far smaller than the standard error of 5.1\% with which a ten-year sample estimates the mean of an asset with 16\% volatility, moves almost the entire allocation from one market to the other. Highly correlated assets make the problem worse, because the optimiser treats them as near substitutes and bets heavily on small differences between them.
+\end{example}
+
+Three responses are used in practice. The first is to shrink estimates towards a structured target. \citet{ledoitwolf2004} propose a covariance estimator that is a weighted average of the sample covariance matrix and a highly structured target, with the weight chosen to minimise expected estimation error; shrinking expected returns towards a common value or towards equilibrium values works in the same way. The second is to impose constraints, such as no short sales or limits on weights, which can be interpreted as a form of shrinkage. The third is to replace estimated expected returns by equilibrium returns adjusted for the investor's views, as in the Black--Litterman model, or to dispense with expected returns altogether, as in risk parity.
+
+\section{The Black--Litterman model}
+
+\citet{blacklitterman1992} start from the observation that the market portfolio is the only allocation that all investors can hold. If the market is mean-variance efficient with risk aversion $\gamma$, the expected excess returns that make it optimal are
+\begin{equation}
+\bm\Pi = \gamma\bm\Sigma\bm w_{\text{mkt}}. \label{eq:pi}
+\end{equation}
+These \emph{equilibrium returns} serve as a prior. The investor expresses $K$ views as linear combinations of expected returns, $\bm P\bm\mu = \bm q + \bm\varepsilon$ with $\bm\varepsilon\sim N(\bm 0,\bm\Omega)$, where each row of $\bm P$ defines a view portfolio and $\bm\Omega$ measures the uncertainty of the views. Combining the prior $\bm\mu\sim N(\bm\Pi,\tau\bm\Sigma)$ with the views gives the posterior mean
+\begin{equation}
+\bm\mu_{\mathit{BL}} = \bm\Pi + \tau\bm\Sigma\bm P'\left(\bm P\tau\bm\Sigma\bm P' + \bm\Omega\right)^{-1}\left(\bm q - \bm P\bm\Pi\right). \label{eq:bl}
+\end{equation}
+The posterior moves the equilibrium returns towards the views, by an amount that depends on the confidence in the views relative to the prior. Without views, the optimal portfolio is the market portfolio; with views, it tilts away from the market only in the directions of the view portfolios. The resulting allocations are far more stable and intuitive than those of unconstrained optimisation with sample means, which is why the model is widely used for strategic and tactical allocation.
+
+\subsection{The Bayesian interpretation}
+
+Equation \eqref{eq:bl} is the posterior mean of a normal prior combined with normal signals, and it can be written equivalently as a precision-weighted average:
+\[
+\bm\mu_{\mathit{BL}} = \left[(\tau\bm\Sigma)^{-1} + \bm P'\bm\Omega^{-1}\bm P\right]^{-1}\left[(\tau\bm\Sigma)^{-1}\bm\Pi + \bm P'\bm\Omega^{-1}\bm q\right].
+\]
+The prior precision $(\tau\bm\Sigma)^{-1}$ and the view precision $\bm P'\bm\Omega^{-1}\bm P$ determine the weight on each source. A small $\tau$ expresses confidence in equilibrium; a small $\bm\Omega$ expresses confidence in the views. In applications $\bm\Omega$ is often set proportional to the variance of the view portfolio, $\bm\Omega = \mathrm{diag}(\bm P\tau\bm\Sigma\bm P')$, in which case each view moves the posterior halfway from equilibrium towards the view, as in Problem Set 12. The same structure underlies covariance shrinkage: the estimator of \citet{ledoitwolf2004} is $\delta\bm F + (1-\delta)\bm S$, a weighted average of a structured target $\bm F$ and the sample matrix $\bm S$, with the weight $\delta$ chosen to minimise expected estimation error.
+
+\section{Risk parity}
+
+Risk parity allocates capital so that each asset class contributes equally to portfolio risk. With portfolio volatility $\sigma_p = \sqrt{\bm w'\bm\Sigma\bm w}$, the \emph{risk contribution} of asset $i$ is
+\begin{equation}
+\mathit{RC}_i = w_i\frac{\partial\sigma_p}{\partial w_i} = \frac{w_i(\bm\Sigma\bm w)_i}{\sigma_p}, \qquad \sum_i\mathit{RC}_i = \sigma_p. \label{eq:rc}
+\end{equation}
+\citet{mrt2010} characterise the equal-risk-contribution portfolio and show that its volatility lies between those of the minimum-variance and equally weighted portfolios. With two assets, equal risk contributions require weights inversely proportional to volatilities, whatever the correlation. A conventional portfolio of 60\% equities and 40\% bonds, by contrast, derives around 90 per cent of its risk from equities, so it is far less diversified in risk terms than its capital weights suggest.
+
+Because risk parity overweights low-volatility assets such as bonds, its volatility is low, and it is typically levered to a target volatility. \citet{afp2012} provide the theoretical justification. Many investors are unable or unwilling to use leverage, so they obtain risk by overweighting high-risk assets, which bids up their prices and lowers their risk-adjusted returns, in line with the argument of \citet{black1972} and the betting-against-beta evidence of Week 5. An investor who can use leverage can exploit this by holding a risk-balanced portfolio and levering it, and the authors find that risk parity portfolios have historically achieved higher Sharpe ratios than market-capitalisation-weighted and 60/40 portfolios. The approach depends on stable correlations and on the availability of cheap leverage, and it suffers when bonds and equities fall together, as in periods of rising inflation.
+
+\textit{Equal risk contributions with two assets.} With weights $w_1, w_2$, volatilities $\sigma_1, \sigma_2$ and correlation $\rho$, the risk contributions are $\mathit{RC}_1 = (w_1^2\sigma_1^2 + \rho w_1w_2\sigma_1\sigma_2)/\sigma_p$ and $\mathit{RC}_2 = (w_2^2\sigma_2^2 + \rho w_1w_2\sigma_1\sigma_2)/\sigma_p$. The cross terms are identical, so $\mathit{RC}_1 = \mathit{RC}_2$ requires $w_1\sigma_1 = w_2\sigma_2$, that is $w_i \propto 1/\sigma_i$, whatever the correlation. With more assets, correlations matter and the weights must be found numerically, as in the notebook.
+
+\section{Dynamic strategies and rebalancing}
+
+\citet{perold1988} compare three dynamic rules for allocating between a risky asset and cash. A \emph{buy-and-hold} portfolio does not trade, so its payoff is linear in the risky asset's return. A \emph{constant-mix} portfolio rebalances to fixed weights, which requires selling after rises and buying after falls; its payoff is concave, it gains in markets that oscillate and loses relative to buy-and-hold in markets that trend. \emph{Constant proportion portfolio insurance} (CPPI) holds a multiple of the cushion above a floor in the risky asset, buying after rises and selling after falls; its payoff is convex, protecting the floor in falling markets at the cost of underperformance in oscillating ones. Every rebalancing rule is therefore an implicit position in volatility and trend: a constant-mix investor is a seller of the convexity that trend-followers buy (Week 6). For the economy as a whole these positions must net out, so not all investors can follow concave strategies.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Terminal value of the risky asset $S_T/S_0$},ylabel={Terminal wealth},
+  xmin=0.4,xmax=2,ymin=0.5,ymax=1.8,grid=both,legend pos=north west,legend style={font=\small}]
+\addplot[thick,black,domain=0.4:2,samples=60] {0.5 + 0.5*x};
+\addlegendentry{Buy-and-hold (linear)}
+\addplot[thick,blue,domain=0.4:2,samples=60] {sqrt(x)*exp(0.025)};
+\addlegendentry{Constant mix (concave)}
+\addplot[thick,red,domain=0.4:2,samples=60] {0.8 + 0.2*x^3*exp(-0.6)};
+\addlegendentry{CPPI, floor 0.8, multiplier 3 (convex)}
+\end{axis}
+\end{tikzpicture}
+\caption{Stylised terminal wealth of three dynamic strategies starting with half of wealth in the risky asset, as functions of the risky asset's terminal value, in a continuous-time model with zero interest rates and cumulative variance $\sigma^2T = 0.2$. Constant mix wins when the asset ends near its starting value after fluctuating; CPPI wins after large moves and protects its floor.}
+\label{fig:dynamic}
+\end{figure}
+
+\section{Tactical allocation}
+
+Tactical asset allocation applies the signals of earlier weeks at the level of asset classes: valuation ratios and the yield curve (Weeks 3 and 10), time-series momentum (Week 6) and carry (Week 10). Each signal is weak, so the fundamental law of Week 4 applies with a vengeance: with perhaps a dozen asset classes and slowly moving signals, breadth is low, and realistic information ratios are modest. Combining signals that are imperfectly correlated, such as value and momentum, raises the information ratio, and the Black--Litterman model provides a disciplined way to translate tactical views into weight deviations of controlled size.
+
+\section{Performance attribution}
+
+The \citet{bhb1986} framework decomposes the active return of a multi-asset portfolio relative to its benchmark. With benchmark weights $w_{b,i}$ and returns $R_{b,i}$, portfolio weights $w_{p,i}$ and returns $R_{p,i}$, and total benchmark return $R_b$,
+\begin{equation}
+R_p - R_b = \underbrace{\sum_i(w_{p,i} - w_{b,i})(R_{b,i} - R_b)}_{\text{allocation}} + \underbrace{\sum_i w_{b,i}(R_{p,i} - R_{b,i})}_{\text{selection}} + \underbrace{\sum_i(w_{p,i} - w_{b,i})(R_{p,i} - R_{b,i})}_{\text{interaction}}. \label{eq:brinson}
+\end{equation}
+The allocation effect rewards overweighting asset classes that beat the benchmark; the selection effect rewards outperformance within asset classes; the interaction term captures the combination of the two. Attribution identifies where the active return came from, but not whether it reflects skill, which requires the statistical tools of Week 1.
+
+\begin{example}[A Brinson attribution]
+A balanced fund's benchmark holds 60\% equities and 40\% bonds, which return 10\% and 3\%, so the benchmark returns 7.2\%. The fund holds 70\% and 30\%, and its equity and bond portfolios return 9\% and 4\%, so it returns 7.5\%. Allocation adds $0.1\times(10 - 7.2) - 0.1\times(3 - 7.2) = 0.70\%$; selection adds $0.6\times(-1) + 0.4\times1 = -0.20\%$; interaction adds $0.1\times(-1) - 0.1\times1 = -0.20\%$. The total of 0.30\% equals the active return. The fund's overweight in equities was rewarded, its equity selection was not, and the interaction is negative because it overweighted the asset class in which its selection was poor.
+\end{example}
+
+\section{Synthesis: combining strategy families}
+
+The course has examined each strategy family through the same questions: what risk is borne or what error is exploited, who is on the other side, and what the payoff profile looks like. Three lessons are relevant for allocation across families. First, the families differ in the shape of their payoffs. Trend-following has a convex payoff and tends to perform well in prolonged crises; relative value, merger arbitrage, carry, credit and option writing have concave payoffs and tend to lose in crises; value and momentum are negatively correlated with each other. Combining families with opposite payoff shapes diversifies tail risk as well as volatility. Second, risk should be budgeted by contribution, as in risk parity, rather than by capital, because the families differ widely in volatility and leverage. Third, expected returns should be estimated conservatively. Historical Sharpe ratios are inflated by data mining (Week 5), smoothing (Week 8) and the absence of crashes in finite samples (Weeks 7 to 11), so shrinkage towards modest, equal Sharpe ratios is a sensible default, from which the investor departs only with good reason.
+
+The worked-examples notebook illustrates the instability of mean-variance portfolios with estimated inputs, applies Ledoit--Wolf shrinkage and the Black--Litterman model, constructs a risk parity portfolio and compares it with 60/40, simulates buy-and-hold, constant-mix and CPPI rules, carries out a Brinson attribution, and finally combines simulated returns of the strategy families of the course into a risk-budgeted portfolio.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+Family & Main source of return & Payoff shape & Typical behaviour in crises \\
+\midrule
+Passive equity & Equity risk premium & Linear & Large losses \\
+Value and quality & Risk premium and mispricing & Roughly linear & Mixed; long drawdowns possible \\
+Momentum (cross-section) & Underreaction & Concave in rebounds & Crashes when markets rebound \\
+Trend-following & Autocorrelation, hedging demand & Convex & Gains in prolonged declines \\
+Relative value & Liquidity provision, convergence & Concave & Losses when funding dries up \\
+Merger arbitrage & Deal-risk insurance & Concave & Losses as deals fail \\
+FX and other carry & Carry and crash premia & Concave & Crashes when volatility jumps \\
+Credit & Default and liquidity premia & Concave & Spread widening and defaults \\
+Option writing & Variance risk premium & Concave & Large losses in volatility spikes \\
+Low risk & Leverage constraints & Roughly linear & Smaller losses than the market \\
+\bottomrule
+\end{tabular}
+\caption{The strategy families of the course through the lenses introduced in Week 1. The classifications describe typical behaviour and are not guarantees.}
+\label{tab:synthesis}
+\end{table}
+
+\section{Summary}
+
+Strategic allocation decides which long-run risks an investor bears; tactical allocation is an active strategy subject to the fundamental law. Asset allocation explains most of the variability of a fund's returns over time, less of the differences across funds, and nearly all of the level of returns. Mean-variance optimisation is undermined by estimation error in expected returns, and shrinkage, the Black--Litterman model and risk parity are three disciplined responses. Rebalancing rules embed positions in volatility and trend, linking asset allocation to the strategies of earlier weeks. A portfolio of strategy families should be built by balancing risk contributions, diversifying across sources of return and payoff shapes, and assuming modest, similar Sharpe ratios unless there is strong evidence to the contrary.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item Explain the three questions distinguished by \citet{ibbotsonkaplan2000} and why the answer ``90 per cent'' applies to only one of them.
+\item Why does the Black--Litterman model produce more stable portfolios than unconstrained mean-variance optimisation with sample means? What role does $\tau$ play?
+\item Under what market conditions would a levered risk parity portfolio underperform a 60/40 portfolio? Refer to correlation and inflation.
+\item A pension fund rebalances monthly to fixed weights. Explain, using \citet{perold1988}, which market environments help and hurt it, and who is on the other side of its trades.
+\item Using Table~\ref{tab:synthesis}, propose a combination of four strategy families for an investor whose main concern is a prolonged equity bear market, and justify the weights you would use.
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet{blacklitterman1992}, \citet{afp2012} and \citet{ibbotsonkaplan2000} are the core readings; \citet{campbellviceira2002} on long-horizon allocation; \citet[chapters 3, 4 and 14]{ang2014} on mean-variance investing, long-run investing and factor investing; \citet[chapter 10]{pedersen2015} on asset allocation.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Ang(2014)]{ang2014} Ang, A. (2014). \textit{Asset Management: A Systematic Approach to Factor Investing}. Oxford University Press.
+\bibitem[Asness et~al.(2012)Asness, Frazzini, and Pedersen]{afp2012} Asness, C. S., Frazzini, A., \& Pedersen, L. H. (2012). Leverage aversion and risk parity. \textit{Financial Analysts Journal}, 68(1), 47--59.
+\bibitem[Black(1972)]{black1972} Black, F. (1972). Capital market equilibrium with restricted borrowing. \textit{Journal of Business}, 45(3), 444--455.
+\bibitem[Black and Litterman(1992)]{blacklitterman1992} Black, F., \& Litterman, R. (1992). Global portfolio optimization. \textit{Financial Analysts Journal}, 48(5), 28--43.
+\bibitem[Brinson et~al.(1986)Brinson, Hood, and Beebower]{bhb1986} Brinson, G. P., Hood, L. R., \& Beebower, G. L. (1986). Determinants of portfolio performance. \textit{Financial Analysts Journal}, 42(4), 39--44.
+\bibitem[Campbell and Viceira(2002)]{campbellviceira2002} Campbell, J. Y., \& Viceira, L. M. (2002). \textit{Strategic Asset Allocation: Portfolio Choice for Long-Term Investors}. Oxford University Press.
+\bibitem[DeMiguel et~al.(2009)DeMiguel, Garlappi, and Uppal]{demiguel2009} DeMiguel, V., Garlappi, L., \& Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? \textit{Review of Financial Studies}, 22(5), 1915--1953.
+\bibitem[Ibbotson and Kaplan(2000)]{ibbotsonkaplan2000} Ibbotson, R. G., \& Kaplan, P. D. (2000). Does asset allocation policy explain 40, 90, or 100 percent of performance? \textit{Financial Analysts Journal}, 56(1), 26--33.
+\bibitem[Ledoit and Wolf(2004)]{ledoitwolf2004} Ledoit, O., \& Wolf, M. (2004). Honey, I shrunk the sample covariance matrix. \textit{Journal of Portfolio Management}, 30(4), 110--119.
+\bibitem[Maillard et~al.(2010)Maillard, Roncalli, and Te\"{\i}letche]{mrt2010} Maillard, S., Roncalli, T., \& Te\"{\i}letche, J. (2010). The properties of equally weighted risk contribution portfolios. \textit{Journal of Portfolio Management}, 36(4), 60--70.
+\bibitem[Merton(1969)]{merton1969} Merton, R. C. (1969). Lifetime portfolio selection under uncertainty: The continuous-time case. \textit{Review of Economics and Statistics}, 51(3), 247--257.
+\bibitem[Michaud(1989)]{michaud1989} Michaud, R. O. (1989). The Markowitz optimization enigma: Is `optimized' optimal? \textit{Financial Analysts Journal}, 45(1), 31--42.
+\bibitem[Pedersen(2015)]{pedersen2015} Pedersen, L. H. (2015). \textit{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}. Princeton University Press.
+\bibitem[Perold and Sharpe(1988)]{perold1988} Perold, A. F., \& Sharpe, W. F. (1988). Dynamic strategies for asset allocation. \textit{Financial Analysts Journal}, 44(1), 16--27.
+\end{thebibliography}
+
+\end{document}

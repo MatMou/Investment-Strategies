@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 8: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 8: Relative Value II: Fixed-Income and Convertible Arbitrage}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) describe the main fixed-income arbitrage strategies and their risk profile; (2) use principal components of the yield curve to construct duration-neutral and curve-neutral trades; (3) analyse the role of repo financing, haircuts and leverage, and explain liquidity spirals; (4) decompose a convertible bond into its components and derive the profit of a delta-hedged convertible position; and (5) explain how illiquidity and return smoothing bias the measured risk of hedge fund strategies.
+
+\section{Fixed-income relative value}
+
+Fixed-income arbitrage seeks small pricing discrepancies between closely related interest rate instruments. Typical trades include buying an off-the-run Treasury bond and selling the more expensive on-the-run bond of similar maturity; trading the spread between interest rate swaps and government bonds; exploiting differences between a bond futures contract and the cheapest bond deliverable into it; and trading the shape of the yield curve, for instance when an intermediate maturity looks cheap relative to its neighbours. The price discrepancies are usually a few basis points, so the strategies are run with substantial leverage, and their profitability depends on financing as much as on pricing.
+
+\citet{dly2007} study several fixed-income arbitrage strategies, asking whether they are, in the words of their title, ``nickels in front of a steamroller'': small, steady profits earned by bearing the risk of rare large losses. They find that some strategies earn positive excess returns after adjusting for risk factors, particularly those that require more intellectual and quantitative capital to implement, and that the return characteristics differ substantially across strategies. Fixed-income arbitrage is therefore not a single bet on a single risk, but each strategy carries an exposure to market-wide stress that ordinary volatility measures understate.
+
+\begin{example}[An on-the-run/off-the-run trade and the cost of specialness]
+A newly issued (on-the-run) ten-year government bond yields 5 basis points less than the previous issue (off-the-run) of almost identical maturity, because investors value the liquidity of the new issue. A fund buys 100 million of the off-the-run bond and sells short a DV01-matched amount of the on-the-run bond; each leg has a DV01 of about 85{,}000 per basis point. If the yield spread narrows by 3 basis points over three months, as the new issue loses its liquidity premium when a newer bond is issued, the fund earns $85{,}000\times3 = 255{,}000$. But to short the on-the-run bond the fund must borrow it in the repo market, and popular bonds often trade ``special'': the fund lends cash at a repo rate below the general collateral rate. If the special rate is one percentage point below general collateral, the cost over three months on 100 million is $100{,}000{,}000\times0.01\times0.25 = 250{,}000$, which absorbs almost all the expected profit. The example shows that financing terms are part of the trade, not an afterthought.
+\end{example}
+
+\section{The yield curve and curve trades}
+
+\subsection{Factors of the yield curve}
+
+\citet{littermanscheinkman1991} show that a small number of common factors explain the large majority of the variation in government bond returns across maturities. The factors are conventionally interpreted as \emph{level} (a parallel shift), \emph{slope} (short and long yields moving in opposite directions) and \emph{curvature} (intermediate yields moving against both ends). They are typically estimated by principal components analysis of changes in yields: if $\Delta\bm y_t$ is the vector of yield changes at $K$ maturities with covariance matrix $\bm\Sigma$, the eigenvectors of $\bm\Sigma$ ordered by eigenvalue give the factor loadings, and the eigenvalues give the variance explained by each factor.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Maturity (years)},ylabel={Loading},
+  xmin=0.5,xmax=30,ymin=-0.1,ymax=1.1,grid=both,legend pos=north east,legend style={font=\small}]
+\addplot[thick,blue,domain=0.5:30,samples=80] {1};
+\addlegendentry{Level}
+\addplot[thick,red,domain=0.5:30,samples=80] {(1-exp(-x/2.5))/(x/2.5)};
+\addlegendentry{Slope}
+\addplot[thick,orange,domain=0.5:30,samples=80] {(1-exp(-x/2.5))/(x/2.5) - exp(-x/2.5)};
+\addlegendentry{Curvature}
+\end{axis}
+\end{tikzpicture}
+\caption{Stylised loadings of the level, slope and curvature factors across maturities, using the Nelson--Siegel functional form with a decay parameter of 2.5 years. Principal components estimated from yield changes typically have similar shapes, up to sign and scale.}
+\label{fig:ns}
+\end{figure}
+
+\subsection{DV01 and duration-neutral positions}
+
+The sensitivity of a bond's price to its yield is measured by its \emph{DV01}, the change in value for a one basis point decline in yield, approximately $D^{\text{mod}}\cdot P\cdot 0.0001$, where $D^{\text{mod}}$ is modified duration and $P$ the price. A position $\bm n$ in bonds with DV01 vector $\bm d$ changes in value by approximately
+\begin{equation}
+\Delta V \approx -\sum_k n_k d_k \Delta y_k \quad\text{(in basis points)}. \label{eq:dv01}
+\end{equation}
+A position with $\sum_k n_k d_k = 0$ is \emph{DV01-neutral} and immune to parallel shifts.
+
+\subsection{The butterfly}
+
+A \emph{butterfly} buys an intermediate maturity (the body) and sells a shorter and a longer maturity (the wings), or the reverse. If the body's DV01 is split equally between the two wings, the position is neutral to parallel shifts and to linear steepening that pivots around the body. More precise hedging uses the principal components: the wing notionals are chosen so that the position has zero exposure to the level and slope factors, which leaves an almost pure bet on curvature,
+\begin{equation}
+\sum_k n_k d_k\,\ell^{\text{level}}_k = 0, \qquad \sum_k n_k d_k\,\ell^{\text{slope}}_k = 0, \label{eq:pcaneutral}
+\end{equation}
+where $\ell_k$ are the factor loadings at maturity $k$. Curvature is strongly mean-reverting in most markets, so a butterfly that buys an unusually cheap body is a convergence trade of the kind studied in Week 7. Its risks are that curvature can trend for long periods, for instance when central bank policy changes, and that the hedge ratios estimated by PCA change over time.
+
+\section{Financing, leverage and liquidity spirals}
+
+Fixed-income arbitrageurs finance long bond positions with repurchase agreements (repo). The bond is sold to a lender with an agreement to buy it back later at a slightly higher price; the difference is the repo rate. The lender advances less than the market value of the bond, and the difference, the \emph{haircut} $h$, must be financed with the arbitrageur's own capital. The maximum leverage is therefore $1/h$: a haircut of 2\% allows a position fifty times the capital committed. Short positions are established through reverse repo, borrowing the bond and selling it.
+
+High leverage magnifies small spread changes into large changes in capital, and haircuts are not constant. \citet{brunnermeierpedersen2009} model the interaction between \emph{market liquidity}, the ease of trading an asset, and \emph{funding liquidity}, the ease of financing a position. When prices fall, speculators' capital declines; when volatility rises, lenders raise margins. Both force speculators to sell, which lowers market liquidity and prices further and raises margins again. The resulting \emph{liquidity spiral} explains why liquidity can evaporate suddenly, why it co-moves across assets and why it deteriorates most in the securities that speculators hold. It is the funding counterpart of the limits of arbitrage of \citet{shleifervishny1997} discussed in Week 7.
+
+\section{Convertible bond arbitrage}
+
+\subsection{Anatomy of a convertible}
+
+A convertible bond pays coupons like an ordinary bond but can be exchanged for a fixed number of shares, the \emph{conversion ratio} $m$. Its value is approximately the value of a straight bond of the same issuer plus the value of a call option on $m$ shares, adjusted for call and put provisions and for credit risk. The \emph{parity} $mS$ is the value of the shares received on conversion, and the convertible always trades above parity and above its bond floor. Convertibles are frequently issued by smaller, riskier companies and bought by specialised investors, and they have historically been priced cheaply relative to the theoretical value of their components, in part because issuers place them quickly and the investor base is narrow.
+
+\begin{example}[Valuing a convertible and measuring its cheapness]
+A three-year convertible with face value 105 converts into 10 shares, so the conversion price is 10.50; the share trades at 9. The issuer's straight bond of the same maturity is worth 85. Treating the conversion right as ten European calls with strike 10.50, priced with the Black--Scholes formula at the share's expected volatility of 30\% and a risk-free rate of 3\%, gives a call value of 1.62 per share, so the theoretical value of the convertible is $85 + 10\times1.62 = 101.2$, and its delta is 5.5 shares per bond. If the convertible trades at 98, the price implies a volatility of only about 25\%: the arbitrageur buys it, sells 5.5 shares short, and profits if realised volatility exceeds 25\%. The calculation ignores the call and put provisions, credit risk of the issuer and dividends, all of which matter in practice and are handled with lattice or finite-difference models.
+\end{example}
+
+\subsection{Delta hedging and gamma trading}
+
+The convertible arbitrageur buys the convertible and sells short $\Delta$ shares per bond, where $\Delta = \partial C/\partial S$ is the convertible's sensitivity to the share price. The position is then insensitive to small share price changes. Using the option pricing framework of \citet{blackscholes1973}, the profit of a continuously rebalanced delta-hedged long option position over a short interval is approximately
+\begin{equation}
+d\Pi \approx \tfrac12\,\Gamma S^2\left(\sigma^2_{\text{realised}} - \sigma^2_{\text{implied}}\right)dt, \label{eq:gamma}
+\end{equation}
+where $\Gamma = \partial^2 C/\partial S^2$ and $\sigma_{\text{implied}}$ is the volatility at which the convertible is priced. The arbitrageur therefore profits if the share's realised volatility exceeds the volatility implied by the convertible's price. Buying cheap convertibles is equivalent to buying volatility cheaply. In addition, the position earns the convertible's coupon and the interest rebate on the short sale, and it is exposed to the issuer's credit spread, to interest rates and to changes in the market's implied volatility.
+
+\textit{Derivation of \eqref{eq:gamma}.} Let the convertible's value be $C(S,t)$ and hold $-\Delta = -\partial C/\partial S$ shares. Over a short interval, a second-order expansion gives $dC \approx \Theta\,dt + \Delta\,dS + \tfrac12\Gamma(dS)^2$, where $\Theta = \partial C/\partial t$. The hedged position changes by $d\Pi = dC - \Delta\,dS \approx \Theta\,dt + \tfrac12\Gamma(dS)^2$, ignoring financing. If the convertible is priced at implied volatility $\sigma_i$, the pricing equation implies $\Theta \approx -\tfrac12\Gamma S^2\sigma_i^2$ when interest rates are small. Since $(dS)^2 \approx S^2\sigma_r^2\,dt$ on average when the realised volatility is $\sigma_r$, substitution gives \eqref{eq:gamma}. $\square$
+
+\subsection{Crises and financing}
+
+The risks of convertible arbitrage are concentrated in episodes when many arbitrageurs must sell at once. \citet{mitchellpulvino2012} study the 2008 crisis, when prime brokers withdrew financing from hedge funds. Convertible bonds fell far below the value of their components, and similar dislocations appeared in other arbitrage markets; the prices recovered only slowly as new capital arrived. Their evidence shows that the speed at which arbitrage capital moves, rather than the size of the mispricing, determines how long dislocations last, and that the financing risk of arbitrage strategies is systematic.
+
+\section{Illiquidity and the measurement of risk}
+
+Many relative value strategies hold assets that trade infrequently, so their reported monthly returns are based partly on stale or model-based prices. \citet{glm2004} model the observed return of such a fund as a weighted average of current and past true returns,
+\begin{equation}
+R^o_t = \theta_0 R_t + \theta_1 R_{t-1} + \dots + \theta_k R_{t-k}, \qquad \sum_{j=0}^k\theta_j = 1, \quad \theta_j \ge 0. \label{eq:smoothing}
+\end{equation}
+Smoothing leaves the mean unchanged but reduces the observed variance to $\sigma^2\sum_j\theta_j^2$ and introduces positive autocorrelation. The observed Sharpe ratio is therefore inflated by the factor $1/\sqrt{\sum_j\theta_j^2}$, and correlations with market factors are understated. The authors find that serial correlation is highest in categories such as convertible arbitrage and emerging markets debt, which hold the least liquid assets. Estimating the $\theta_j$ by maximum likelihood, or simply correcting for autocorrelation as in the Week 1 discussion of annualisation, gives a more accurate picture of risk.
+
+The worked-examples notebook simulates a yield curve driven by three factors, extracts them by PCA, builds DV01-neutral and PCA-neutral butterflies, simulates a liquidity spiral, delta-hedges a convertible bond under different realised volatilities, and unsmooths a simulated hedge fund return series.
+
+\subsection{Unsmoothing in practice}
+
+A simple and widely used correction assumes first-order smoothing, $R^o_t = (1-\rho)R_t + \rho R^o_{t-1}$, and recovers the underlying return as
+\begin{equation}
+R_t = \frac{R^o_t - \rho R^o_{t-1}}{1-\rho}, \label{eq:geltner}
+\end{equation}
+where $\rho$ is estimated by the first-order autocorrelation of reported returns. The unsmoothed series has the same mean but a higher volatility and higher correlations with market factors. Applied to hedge fund indices for illiquid strategies, such corrections typically raise estimated volatility and market exposure noticeably and lower the Sharpe ratio, which brings the risk profile of these strategies closer to that of the underlying assets they hold.
+
+\section{Summary}
+
+Fixed-income arbitrage exploits small pricing discrepancies between closely related interest rate instruments, hedged against the level and slope of the yield curve using DV01 and principal components, and requires substantial leverage obtained through repo financing. Financing terms, including haircuts and the specialness of bonds borrowed for short sales, can make or break a trade. Convertible arbitrage buys convertibles that are cheap relative to their components and delta-hedges the equity exposure; its profit depends on the difference between realised and implied volatility, as well as on credit spreads and financing. Both strategies are exposed to liquidity spirals in which losses and rising margins force simultaneous selling, so their risks are systematic and concentrated in crises. Reported returns of illiquid strategies are smoothed, which understates their volatility and market exposure and inflates their Sharpe ratios.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item Explain why a DV01-neutral butterfly is not necessarily neutral to a steepening of the yield curve, and how a PCA-neutral butterfly addresses this.
+\item An arbitrage trade has an expected return of 4 basis points per month on gross exposure. What leverage is needed to earn 10\% a year on capital, and what risks does this leverage create?
+\item Why are convertible bonds often cheap relative to their theoretical value? Who is on the other side of convertible arbitrage?
+\item Describe a liquidity spiral, distinguishing loss spirals from margin spirals, and explain why it affects many arbitrage strategies at the same time.
+\item Use equation \eqref{eq:geltner} to explain why an illiquid fund's reported correlation with the stock market understates its true exposure.
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet[chapters 14 and 16]{pedersen2015} on fixed-income and convertible bond arbitrage; \citet{dly2007}, \citet{mitchellpulvino2012} and \citet{brunnermeierpedersen2009}.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Black and Scholes(1973)]{blackscholes1973} Black, F., \& Scholes, M. (1973). The pricing of options and corporate liabilities. \textit{Journal of Political Economy}, 81(3), 637--654.
+\bibitem[Brunnermeier and Pedersen(2009)]{brunnermeierpedersen2009} Brunnermeier, M. K., \& Pedersen, L. H. (2009). Market liquidity and funding liquidity. \textit{Review of Financial Studies}, 22(6), 2201--2238.
+\bibitem[Duarte et~al.(2007)Duarte, Longstaff, and Yu]{dly2007} Duarte, J., Longstaff, F. A., \& Yu, F. (2007). Risk and return in fixed-income arbitrage: Nickels in front of a steamroller? \textit{Review of Financial Studies}, 20(3), 769--811.
+\bibitem[Getmansky et~al.(2004)Getmansky, Lo, and Makarov]{glm2004} Getmansky, M., Lo, A. W., \& Makarov, I. (2004). An econometric model of serial correlation and illiquidity in hedge fund returns. \textit{Journal of Financial Economics}, 74(3), 529--609.
+\bibitem[Litterman and Scheinkman(1991)]{littermanscheinkman1991} Litterman, R., \& Scheinkman, J. (1991). Common factors affecting bond returns. \textit{Journal of Fixed Income}, 1(1), 54--61.
+\bibitem[Mitchell and Pulvino(2012)]{mitchellpulvino2012} Mitchell, M., \& Pulvino, T. (2012). Arbitrage crashes and the speed of capital. \textit{Journal of Financial Economics}, 104(3), 469--490.
+\bibitem[Pedersen(2015)]{pedersen2015} Pedersen, L. H. (2015). \textit{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}. Princeton University Press.
+\bibitem[Shleifer and Vishny(1997)]{shleifervishny1997} Shleifer, A., \& Vishny, R. W. (1997). The limits of arbitrage. \textit{Journal of Finance}, 52(1), 35--55.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 9: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 9: Event-Driven Strategies}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) set up cash and stock merger arbitrage positions and compute spreads, annualised returns and implied completion probabilities; (2) explain the non-linear, put-like risk profile of merger arbitrage; (3) conduct an event study, computing abnormal and cumulative abnormal returns and their test statistics; (4) value corporate debt and estimate default probabilities with the Merton model and interpret the Altman Z-score; and (5) describe the main types of distressed and special situations investing and the risks they carry.
+
+\section{Investing around corporate events}
+
+Event-driven strategies take positions in securities affected by identifiable corporate events: mergers and acquisitions, bankruptcies and restructurings, spin-offs, index changes, share buybacks and shareholder activism. The events change the cash flows or the investor base of a security, and they often force some holders to sell for reasons unrelated to value: an index fund must sell a deleted stock, a mutual fund may be prohibited from holding defaulted bonds, and a long-term shareholder of a takeover target may prefer to sell immediately rather than wait for the deal to close. Event-driven investors buy from these holders, provide liquidity and bear the event's risk. \citet[chapter 15]{pedersen2015} gives an overview from a practitioner's perspective.
+
+The return of an event-driven position depends on the probability that the event is resolved as expected and on the time it takes. These quantities are specific to each event, which makes event-driven investing analytically intensive, but the risks also have a common, systematic component, because the probability that deals are completed and that distressed firms recover both depend on the state of the economy and of credit markets.
+
+\section{Merger arbitrage}
+
+\subsection{Cash and stock deals}
+
+When an acquirer announces a bid for a target at a premium, the target's price rises but usually stays below the offer price, because the deal may fail. In a \emph{cash deal} with offer price $O$, the arbitrageur buys the target at price $P$ and earns the \emph{spread} $O/P - 1$ if the deal closes. In a \emph{stock deal}, each target share is exchanged for $\delta$ acquirer shares. The arbitrageur buys one target share and sells short $\delta$ acquirer shares, which locks in the spread $\delta A - P$ (where $A$ is the acquirer's price) whatever happens to the acquirer's price, provided the deal closes. The annualised return over an expected time to completion of $\tau$ years is $(O/P)^{1/\tau} - 1$ for a cash deal.
+
+\subsection{Implied probability of completion}
+
+If the deal fails, the target's price is expected to fall to a fallback value $F$, often close to the pre-announcement price adjusted for market movements. Ignoring discounting, the market price satisfies $P = \pi O + (1-\pi)F$, so the probability of completion implied by the market price is
+\begin{equation}
+\pi = \frac{P - F}{O - F}. \label{eq:implied}
+\end{equation}
+With a risk-free rate $r$ and expected completion in $\tau$ years, $P(1+r)^\tau$ replaces $P$ in the numerator. The arbitrageur's edge lies in forming a better estimate of $\pi$ than the market's, based on antitrust analysis, financing conditions, shareholder approval and the acquirer's commitment, and in estimating $F$ and $\tau$ accurately.
+
+\subsection{The risk profile}
+
+The payoff of a merger arbitrage position is asymmetric: a small gain if the deal closes and a large loss if it fails. \citet{mitchellpulvino2001} study 4{,}750 deals from 1963 to 1998 and find that merger arbitrage returns are essentially uncorrelated with the stock market in flat and rising markets but become strongly positively correlated with it in severely falling markets, when deals are more likely to be abandoned. The return profile resembles that of selling uncovered put options on the market index. After adjusting for this non-linearity and for transaction costs, they find excess returns of about four per cent per year. Merger arbitrage therefore earns a premium partly as a provider of insurance against deal failure, and that insurance is called on precisely in bad economic times.
+
+\citet{agarwalnaik2004} generalise this observation. They show that the returns of many hedge fund strategies, event-driven strategies in particular, load significantly on the returns of out-of-the-money put options on the equity index, and that ignoring these option-like exposures overstates performance and understates tail risk. The Treynor--Mazuy regression of Week 1 and the piecewise-linear regression used in the notebook are simple ways of detecting the same exposure.
+
+\subsection{Diversification across deals}
+
+A merger arbitrage portfolio diversifies across deals, but the diversification is limited because failures are correlated. Consider deals that each earn 5\% over four months if completed and lose 25\% if they fail, with a completion probability of 90\%. Each deal has an expected return of $0.9\times5\% - 0.1\times25\% = 2\%$ and a standard deviation of 9\%. An equal-weighted portfolio of 20 independent deals has a standard deviation of $9\%/\sqrt{20} = 2.0\%$. If outcomes have a pairwise correlation of 0.3, because deals fail together when financing dries up or markets fall, the standard deviation is $9\%\times\sqrt{1/20 + 0.3\times19/20} = 5.2\%$, more than two and a half times larger. With correlated failures, adding deals barely reduces risk, which is why the market-wide component of deal risk identified by \citet{mitchellpulvino2001} dominates the risk of diversified merger arbitrage portfolios.
+
+\subsection{Deal structures and specific risks}
+
+Several features of deals change the analysis. \emph{Collars} in stock deals adjust the exchange ratio when the acquirer's price moves outside a range, which makes the appropriate hedge ratio state-dependent. \emph{Tender offers} close faster than mergers that require shareholder votes, which raises annualised returns. \emph{Regulatory review} by competition authorities is the most common reason for long delays and failures in large horizontal deals. \emph{Competing bids} can produce gains well above the spread, so some arbitrageurs seek targets likely to attract rival offers. Each feature is analysed deal by deal, and the arbitrageur's information advantage, if any, lies in such analysis.
+
+\section{Event studies}
+
+Event studies measure the price effect of an event. Following \citet{mackinlay1997}, the abnormal return of firm $i$ on day $\tau$ relative to the event is the difference between its actual return and a normal return predicted by a model estimated in a window before the event, most commonly the market model:
+\begin{equation}
+\mathit{AR}_{i\tau} = R_{i\tau} - (\hat\alpha_i + \hat\beta_i R_{m\tau}). \label{eq:ar}
+\end{equation}
+The cumulative abnormal return over the window $[\tau_1,\tau_2]$ is $\mathit{CAR}_i = \sum_{\tau=\tau_1}^{\tau_2}\mathit{AR}_{i\tau}$. Under the null hypothesis of no event effect and independent daily abnormal returns with variance $\sigma^2_{\varepsilon,i}$, $\mathit{CAR}_i$ has variance $(\tau_2 - \tau_1 + 1)\sigma^2_{\varepsilon,i}$, so the test statistic for a single event is $\mathit{CAR}_i/(\sigma_{\varepsilon,i}\sqrt{\tau_2 - \tau_1 + 1})$. Averaging over $N$ independent events reduces the standard error by $\sqrt N$. \citet{brownwarner1985} show by simulation that these simple methods are well specified and powerful with daily data, and that more sophisticated normal-return models add little. Event studies are used by event-driven investors to calibrate the typical price reaction to announcements, to measure post-event drift, and to test whether a strategy based on an event earns abnormal returns.
+
+\subsection{Long-horizon event studies}
+
+Short-window event studies are robust to the choice of normal-return model because daily expected returns are small. Long-horizon studies, which measure returns over one to five years after events such as initial public offerings, seasoned equity offerings or mergers, are much more sensitive. \citet{barberlyon1997} show that cumulative abnormal returns and buy-and-hold abnormal returns computed against market or index benchmarks are biased in long-horizon tests, because of rebalancing effects, the inclusion of newly listed firms in indices and the skewness of long-run returns, and recommend comparing each event firm with control firms matched on size and book-to-market. Claims of long-run post-event drift should therefore be assessed with particular care.
+
+\section{Distressed investing}
+
+\subsection{Credit risk and the Merton model}
+
+Distressed investors buy the debt or equity of firms in or near financial distress. \citet{merton1974} provides the foundation for valuing such claims. If the firm's assets $V$ follow a geometric Brownian motion with volatility $\sigma_V$ and the firm has zero-coupon debt with face value $D$ maturing at $T$, equity is a call option on the assets with strike $D$:
+\begin{equation}
+E = V N(d_1) - De^{-rT}N(d_2), \qquad d_{1,2} = \frac{\ln(V/D) + (r \pm \tfrac12\sigma_V^2)T}{\sigma_V\sqrt T}. \label{eq:merton}
+\end{equation}
+Debt is worth $V - E$, which equals the value of a risk-free bond minus a put option on the assets. The risk-neutral probability of default is $N(-d_2)$, and the credit spread is $-\ln\left((V-E)/D\right)/T - r$. The model explains why distressed equity behaves like a highly levered option, why its volatility rises as the firm approaches default, and why the senior claim whose value is most sensitive to the asset value, the \emph{fulcrum security}, is the natural target of distressed investors who seek control in a restructuring.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Asset value at maturity $V_T$},ylabel={Payoff},
+  xmin=0,xmax=160,ymin=0,ymax=100,grid=both,legend pos=north west,legend style={font=\small}]
+\addplot[thick,red,domain=0:160,samples=161] {min(x,80)};
+\addlegendentry{Debt: $\min(V_T, D)$}
+\addplot[thick,blue,domain=0:160,samples=161] {max(x-80,0)};
+\addlegendentry{Equity: $\max(V_T - D, 0)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Payoffs to debt and equity at maturity in the Merton model with face value of debt $D = 80$. Equity is a call option on the firm's assets; debt is a risk-free bond minus a put option on the assets.}
+\label{fig:merton}
+\end{figure}
+
+\subsection{Distance to default and estimation}
+
+Practitioners often summarise the Merton model by the \emph{distance to default}, the number of standard deviations by which the expected asset value exceeds the default point at the horizon,
+\begin{equation}
+\mathit{DD} = \frac{\ln(V/D) + (\mu_V - \tfrac12\sigma_V^2)T}{\sigma_V\sqrt T}, \label{eq:dd}
+\end{equation}
+which uses the expected asset return $\mu_V$ rather than the risk-free rate, so that $N(-\mathit{DD})$ is a real-world rather than a risk-neutral default probability. For assets worth 100, debt of 80, asset volatility of 25\% and an expected asset return of 8\% over one year, $\mathit{DD} = (0.223 + 0.049)/0.25 = 1.09$ and the real-world default probability is 13.8\%, below the risk-neutral 18.7\% computed in Problem Set 9; the difference reflects the risk premium on the firm's assets. Since $V$ and $\sigma_V$ are not observed, they are inferred from the market value and volatility of equity by solving the two equations $E = V N(d_1) - De^{-rT}N(d_2)$ and $\sigma_E = (V/E)N(d_1)\sigma_V$ simultaneously.
+
+\subsection{Accounting-based prediction}
+
+\citet{altman1968} combines five accounting ratios into a discriminant score,
+\begin{equation}
+Z = 1.2X_1 + 1.4X_2 + 3.3X_3 + 0.6X_4 + 1.0X_5, \label{eq:altman}
+\end{equation}
+where $X_1$ is working capital to total assets, $X_2$ retained earnings to total assets, $X_3$ earnings before interest and taxes to total assets, $X_4$ market value of equity to book value of total liabilities, and $X_5$ sales to total assets. In Altman's original sample of manufacturing firms, scores below about 1.81 indicated a high probability of bankruptcy and scores above about 2.99 indicated a low probability, with a grey zone in between. The coefficients are specific to the original sample, and the score is now used mainly as a benchmark against which more modern models are compared.
+
+\subsection{The distressed investment process}
+
+Distressed investing exploits two features of the market for distressed securities. Many institutional holders are forced or inclined to sell when a bond is downgraded or defaults, which depresses prices below expected recovery values. And the outcome of a restructuring depends on negotiation and legal process, in which an investor with expertise and a large position can influence the result. Returns depend on the recovery rate, on the time spent in restructuring and on the investor's position in the capital structure. The risks include deeper losses if the firm's assets deteriorate further, illiquidity, legal uncertainty and the dependence of recovery rates on the economic cycle, which tend to be low precisely when defaults are most frequent.
+
+\subsection{The capital structure and recovery}
+
+In a restructuring, claims are in principle paid in order of seniority: secured debt first, then senior unsecured debt, subordinated debt, and finally equity. In practice the absolute priority rule is frequently violated in negotiated outcomes, with junior claimants receiving some value to secure their agreement and speed the process. The distressed investor's analysis therefore combines a valuation of the reorganised firm, a map of the claims ranked by seniority, an estimate of the value available to each class, and a judgement about the negotiation. The security in which the enterprise value runs out, the fulcrum, is often converted into the equity of the reorganised firm and gives its holders control.
+
+\section{Other special situations}
+
+Spin-offs, index additions and deletions (Week 2), share buybacks and activist campaigns share the same logic: an event changes the investor base or the governance of a firm, and investors with the capacity to analyse it and to hold the position earn a return for doing so. Their returns are less directly tied to market crashes than merger arbitrage and distressed debt, but they too depend on the availability of financing and on market conditions.
+
+The worked-examples notebook simulates a portfolio of merger deals whose failure probability rises in market downturns, estimates its piecewise-linear exposure to the market, conducts an event study on simulated announcements, and applies the Merton model to compute equity values, default probabilities and credit spreads across leverage levels.
+
+\section{Summary}
+
+Event-driven strategies buy securities from investors who sell because of an event rather than because of value, and bear the risk that the event is not resolved as expected. Merger arbitrage earns the spread between the offer and the market price; the spread implies a completion probability that the arbitrageur tries to estimate better than the market. Its payoff resembles a short put on the market, because deals fail more often in market downturns, and correlated failures limit the benefit of diversification across deals. Event studies measure the price effect of announcements with abnormal returns relative to a normal-return model; long-horizon studies require careful benchmarks. Distressed investing relies on structural credit models, accounting-based scores and an understanding of the restructuring process and the capital structure.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item Explain why merger arbitrage returns are more correlated with the market in down markets than in up markets, and what this implies for performance evaluation.
+\item A target trades at 46 against a cash offer of 50 with a fallback price of 36. How would your estimate of the fallback price affect the implied probability, and how would you estimate it?
+\item Why are short-window event studies robust to the choice of benchmark while long-window studies are not?
+\item Compare the risk-neutral and real-world default probabilities from the Merton model. Which is relevant for pricing a bond, and which for estimating expected losses?
+\item Who are the natural sellers of distressed debt, and why might they accept prices below expected recovery values?
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet{mitchellpulvino2001}, \citet{mackinlay1997} and \citet{merton1974} are the core readings; \citet[chapter 15]{pedersen2015} on event-driven investments; \citet{agarwalnaik2004} on option-like hedge fund risks.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Agarwal and Naik(2004)]{agarwalnaik2004} Agarwal, V., \& Naik, N. Y. (2004). Risks and portfolio decisions involving hedge funds. \textit{Review of Financial Studies}, 17(1), 63--98.
+\bibitem[Altman(1968)]{altman1968} Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. \textit{Journal of Finance}, 23(4), 589--609.
+\bibitem[Barber and Lyon(1997)]{barberlyon1997} Barber, B. M., \& Lyon, J. D. (1997). Detecting long-run abnormal stock returns: The empirical power and specification of test statistics. \textit{Journal of Financial Economics}, 43(3), 341--372.
+\bibitem[Brown and Warner(1985)]{brownwarner1985} Brown, S. J., \& Warner, J. B. (1985). Using daily stock returns: The case of event studies. \textit{Journal of Financial Economics}, 14(1), 3--31.
+\bibitem[MacKinlay(1997)]{mackinlay1997} MacKinlay, A. C. (1997). Event studies in economics and finance. \textit{Journal of Economic Literature}, 35(1), 13--39.
+\bibitem[Merton(1974)]{merton1974} Merton, R. C. (1974). On the pricing of corporate debt: The risk structure of interest rates. \textit{Journal of Finance}, 29(2), 449--470.
+\bibitem[Mitchell and Pulvino(2001)]{mitchellpulvino2001} Mitchell, M., \& Pulvino, T. (2001). Characteristics of risk and return in risk arbitrage. \textit{Journal of Finance}, 56(6), 2135--2175.
+\bibitem[Pedersen(2015)]{pedersen2015} Pedersen, L. H. (2015). \textit{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}. Princeton University Press.
+\end{thebibliography}
+
+\end{document}

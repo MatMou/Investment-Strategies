@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\soltrue
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 1: Answer set\else Problem Set 1\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 1: Foundations: Returns, Risk Premia and Performance Measurement}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due before the Week 2 lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: Return measurement (10 marks)}
+
+\question{10}{A fund reports the following monthly returns over six months: $4\%$, $-2\%$, $3\%$, $-5\%$, $6\%$, $1\%$.}
+\begin{parts}
+\item Compute the arithmetic mean monthly return and the sample standard deviation. \marksof{2}
+\item Compute the cumulative return over the six months and the geometric mean monthly return. \marksof{3}
+\item Convert each return to a log return and show that the sum of log returns reproduces the cumulative return. \marksof{3}
+\item Use the approximation $G \approx \bar R - \tfrac12\sigma^2$, with the population variance, to approximate the geometric mean, and comment on its accuracy. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $\bar R = 0.07/6 = \mathbf{1.167\%}$. The sample standard deviation is $\mathbf{4.07\%}$.
+
+(b) $\prod(1+R_t) = 1.04 \times 0.98 \times 1.03 \times 0.95 \times 1.06 \times 1.01 = 1.06770$, so the cumulative return is $\mathbf{6.77\%}$ and $G = 1.06770^{1/6} - 1 = \mathbf{1.098\%}$.
+
+(c) Log returns: $0.03922$, $-0.02020$, $0.02956$, $-0.05129$, $0.05827$, $0.00995$. Their sum is $0.06550$ and $e^{0.06550} - 1 = 6.77\%$, which matches (b).
+
+(d) The population variance is $0.001381$, so $G \approx 0.011667 - 0.000690 = \mathbf{1.098\%}$, which agrees with the exact value to the fourth decimal place. The approximation is accurate because monthly returns are small, so higher-order terms of $\ln(1+R)$ are negligible.
+
+\textit{Marking:} (a) 2, (b) 3, (c) 3, (d) 1 for the number and 1 for the comment.}
+
+\section*{Section B: The CAPM and risk-adjusted performance (14 marks)}
+
+\question{14}{A fund has an average annual return of $9.5\%$, a beta of $1.2$ against the market and a total volatility of $22\%$. The market earned $8\%$ with volatility $16\%$, and the risk-free rate was $2\%$.}
+\begin{parts}
+\item Compute the return predicted by the CAPM and the fund's Jensen alpha. \marksof{3}
+\item Compute the Sharpe ratios of the fund and of the market, and the fund's $M^2$ measure. Which investment would a person who holds only one risky portfolio prefer? \marksof{4}
+\item Compute the Treynor ratios of the fund and of the market. \marksof{2}
+\item Compute the fund's residual volatility and its appraisal ratio. \marksof{3}
+\item Explain why the fund can have a positive alpha while having a lower Sharpe ratio than the market. \marksof{2}
+\end{parts}
+\workspace{7cm}
+\solution{
+(a) $\E[R] = 0.02 + 1.2(0.08 - 0.02) = \mathbf{9.2\%}$, so $\alpha = 9.5\% - 9.2\% = \mathbf{0.30\%}$.
+
+(b) $\SR_p = 0.075/0.22 = \mathbf{0.341}$ and $\SR_m = 0.06/0.16 = \mathbf{0.375}$. $M^2 = 0.02 + 0.341 \times 0.16 = \mathbf{7.45\%}$, below the market's $8\%$. An investor holding a single risky portfolio prefers the market, since it offers more return per unit of total risk.
+
+(c) Fund: $0.075/1.2 = \mathbf{6.25\%}$. Market: $0.06/1 = \mathbf{6.00\%}$.
+
+(d) $\sigma_\varepsilon = \sqrt{0.22^2 - 1.2^2 \times 0.16^2} = \sqrt{0.0484 - 0.036864} = \mathbf{10.74\%}$. Appraisal ratio $= 0.003/0.1074 = \mathbf{0.028}$.
+
+(e) Alpha measures return relative to systematic risk only, while the Sharpe ratio penalises all risk. The fund carries $10.7\%$ of idiosyncratic volatility, which a diversified investor can largely diversify away but which lowers the stand-alone Sharpe ratio. The appraisal ratio of 0.028 shows that the alpha is tiny relative to the residual risk taken, so by the formula for the combined Sharpe ratio in Section 4 of the notes the improvement to a market portfolio's Sharpe ratio would be negligible: $\sqrt{0.375^2 + 0.028^2} = 0.376$.
+
+\textit{Marking:} (a) 3, (b) 3 for the numbers and 1 for the preference, (c) 2, (d) 2 for the residual volatility and 1 for the ratio, (e) 2.}
+
+\section*{Section C: Statistical significance (12 marks)}
+
+\question{12}{A systematic strategy has earned an average monthly excess return of $0.6\%$ with a monthly standard deviation of $3.5\%$ over ten years. Assume returns are independent and identically distributed.}
+\begin{parts}
+\item Compute the monthly and annualised Sharpe ratios. \marksof{2}
+\item Using the Lo (2002) approximation $\mathrm{SE}(\widehat\SR) = \sqrt{(1+\tfrac12\SR^2)/T}$, compute the standard error of the monthly Sharpe ratio, its annualised counterpart, and the $t$-statistic for the hypothesis $\SR = 0$. \marksof{4}
+\item How many years of data would be required for the expected $t$-statistic to reach 2? \marksof{3}
+\item Suppose instead that monthly returns have first-order autocorrelation of $0.2$. Without computing, state whether the annualised Sharpe ratio computed with the $\sqrt{12}$ rule overstates or understates the true annual Sharpe ratio, and why. \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $\SR_m = 0.006/0.035 = \mathbf{0.171}$ and $\SR_a = 0.171\sqrt{12} = \mathbf{0.594}$.
+
+(b) $\mathrm{SE}_m = \sqrt{(1 + 0.5 \times 0.1714^2)/120} = \mathbf{0.0920}$. Annualised, the standard error is $0.0920\sqrt{12} = \mathbf{0.319}$. The $t$-statistic is $0.1714/0.0920 = \mathbf{1.86}$, which is not significant at the $5\%$ level in a two-sided test.
+
+(c) Solve $\SR_m\sqrt{T/(1 + \tfrac12\SR_m^2)} = 2$ for $T$:\[T = \frac{4(1 + \tfrac12 \times 0.1714^2)}{0.1714^2} = 138.1 \text{ months, or } \mathbf{11.5} \text{ years.}\] The rough rule $(2/\SR_a)^2 = 11.3$ years gives nearly the same answer.
+
+(d) It \textbf{overstates} the annual Sharpe ratio. Positive autocorrelation makes the variance of the annual sum larger than $12\sigma^2$, because the covariance terms between months are positive. The annual mean is unchanged, so the true annual Sharpe ratio is lower than $\sqrt{12}$ times the monthly ratio. Positive autocorrelation often arises from stale or smoothed prices in illiquid assets.
+
+\textit{Marking:} (a) 2, (b) 2 for the standard errors and 2 for the $t$-statistic with interpretation, (c) 3, (d) 1 for the direction and 2 for the reasoning.}
+
+\section*{Section D: Downside risk (8 marks)}
+
+\question{8}{The month-end values of a strategy are $100$, $110$, $104$, $120$, $96$, $102$, $125$, $115$.}
+\begin{parts}
+\item Compute the drawdown series and the maximum drawdown. \marksof{3}
+\item Compute the seven monthly returns, their mean, and the Sharpe ratio with a zero risk-free rate using the sample standard deviation. \marksof{2}
+\item Compute the downside deviation with target $0$, defined as $\sqrt{T^{-1}\sum_t \min(R_t,0)^2}$, and the Sortino ratio. Explain why the two ratios differ. \marksof{3}
+\end{parts}
+\workspace{5.5cm}
+\solution{
+(a) The running peaks are 100, 110, 110, 120, 120, 120, 125 and 125, so the drawdowns are 0, 0, $-5.45\%$, 0, $-20.0\%$, $-15.0\%$, 0 and $-8.0\%$. Maximum drawdown $= 96/120 - 1 = \mathbf{-20.0\%}$.
+
+(b) Returns: $10.00\%$, $-5.45\%$, $15.38\%$, $-20.00\%$, $6.25\%$, $22.55\%$, $-8.00\%$. Mean $= \mathbf{2.96\%}$, sample standard deviation $= 14.81\%$, Sharpe ratio $= \mathbf{0.200}$ per month.
+
+(c) Downside deviation $= \sqrt{(0.0545^2 + 0.20^2 + 0.08^2)/7} = \mathbf{8.40\%}$, Sortino ratio $= 0.0296/0.0840 = \mathbf{0.353}$. The Sortino ratio is higher because the standard deviation also counts large positive months, such as $+22.6\%$, as risk, whereas the downside deviation counts only losses.
+
+\textit{Marking:} (a) 2 for the series and 1 for the maximum, (b) 2, (c) 2 for the numbers and 1 for the explanation.}
+
+\section*{Section E: Sources of return (6 marks)}
+
+\question{6}{Grossman and Stiglitz (1980) argue that prices cannot be fully informationally efficient when information is costly.}
+\begin{parts}
+\item Summarise the argument in three or four sentences. \marksof{3}
+\item For two strategy families from the course map, state whether you expect the main return source to be a risk premium, a mispricing or a liquidity premium, and give one reason in each case. \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) If prices fully reflected all information, nobody would earn a return on gathering it, so no investor would pay its cost. But if nobody gathers information, prices cannot reflect it. The equilibrium therefore has prices that are partially informative: inefficient enough that informed investors earn a return that just covers their information cost, and efficient enough that this return is not larger.
+
+(b) Any two well-argued answers earn full marks. Examples: passive indexing earns the \emph{market risk premium}, since it bears aggregate equity risk that cannot be diversified away. Merger arbitrage earns a \emph{risk and liquidity premium}: arbitrageurs buy target shares from investors who wish to avoid deal-failure risk after the announcement and bear losses that concentrate in market downturns. Fundamental value investing is commonly argued to exploit \emph{mispricing} from extrapolation of past growth, although a risk-based interpretation also exists.
+
+\textit{Marking:} (a) 3, (b) $1.5$ per family, of which $0.5$ for the classification and $1$ for the reason.}
+
+\vspace{1em}\small\textit{Reference for questions 3 and 5.} Lo, A. W. (2002). The statistics of Sharpe ratios. \textit{Financial Analysts Journal}, 58(4), 36--52. Grossman, S. J., \& Stiglitz, J. E. (1980). On the impossibility of informationally efficient markets. \textit{American Economic Review}, 70(3), 393--408.
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}

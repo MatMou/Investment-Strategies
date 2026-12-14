@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small Week 10: Lecture notes}
+\cfoot{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.5em]
+{\LARGE\bfseries Week 10: Global Macro: Carry, Rates and Currencies}\\[0.4em]
+{\large Lecture notes}
+\end{center}
+\vspace{0.5em}
+
+\section*{Learning objectives}
+
+After this week students should be able to (1) derive covered and uncovered interest parity and explain the forward premium puzzle; (2) construct and evaluate currency carry trades and explain their crash risk; (3) define carry in a unified way across asset classes and compute bond carry and roll-down; (4) explain what the slope of the yield curve and forward rates reveal about bond risk premia; (5) use a Taylor rule to frame views on monetary policy; and (6) describe how discretionary and systematic macro managers combine views into portfolios.
+
+\section{What global macro managers do}
+
+Global macro strategies take positions in the broadest markets: interest rates, currencies, equity indices and commodities, usually through futures, forwards, swaps and options. Discretionary macro managers form views on economic growth, inflation, monetary and fiscal policy and capital flows, and express them in the instruments that offer the best payoff for the risk taken. Systematic macro managers apply rules based on carry, value, momentum and macroeconomic indicators across many markets. \citet[chapter 11]{pedersen2015} describes both. The return sources of macro investing include risk premia that are earned for bearing interest rate, currency and commodity risk, the slow adjustment of prices to macroeconomic information, and the actions of non-profit-maximising participants such as central banks and governments. This week concentrates on carry, the most important systematic source, and on the analysis of interest rates.
+
+\section{Currencies}
+
+\subsection{Interest parity}
+
+Let $S_t$ be the spot exchange rate in units of domestic currency per unit of foreign currency, $F_t$ the one-period forward rate, and $i_t$ and $i^*_t$ the domestic and foreign interest rates. Absence of arbitrage implies \emph{covered interest parity}:
+\begin{equation}
+\frac{F_t}{S_t} = \frac{1+i_t}{1+i^*_t}, \qquad f_t - s_t \approx i_t - i^*_t, \label{eq:cip}
+\end{equation}
+where lower-case letters denote logarithms. A currency with a higher interest rate trades at a forward discount. \emph{Uncovered interest parity} adds the hypothesis that the forward rate is an unbiased predictor of the future spot rate, $\E_t[s_{t+1}] = f_t$. Under UIP, high-interest currencies are expected to depreciate by exactly the interest differential, so borrowing in a low-interest currency to lend in a high-interest one earns nothing on average.
+
+Covered interest parity was regarded as one of the most reliable relations in finance until the global financial crisis. \citet{dtv2018} document persistent deviations since 2008 for major currencies: the interest rate implied by FX forwards and the direct interest rate differ by amounts that would offer arbitrage profits to an investor with unlimited, costless balance sheet. They attribute the deviations to the cost of bank balance sheets under post-crisis regulation, especially around quarter ends, combined with imbalances in the demand for hedging. The ``cross-currency basis'' is therefore a price of intermediary capacity, and trades that exploit it are a form of the funding-constrained arbitrage studied in Weeks 7 and 8.
+
+\subsection{The forward premium puzzle}
+
+\citet{fama1984} tests UIP with the regression
+\begin{equation}
+s_{t+1} - s_t = a + b\,(f_t - s_t) + \varepsilon_{t+1}, \label{eq:fama}
+\end{equation}
+for which UIP implies $a = 0$ and $b = 1$. Estimates of $b$ are typically well below one and often negative: high-interest currencies have tended not to depreciate as much as the interest differential implies, and sometimes to appreciate. The excess return of a long position in the foreign currency, $rx_{t+1} = s_{t+1} - f_t$, therefore has expected value
+\begin{equation}
+\E_t[rx_{t+1}] = a + (b-1)(f_t - s_t) \approx a + (1-b)(i^*_t - i_t), \label{eq:carry_er}
+\end{equation}
+which is positive for high-interest currencies when $b < 1$. Fama shows that the result implies a time-varying risk premium that is more volatile than expected changes in exchange rates.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xlabel={Interest differential $i^* - i$},ylabel={Expected excess return},
+  xmin=-0.04,xmax=0.06,ymin=-0.04,ymax=0.11,grid=both,legend pos=north west,legend style={font=\small},
+  yticklabel style={/pgf/number format/fixed},xticklabel style={/pgf/number format/fixed}]
+\addplot[thick,black,domain=-0.04:0.06] {0};
+\addlegendentry{UIP holds ($b = 1$)}
+\addplot[thick,blue,domain=-0.04:0.06] {0.5*x};
+\addlegendentry{$b = 0.5$}
+\addplot[thick,red,domain=-0.04:0.06] {1.8*x};
+\addlegendentry{$b = -0.8$}
+\end{axis}
+\end{tikzpicture}
+\caption{Expected annual excess return of a long forward position in a foreign currency, $(1-b)(i^* - i)$, from equation \eqref{eq:carry_er} with $a = 0$, for three values of the Fama slope. When $b < 1$, high-interest currencies offer positive expected excess returns and low-interest currencies negative ones.}
+\label{fig:uip}
+\end{figure}
+
+\subsection{The carry trade}
+
+The currency carry trade is long high-interest currencies and short low-interest currencies, usually implemented with forwards. \citet{lrv2011} sort currencies into portfolios by their forward discounts and show that two factors explain most of the variation in currency portfolio returns: a ``dollar'' factor, the average excess return of all foreign currencies against the US dollar, and a carry factor, the return of high-interest minus low-interest currencies. High-interest currencies load more on the carry factor, which is related to global equity volatility: the carry trade loses when global volatility rises. They interpret carry returns as compensation for bearing this global risk.
+
+\citet{bnp2009} emphasise the crash risk of carry. Carry trade returns are negatively skewed: high-interest currencies tend to appreciate slowly and depreciate suddenly. Crashes are associated with increases in risk aversion and decreases in funding liquidity, when speculators unwind their positions together. The authors find that carry positions build up when risk appetite is high and that a rise in the VIX index of implied equity volatility is associated with carry losses. Carry is therefore, like the strategies of Weeks 7 to 9, a strategy that earns a premium in normal times and loses in crises.
+
+\section{Carry across asset classes}
+
+\citet{kmpv2018} define the \emph{carry} of any asset as the return an investor would earn if market prices did not change. For a futures contract with current futures price $F_t$ and spot price $S_t$, carry is $C_t = (S_t - F_t)/F_t$. For currencies, the definition gives the interest differential derived above. For equity index futures, carry is the dividend yield minus the risk-free rate. For commodities, it is the convenience yield net of storage costs, which appears as backwardation of the futures curve. For government bonds, it is the yield in excess of the financing rate plus the \emph{roll-down}, the capital gain from the bond's yield falling as its maturity shortens along an unchanged curve.
+They find that carry predicts returns in every asset class they study, that carry strategies are only weakly correlated across asset classes, and that a diversified carry portfolio across asset classes has a high Sharpe ratio. Carry strategies tend to suffer in global recessions and liquidity crises, which supports a risk-based interpretation.
+
+\begin{example}[Carry in three asset classes]
+A crude oil futures curve is in backwardation, with the spot price at 80 and the one-year futures price at 76. If the curve does not move, the futures price rolls up to the spot price over the year, so the carry is $(80 - 76)/76 = 5.3\%$. An equity index with a dividend yield of 3\% when the risk-free rate is 4\% has a carry of $-1\%$ for a futures position: the futures price lies above the index level and drifts down towards it. A currency with an interest rate three points above the investor's has a carry of about 3\% a year. Carry is thus defined uniformly as the futures return under unchanged spot prices, which allows carry strategies to rank assets within each class and to combine classes.
+\end{example}
+
+\subsection{Bond carry and roll-down}
+
+For a bond with yield $y_n$ and maturity $n$, held for a period $\Delta$ during which the curve is unchanged, the excess return is approximately
+\begin{equation}
+rx \approx (y_n - r_f)\Delta + D^{\text{mod}}_{n-\Delta}\,(y_n - y_{n-\Delta}), \label{eq:rolldown}
+\end{equation}
+where the second term is the roll-down gain from moving down an upward-sloping curve. The carry, divided by the bond's duration, gives the rise in yield that the position can absorb before losing money, a useful measure of its margin of safety.
+
+\section{Interest rates}
+
+\subsection{The expectations hypothesis and bond risk premia}
+
+The expectations hypothesis holds that long-term yields equal the average of expected future short rates plus a constant term premium. It implies that a steep yield curve forecasts rising short rates. \citet{campbellshiller1991} show that the opposite tends to occur for long yields: when the spread between long and short yields is high, long yields subsequently tend to fall rather than rise, so bond holders earn high excess returns. \citet{cochranepiazzesi2005} find that a single linear combination of forward rates predicts excess returns of bonds of all maturities with considerable explanatory power, and that the predictable component is a time-varying risk premium. These findings underlie systematic duration timing and the bond carry strategies above.
+
+\subsection{Forward rates and the term premium}
+
+The one-year forward rate one year ahead implied by one- and two-year yields $y_1$ and $y_2$ is $f_{1,2} = (1+y_2)^2/(1+y_1) - 1$; with $y_1 = 3\%$ and $y_2 = 3.5\%$, $f_{1,2} = 4.0\%$. Under the expectations hypothesis the forward rate equals the expected future short rate plus a constant. More generally, the forward rate equals the expected short rate plus a time-varying \emph{term premium}, which is the expected excess return from holding the longer bond. \citet{cochranepiazzesi2005} show that forward rates contain information about this premium, so a macro investor who disagrees with the market's path of short rates must ask whether the disagreement concerns expected policy or the term premium; the two lead to different trades and different risks.
+
+\subsection{Monetary policy rules}
+
+Most short-term interest rate views are views about central banks. \citet{taylor1993} shows that US policy rates in the late 1980s and early 1990s were well described by a simple rule,
+\begin{equation}
+i_t = r^* + \pi_t + 0.5(\pi_t - \pi^*) + 0.5\,\tilde y_t, \label{eq:taylor}
+\end{equation}
+where $r^*$ is the equilibrium real rate, $\pi_t$ inflation over the previous year, $\pi^*$ the inflation target and $\tilde y_t$ the output gap. Macro managers use rules of this kind as a benchmark: if the policy rate is well below the rule's prescription and the market prices few hikes, a position that benefits from rising short rates is one way to express the view. The rule is a benchmark rather than a forecast, because central banks deviate from it deliberately and because $r^*$ and the output gap are unobservable and estimated with large error.
+
+\section{Building a macro portfolio}
+
+A macro manager typically holds a modest number of high-conviction positions, each sized according to the expected return, the risk, and the correlation with other positions. The framework of Week 4 applies: the information ratio grows with skill and with the number of independent views, and positions that express the same underlying theme, for example several trades that all benefit from a weaker dollar, should be counted as one bet. Scenario analysis, stop-loss rules and options, which provide convex payoffs at a known cost, are central to risk management because macro views can be correct in the long run and still lose money for extended periods. Systematic macro strategies combine carry with value and momentum across asset classes, exploiting the low correlation among these styles documented in Week 5.
+
+The worked-examples notebook simulates a cross-section of currencies with a forward premium bias and occasional carry crashes, runs the Fama regression, builds a carry portfolio and studies its skewness and its relation to a global volatility factor, and computes bond carry and roll-down along a simulated yield curve.
+
+\subsection{Scenario analysis and options}
+
+Macro positions are typically evaluated with explicit scenarios rather than a single forecast. Suppose a manager pays fixed on a two-year swap and expects three scenarios over the next year: the central bank hikes by 150 basis points (probability 0.3, profit 3.0\% of risk capital), hikes by 50 basis points (probability 0.4, profit 0.5\%), or cuts by 50 basis points (probability 0.3, loss 2.0\%). The expected profit is $0.9 + 0.2 - 0.6 = 0.5\%$. Buying a payer swaption with a premium of 0.7\% instead gives profits of 2.3\%, $-0.2\%$ and $-0.7\%$, an expected profit of 0.40\%, but caps the loss at the premium. The option sacrifices some expected return for a convex payoff, a trade-off that macro managers use to stay in positions whose timing is uncertain without risking large drawdowns.
+
+\section{Summary}
+
+Global macro strategies take positions in interest rates, currencies, equity indices and commodities, based either on discretionary views about economies and policy or on systematic signals. Covered interest parity links forwards to interest differentials, while the failure of uncovered parity creates the currency carry premium, which compensates for exposure to global volatility and crash risk. Carry can be defined uniformly across asset classes as the return under unchanged prices, and diversified carry strategies have historically been profitable but vulnerable in recessions and liquidity crises. Bond returns contain predictable term premia, and bond carry and roll-down measure the return of holding duration on an unchanged curve. Policy rules frame views on central banks, and scenario analysis and options help to manage the timing risk of macro positions.
+
+\section{Discussion questions}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item Explain why the failure of uncovered interest parity does not by itself imply that currency markets are inefficient.
+\item Why have deviations from covered interest parity persisted since 2008? What does this imply about who can exploit them?
+\item A carry strategy across currencies, bonds and commodities has a Sharpe ratio well above that of each component. What could cause this diversification to fail?
+\item Use the carry and roll-down decomposition to explain why a steep yield curve can make long bond positions attractive even if the investor expects rates to rise slightly.
+\item In the scenario example, under what circumstances would you prefer the option to the linear swap position, given that its expected profit is lower?
+\end{enumerate}
+
+\section*{Further reading}
+
+\citet{kmpv2018}, \citet{lrv2011} and \citet{bnp2009} are the core readings; \citet[chapter 11]{pedersen2015} on global macro; the chapters on strategy styles in \citet{ilmanen2011} on carry, value and trend across asset classes.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem[Brunnermeier et~al.(2009)Brunnermeier, Nagel, and Pedersen]{bnp2009} Brunnermeier, M. K., Nagel, S., \& Pedersen, L. H. (2009). Carry trades and currency crashes. \textit{NBER Macroeconomics Annual}, 23, 313--347.
+\bibitem[Campbell and Shiller(1991)]{campbellshiller1991} Campbell, J. Y., \& Shiller, R. J. (1991). Yield spreads and interest rate movements: A bird's eye view. \textit{Review of Economic Studies}, 58(3), 495--514.
+\bibitem[Cochrane and Piazzesi(2005)]{cochranepiazzesi2005} Cochrane, J. H., \& Piazzesi, M. (2005). Bond risk premia. \textit{American Economic Review}, 95(1), 138--160.
+\bibitem[Du et~al.(2018)Du, Tepper, and Verdelhan]{dtv2018} Du, W., Tepper, A., \& Verdelhan, A. (2018). Deviations from covered interest rate parity. \textit{Journal of Finance}, 73(3), 915--957.
+\bibitem[Fama(1984)]{fama1984} Fama, E. F. (1984). Forward and spot exchange rates. \textit{Journal of Monetary Economics}, 14(3), 319--338.
+\bibitem[Ilmanen(2011)]{ilmanen2011} Ilmanen, A. (2011). \textit{Expected Returns: An Investor's Guide to Harvesting Market Rewards}. Wiley.
+\bibitem[Koijen et~al.(2018)Koijen, Moskowitz, Pedersen, and Vrugt]{kmpv2018} Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H., \& Vrugt, E. B. (2018). Carry. \textit{Journal of Financial Economics}, 127(2), 197--225.
+\bibitem[Lustig et~al.(2011)Lustig, Roussanov, and Verdelhan]{lrv2011} Lustig, H., Roussanov, N., \& Verdelhan, A. (2011). Common risk factors in currency markets. \textit{Review of Financial Studies}, 24(11), 3731--3777.
+\bibitem[Pedersen(2015)]{pedersen2015} Pedersen, L. H. (2015). \textit{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}. Princeton University Press.
+\bibitem[Taylor(1993)]{taylor1993} Taylor, J. B. (1993). Discretion versus policy rules in practice. \textit{Carnegie-Rochester Conference Series on Public Policy}, 39, 195--214.
+\end{thebibliography}
+
+\end{document}

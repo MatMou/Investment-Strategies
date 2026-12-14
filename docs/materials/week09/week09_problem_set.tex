@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{xcolor}
+
+% Answer-set switch: \solfalse builds the problem set, \soltrue builds the answer set.
+\newif\ifsol
+\solfalse
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SR}{\mathit{SR}}
+\newcommand{\IR}{\mathit{IR}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Investment Strategies: Theory, Evidence and Implementation}
+\rhead{\small \ifsol Problem Set 9: Answer set\else Problem Set 9\fi}
+\cfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\oldsection}
+
+% \question{marks}{text}   numbered question with its mark total on the right
+\newcounter{q}
+\newcommand{\question}[2]{\Needspace{6\baselineskip}\vspace{0.4em}\refstepcounter{q}\textbf{\theq.}\ #2\hfill\textbf{[#1]}\par}
+% \marksof{n}              mark total for a sub-part
+\newcommand{\marksof}[1]{\hfill\textbf{[#1]}}
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0.3em]}{\end{enumerate}}
+% \workspace{length}       blank answer space, problem set only
+\newcommand{\workspace}[1]{\ifsol\else\vspace{#1}\fi}
+% \solution{text}          worked answer, answer set only
+\newcommand{\solution}[1]{\ifsol\par\noindent{\color{blue!60!black}\textbf{Answer.} #1\par}\else\fi}
+
+\begin{document}
+
+\begin{center}
+{\small Investment Strategies: Theory, Evidence and Implementation}\\[0.4em]
+{\Large\bfseries Problem Set 9: Event-Driven Strategies}\\[0.4em]
+\ifsol {\large Answer set and marking scheme}\\[0.4em] \fi
+Due before the Week 10 lecture \quad Total: 50 marks
+\end{center}
+
+\ifsol\else
+\textbf{Instructions.} Calculators and Python are permitted. Show all working, since marks are awarded for method as well as for the final answer. Unless a question states otherwise, returns are simple returns in decimal form, monthly figures are annualised with 12 periods and daily figures with 252 periods, and numerical answers should be reported to three significant figures.
+
+\noindent Name: \rule{6cm}{0.3pt} \hfill Student number: \rule{4cm}{0.3pt}
+\fi
+
+\section*{Section A: A cash merger (12 marks)}
+
+\question{12}{An acquirer offers 50 per share in cash for a target. After the announcement the target trades at 46. The deal is expected to close in six months, and if it fails the target is expected to fall to 36. The risk-free rate is 4\% per year.}
+\begin{parts}
+\item Compute the spread and its annualised value. \marksof{3}
+\item Compute the implied probability of completion, first ignoring discounting and then with discounting. \marksof{4}
+\item An arbitrageur estimates the probability of completion at 85\%. Compute the expected return of buying the target over the six months. \marksof{2}
+\item Explain why the spread might remain wide even if most arbitrageurs agree with the 85\% estimate. \marksof{3}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Spread $= 50/46 - 1 = \mathbf{8.70\%}$; annualised $= 1.0870^2 - 1 = \mathbf{18.1\%}$.
+
+(b) Without discounting: $\pi = (46 - 36)/(50 - 36) = \mathbf{0.714}$. With discounting: $\pi = (46 \times 1.04^{0.5} - 36)/14 = (46.911 - 36)/14 = \mathbf{0.779}$.
+
+(c) $\E[P_T] = 0.85 \times 50 + 0.15 \times 36 = 47.9$, so the expected return is $47.9/46 - 1 = \mathbf{4.13\%}$ over six months.
+
+(d) The spread compensates for bearing deal-failure risk, which is correlated with market downturns (Mitchell and Pulvino, 2001), and for tying up capital. Arbitrage capital is limited, positions are concentrated, and the loss of 10 per share on failure is large relative to the gain of 4 on completion, so arbitrageurs require a premium beyond actuarially fair pricing.
+
+\textit{Marking:} (a) 2 + 1, (b) 2 + 2, (c) 2, (d) 3.}
+
+\section*{Section B: A stock merger (10 marks)}
+
+\question{10}{An acquirer trading at 60 offers 0.8 of its shares for each target share. The target trades at 45.}
+\begin{parts}
+\item Compute the value of the offer and the spread, and describe a hedged position with 1{,}000 target shares. \marksof{3}
+\item The acquirer's share price falls to 50 and the deal closes. Compute the profit. \marksof{3}
+\item The deal fails; the target falls to 38 and the acquirer rises to 62. Compute the loss. \marksof{2}
+\item Why does the arbitrageur short the acquirer in a stock deal but not in a cash deal? \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) Offer value $= 0.8 \times 60 = \mathbf{48}$; spread $= 3/45 = \mathbf{6.67\%}$. Long 1{,}000 target shares, short 800 acquirer shares.
+
+(b) At closing the target is worth $0.8 \times 50 = 40$. Long: $(40 - 45) \times 1{,}000 = -5{,}000$. Short: $(60 - 50) \times 800 = +8{,}000$. Profit $= \mathbf{3{,}000}$, the spread locked in at inception.
+
+(c) Long: $(38 - 45) \times 1{,}000 = -7{,}000$. Short: $(60 - 62) \times 800 = -1{,}600$. Loss $= \mathbf{8{,}600}$.
+
+(d) In a stock deal the consideration varies with the acquirer's price; shorting $\delta$ acquirer shares per target share hedges this variation, leaving only deal risk. In a cash deal the consideration is fixed, so there is nothing to hedge with the acquirer's shares.
+
+\textit{Marking:} (a) 3, (b) 3, (c) 2, (d) 2.}
+
+\section*{Section C: An event study (10 marks)}
+
+\question{10}{A target's abnormal returns from two days before to two days after a takeover announcement are $0.3\%$, $0.5\%$, $18.0\%$, $0.8\%$ and $-0.4\%$. The standard deviation of its daily market-model residuals in the estimation window is $2\%$.}
+\begin{parts}
+\item Compute $\mathit{CAR}(-2,+2)$ and its $t$-statistic. \marksof{3}
+\item Compute the $t$-statistic of the announcement-day abnormal return alone. \marksof{1}
+\item For an average CAR over 100 independent announcements with the same residual volatility, what is the standard error? \marksof{2}
+\item The pre-announcement abnormal returns are positive. Give two explanations and say how you would test them. \marksof{4}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $\mathit{CAR} = \mathbf{19.2\%}$; standard error $= 2\%\sqrt5 = 4.47\%$; $t = \mathbf{4.29}$.
+
+(b) $t = 18.0/2.0 = \mathbf{9.0}$.
+
+(c) $4.47\%/\sqrt{100} = \mathbf{0.447\%}$.
+
+(d) Information leakage or insider trading ahead of the announcement; rational anticipation from public rumours, press reports or a pattern of acquisitions in the industry. Tests: examine abnormal trading volume and option activity before announcements; compare deals with and without prior media rumours; extend the window to see when the run-up begins.
+
+\textit{Marking:} (a) 3, (b) 1, (c) 2, (d) 2 for explanations and 2 for tests.}
+
+\section*{Section D: The Merton model (10 marks)}
+
+\question{10}{A firm's assets are worth 100 with volatility 25\% per year. It has zero-coupon debt with face value 80 maturing in one year. The risk-free rate is 3\%.}
+\begin{parts}
+\item Compute $d_1$, $d_2$, the value of equity and the value of debt. \marksof{5}
+\item Compute the risk-neutral probability of default and the credit spread. \marksof{3}
+\item Explain why distressed equity behaves like a call option and what this implies for its volatility. \marksof{2}
+\end{parts}
+\workspace{6cm}
+\solution{
+(a) $d_1 = [\ln(1.25) + 0.03 + 0.03125]/0.25 = \mathbf{1.138}$, $d_2 = \mathbf{0.888}$. $E = 100N(1.138) - 80e^{-0.03}N(0.888) = \mathbf{24.15}$. Debt $= 100 - 24.15 = \mathbf{75.85}$.
+
+(b) $P(\text{default}) = N(-0.888) = \mathbf{18.7\%}$. Yield $= -\ln(75.85/80) = 5.32\%$, so the spread is $\mathbf{2.32\%}$.
+
+(c) Shareholders receive $\max(V - D, 0)$ at maturity, the payoff of a call on the assets. As $V$ approaches $D$, equity's sensitivity to asset value (its delta) is moderate but its value is small, so its percentage volatility, $\sigma_E = (V/E)N(d_1)\sigma_V$, becomes very large.
+
+\textit{Marking:} (a) 1 + 1 + 2 + 1, (b) 2 + 1, (c) 2.}
+
+\section*{Section E: The Altman Z-score (8 marks)}
+
+\question{8}{A manufacturing firm has working capital to total assets of 0.05, retained earnings to total assets of 0.10, EBIT to total assets of 0.04, market value of equity to book value of total liabilities of 0.50 and sales to total assets of 0.90.}
+\begin{parts}
+\item Compute the Altman (1968) Z-score and classify the firm. \marksof{4}
+\item Discuss two limitations of using the Z-score to select distressed investments today. \marksof{4}
+\end{parts}
+\workspace{5cm}
+\solution{
+(a) $Z = 1.2(0.05) + 1.4(0.10) + 3.3(0.04) + 0.6(0.50) + 1.0(0.90) = 0.06 + 0.14 + 0.132 + 0.30 + 0.90 = \mathbf{1.53}$, below 1.81: \textbf{distress zone}.
+
+(b) Any two of: the coefficients were estimated on a small sample of US manufacturing firms in the 1940s to 1960s and may not apply to other industries, countries or periods; the score predicts default but says nothing about recovery or about the price at which the debt trades, which is what matters for an investor; accounting data are reported with a lag and may be manipulated; market-based models such as Merton's use more timely information; a distress classification is already reflected in prices, so it is not by itself a source of excess returns.
+
+\textit{Marking:} (a) 3 for the score and 1 for the classification, (b) 2 per limitation.}
+
+
+\begin{center}\textit{End of \ifsol answer set\else problem set\fi}\end{center}
+
+\end{document}
