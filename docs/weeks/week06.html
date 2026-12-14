@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6: Trend-Following and Momentum | Investment Strategies</title>
+<meta name="description" content="Week 6 of Investment Strategies: Theory, Evidence and Implementation: Volatility-scaled trend-following across futures markets, its convex payoff and momentum crashes.">
+<meta property="og:title" content="Week 6: Trend-Following and Momentum | Investment Strategies">
+<meta property="og:description" content="Week 6 of Investment Strategies: Theory, Evidence and Implementation: Volatility-scaled trend-following across futures markets, its convex payoff and momentum crashes.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Investment Strategies</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Security selection and systematic styles</a> <span aria-hidden="true">/</span> <span>Week 6</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">6</span>
+    <div>
+      <h1><span class="visually-hidden">Week 6: </span>Trend-Following and Momentum</h1>
+      <p class="week-lede">Volatility-scaled trend-following across futures markets, its convex payoff and momentum crashes.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to</p>
+      <ol class="objectives"><li>distinguish cross-sectional from time-series momentum and construct both</li><li>implement volatility-scaled trend-following across futures markets</li><li>relate trend-following profits to the autocorrelation of returns</li><li>explain the convex, option-like payoff of trend-following and the crash risk of cross-sectional momentum</li><li>evaluate behavioural and risk-based explanations of momentum</li><li>discuss the implementation of managed futures strategies</li></ol>
+      <h2>Key ideas</h2>
+      <p>Momentum strategies buy recent winners and sell recent losers, either relative to other assets (cross-sectional) or relative to their own history (time-series). Time-series momentum, implemented with volatility-scaled futures positions across many markets, has delivered positive returns over more than a century of data and is the academic counterpart of managed futures. Its profits come from positive autocorrelation and drift, and an exact identity shows that a linear trend rule is long long-horizon variance and short short-horizon variance, which explains its straddle-like payoff and its tendency to perform well in prolonged crises. Cross-sectional equity momentum, by contrast, is exposed to severe crashes when markets rebound after declines. Volatility scaling improves the risk-adjusted returns of both, and diversification across markets and horizons is the main source of their robustness.</p>
+
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Two forms of momentum</li><li>Constructing a trend-following portfolio</li><li>Where do trend profits come from?</li><li>The payoff profile of trend-following</li><li>Implementation</li></ol>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Jegadeesh, N., &amp; Titman, S. (1993). Returns to buying winners and selling losers: Implications for stock market efficiency. <em>Journal of Finance</em>, 48(1), 65&ndash;91.</li><li>Moskowitz, T. J., Ooi, Y. H., &amp; Pedersen, L. H. (2012). Time series momentum. <em>Journal of Financial Economics</em>, 104(2), 228&ndash;250.</li><li>Daniel, K., &amp; Moskowitz, T. J. (2016). Momentum crashes. <em>Journal of Financial Economics</em>, 122(2), 221&ndash;247.</li></ul>
+      <p class="further"><strong>Further reading.</strong> Moskowitz et al. (2012), Hurst et al. (2017) and Daniel and Moskowitz (2016) are the core readings; Pedersen (2015, chapter 12) on managed futures; Ang (2014, chapter 7) on momentum as a factor.</p>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Use equation (3) of the lecture notes to explain why a trend-following programme can lose money in a year in which the market is very volatile but ends roughly where it started.</p></li>
+<li><p>Why does volatility scaling make time-series momentum portfolios more diversified across asset classes?</p></li>
+<li><p>Explain the mechanism behind momentum crashes documented by Daniel and Moskowitz (2016). Would you expect time-series momentum on equity indices to be exposed to the same mechanism?</p></li>
+<li><p>A pension fund considers allocating to managed futures as a crisis hedge. What evidence would you present on the benefits and limits of this hedge?</p></li>
+<li><p>Is momentum more plausibly explained by risk or by behaviour? Discuss with reference to the reversal of time-series momentum at long horizons.</p></li>
+</ol>
+
+    </article>
+    <aside class="week-side" aria-label="Materials for week 6">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week06/week06_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-pdf"><a href="../materials/week06/week06_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages, 50 marks</span></li><li class="mat mat-pdf"><a href="../materials/week06/week06_answer_set.pdf">Answer set</a><span class="meta">PDF, 4 pages, with marking scheme</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Worked examples</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week06.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week06/week06_worked_examples.ipynb">Download notebook</a><span class="meta">Jupyter, 375 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week06/week06_worked_examples.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week06/week06_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week06/week06_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week06/week06_answer_set.tex">Answer set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 88 56" width="88" height="56" role="img" aria-label="Convex payoff: gains in large moves"><title>Convex payoff: gains in large moves</title><path class="axis" d="M2 28.0 H86 M44.0 2 V54"/><path class="p-convex" d="M2 3 Q44.0 106 86 3"/></svg>
+        <p>Typical payoff against the market: convex, gaining in large moves of either sign.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week05.html"><span>Previous</span>Week 5: Systematic Factor Strategies</a><a class="pager next" href="week07.html"><span>Next</span>Week 7: Relative Value I: Pairs Trading and Statistical Arbitrage</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Investment Strategies: Theory, Evidence and Implementation</strong><br>Twelve weeks of lecture notes, problem sets, answer sets and Python notebooks.</p>
+    <p>Notebooks use simulated data and run offline. Lecture notes list their references in full; please verify bibliographic details before formal citation.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\Corr":"\\operatorname{Corr}","\\SR":"\\mathit{SR}","\\IR":"\\mathit{IR}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

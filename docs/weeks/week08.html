@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8: Relative Value II: Fixed-Income and Convertible Arbitrage | Investment Strategies</title>
+<meta name="description" content="Week 8 of Investment Strategies: Theory, Evidence and Implementation: Yield-curve butterflies, repo financing, liquidity spirals, convertible bonds and smoothed returns.">
+<meta property="og:title" content="Week 8: Relative Value II: Fixed-Income and Convertible Arbitrage | Investment Strategies">
+<meta property="og:description" content="Week 8 of Investment Strategies: Theory, Evidence and Implementation: Yield-curve butterflies, repo financing, liquidity spirals, convertible bonds and smoothed returns.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Investment Strategies</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Arbitrage and corporate events</a> <span aria-hidden="true">/</span> <span>Week 8</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">8</span>
+    <div>
+      <h1><span class="visually-hidden">Week 8: </span>Relative Value II: Fixed-Income and Convertible Arbitrage</h1>
+      <p class="week-lede">Yield-curve butterflies, repo financing, liquidity spirals, convertible bonds and smoothed returns.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to</p>
+      <ol class="objectives"><li>describe the main fixed-income arbitrage strategies and their risk profile</li><li>use principal components of the yield curve to construct duration-neutral and curve-neutral trades</li><li>analyse the role of repo financing, haircuts and leverage, and explain liquidity spirals</li><li>decompose a convertible bond into its components and derive the profit of a delta-hedged convertible position</li><li>explain how illiquidity and return smoothing bias the measured risk of hedge fund strategies</li></ol>
+      <h2>Key ideas</h2>
+      <p>Fixed-income arbitrage exploits small pricing discrepancies between closely related interest rate instruments, hedged against the level and slope of the yield curve using DV01 and principal components, and requires substantial leverage obtained through repo financing. Financing terms, including haircuts and the specialness of bonds borrowed for short sales, can make or break a trade. Convertible arbitrage buys convertibles that are cheap relative to their components and delta-hedges the equity exposure; its profit depends on the difference between realised and implied volatility, as well as on credit spreads and financing. Both strategies are exposed to liquidity spirals in which losses and rising margins force simultaneous selling, so their risks are systematic and concentrated in crises. Reported returns of illiquid strategies are smoothed, which understates their volatility and market exposure and inflates their Sharpe ratios.</p>
+
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Fixed-income relative value</li><li>The yield curve and curve trades</li><li>Financing, leverage and liquidity spirals</li><li>Convertible bond arbitrage</li><li>Illiquidity and the measurement of risk</li></ol>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Duarte, J., Longstaff, F. A., &amp; Yu, F. (2007). Risk and return in fixed-income arbitrage: Nickels in front of a steamroller? <em>Review of Financial Studies</em>, 20(3), 769&ndash;811.</li><li>Brunnermeier, M. K., &amp; Pedersen, L. H. (2009). Market liquidity and funding liquidity. <em>Review of Financial Studies</em>, 22(6), 2201&ndash;2238.</li><li>Mitchell, M., &amp; Pulvino, T. (2012). Arbitrage crashes and the speed of capital. <em>Journal of Financial Economics</em>, 104(3), 469&ndash;490.</li><li>Getmansky, M., Lo, A. W., &amp; Makarov, I. (2004). An econometric model of serial correlation and illiquidity in hedge fund returns. <em>Journal of Financial Economics</em>, 74(3), 529&ndash;609.</li></ul>
+      <p class="further"><strong>Further reading.</strong> Pedersen (2015, chapters 14 and 16) on fixed-income and convertible bond arbitrage; Duarte et al. (2007), Mitchell and Pulvino (2012) and Brunnermeier and Pedersen (2009).</p>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Explain why a DV01-neutral butterfly is not necessarily neutral to a steepening of the yield curve, and how a PCA-neutral butterfly addresses this.</p></li>
+<li><p>An arbitrage trade has an expected return of 4 basis points per month on gross exposure. What leverage is needed to earn 10% a year on capital, and what risks does this leverage create?</p></li>
+<li><p>Why are convertible bonds often cheap relative to their theoretical value? Who is on the other side of convertible arbitrage?</p></li>
+<li><p>Describe a liquidity spiral, distinguishing loss spirals from margin spirals, and explain why it affects many arbitrage strategies at the same time.</p></li>
+<li><p>Use equation (5) of the lecture notes to explain why an illiquid fund’s reported correlation with the stock market understates its true exposure.</p></li>
+</ol>
+
+    </article>
+    <aside class="week-side" aria-label="Materials for week 8">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week08/week08_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-pdf"><a href="../materials/week08/week08_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages, 50 marks</span></li><li class="mat mat-pdf"><a href="../materials/week08/week08_answer_set.pdf">Answer set</a><span class="meta">PDF, 3 pages, with marking scheme</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Worked examples</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week08.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week08/week08_worked_examples.ipynb">Download notebook</a><span class="meta">Jupyter, 237 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week08/week08_worked_examples.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week08/week08_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week08/week08_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week08/week08_answer_set.tex">Answer set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 88 56" width="88" height="56" role="img" aria-label="Concave payoff: small gains, rare large losses"><title>Concave payoff: small gains, rare large losses</title><path class="axis" d="M2 28.0 H86 M44.0 2 V54"/><path class="p-concave" d="M2 53 C28.16 23.52 36.96 16.8 52.8 16.8 L86 16.8"/></svg>
+        <p>Typical payoff against the market: concave, with steady gains and occasional large losses.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week07.html"><span>Previous</span>Week 7: Relative Value I: Pairs Trading and Statistical Arbitrage</a><a class="pager next" href="week09.html"><span>Next</span>Week 9: Event-Driven Strategies</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Investment Strategies: Theory, Evidence and Implementation</strong><br>Twelve weeks of lecture notes, problem sets, answer sets and Python notebooks.</p>
+    <p>Notebooks use simulated data and run offline. Lecture notes list their references in full; please verify bibliographic details before formal citation.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\Corr":"\\operatorname{Corr}","\\SR":"\\mathit{SR}","\\IR":"\\mathit{IR}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

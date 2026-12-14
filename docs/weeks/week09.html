@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9: Event-Driven Strategies | Investment Strategies</title>
+<meta name="description" content="Week 9 of Investment Strategies: Theory, Evidence and Implementation: Merger arbitrage as a short put on the market, event studies and the Merton model of default.">
+<meta property="og:title" content="Week 9: Event-Driven Strategies | Investment Strategies">
+<meta property="og:description" content="Week 9 of Investment Strategies: Theory, Evidence and Implementation: Merger arbitrage as a short put on the market, event studies and the Merton model of default.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Investment Strategies</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Arbitrage and corporate events</a> <span aria-hidden="true">/</span> <span>Week 9</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">9</span>
+    <div>
+      <h1><span class="visually-hidden">Week 9: </span>Event-Driven Strategies</h1>
+      <p class="week-lede">Merger arbitrage as a short put on the market, event studies and the Merton model of default.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to</p>
+      <ol class="objectives"><li>set up cash and stock merger arbitrage positions and compute spreads, annualised returns and implied completion probabilities</li><li>explain the non-linear, put-like risk profile of merger arbitrage</li><li>conduct an event study, computing abnormal and cumulative abnormal returns and their test statistics</li><li>value corporate debt and estimate default probabilities with the Merton model and interpret the Altman Z-score</li><li>describe the main types of distressed and special situations investing and the risks they carry</li></ol>
+      <h2>Key ideas</h2>
+      <p>Event-driven strategies buy securities from investors who sell because of an event rather than because of value, and bear the risk that the event is not resolved as expected. Merger arbitrage earns the spread between the offer and the market price; the spread implies a completion probability that the arbitrageur tries to estimate better than the market. Its payoff resembles a short put on the market, because deals fail more often in market downturns, and correlated failures limit the benefit of diversification across deals. Event studies measure the price effect of announcements with abnormal returns relative to a normal-return model; long-horizon studies require careful benchmarks. Distressed investing relies on structural credit models, accounting-based scores and an understanding of the restructuring process and the capital structure.</p>
+
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>Investing around corporate events</li><li>Merger arbitrage</li><li>Event studies</li><li>Distressed investing</li><li>Other special situations</li></ol>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Mitchell, M., &amp; Pulvino, T. (2001). Characteristics of risk and return in risk arbitrage. <em>Journal of Finance</em>, 56(6), 2135&ndash;2175.</li><li>MacKinlay, A. C. (1997). Event studies in economics and finance. <em>Journal of Economic Literature</em>, 35(1), 13&ndash;39.</li><li>Merton, R. C. (1974). On the pricing of corporate debt: The risk structure of interest rates. <em>Journal of Finance</em>, 29(2), 449&ndash;470.</li></ul>
+      <p class="further"><strong>Further reading.</strong> Mitchell and Pulvino (2001), MacKinlay (1997) and Merton (1974) are the core readings; Pedersen (2015, chapter 15) on event-driven investments; Agarwal and Naik (2004) on option-like hedge fund risks.</p>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Explain why merger arbitrage returns are more correlated with the market in down markets than in up markets, and what this implies for performance evaluation.</p></li>
+<li><p>A target trades at 46 against a cash offer of 50 with a fallback price of 36. How would your estimate of the fallback price affect the implied probability, and how would you estimate it?</p></li>
+<li><p>Why are short-window event studies robust to the choice of benchmark while long-window studies are not?</p></li>
+<li><p>Compare the risk-neutral and real-world default probabilities from the Merton model. Which is relevant for pricing a bond, and which for estimating expected losses?</p></li>
+<li><p>Who are the natural sellers of distressed debt, and why might they accept prices below expected recovery values?</p></li>
+</ol>
+
+    </article>
+    <aside class="week-side" aria-label="Materials for week 9">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week09/week09_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-pdf"><a href="../materials/week09/week09_problem_set.pdf">Problem set</a><span class="meta">PDF, 3 pages, 50 marks</span></li><li class="mat mat-pdf"><a href="../materials/week09/week09_answer_set.pdf">Answer set</a><span class="meta">PDF, 3 pages, with marking scheme</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Worked examples</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week09.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week09/week09_worked_examples.ipynb">Download notebook</a><span class="meta">Jupyter, 507 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week09/week09_worked_examples.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week09/week09_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week09/week09_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week09/week09_answer_set.tex">Answer set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 88 56" width="88" height="56" role="img" aria-label="Concave payoff: small gains, rare large losses"><title>Concave payoff: small gains, rare large losses</title><path class="axis" d="M2 28.0 H86 M44.0 2 V54"/><path class="p-concave" d="M2 53 C28.16 23.52 36.96 16.8 52.8 16.8 L86 16.8"/></svg>
+        <p>Typical payoff against the market: concave, with steady gains and occasional large losses.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week08.html"><span>Previous</span>Week 8: Relative Value II: Fixed-Income and Convertible Arbitrage</a><a class="pager next" href="week10.html"><span>Next</span>Week 10: Global Macro: Carry, Rates and Currencies</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Investment Strategies: Theory, Evidence and Implementation</strong><br>Twelve weeks of lecture notes, problem sets, answer sets and Python notebooks.</p>
+    <p>Notebooks use simulated data and run offline. Lecture notes list their references in full; please verify bibliographic details before formal citation.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\Corr":"\\operatorname{Corr}","\\SR":"\\mathit{SR}","\\IR":"\\mathit{IR}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7: Relative Value I: Pairs Trading and Statistical Arbitrage | Investment Strategies</title>
+<meta name="description" content="Week 7 of Investment Strategies: Theory, Evidence and Implementation: Cointegration, Ornstein-Uhlenbeck spreads, statistical arbitrage and the limits of arbitrage.">
+<meta property="og:title" content="Week 7: Relative Value I: Pairs Trading and Statistical Arbitrage | Investment Strategies">
+<meta property="og:description" content="Week 7 of Investment Strategies: Theory, Evidence and Implementation: Cointegration, Ornstein-Uhlenbeck spreads, statistical arbitrage and the limits of arbitrage.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Investment Strategies</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Arbitrage and corporate events</a> <span aria-hidden="true">/</span> <span>Week 7</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">7</span>
+    <div>
+      <h1><span class="visually-hidden">Week 7: </span>Relative Value I: Pairs Trading and Statistical Arbitrage</h1>
+      <p class="week-lede">Cointegration, Ornstein-Uhlenbeck spreads, statistical arbitrage and the limits of arbitrage.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to</p>
+      <ol class="objectives"><li>explain the principle of relative value trading and its sources of return</li><li>implement the distance method of pairs selection and trading</li><li>test for cointegration with the Engle–Granger procedure and estimate hedge ratios</li><li>model a spread as an Ornstein–Uhlenbeck process and derive its half-life and trading bands</li><li>describe residual-based statistical arbitrage across many stocks</li><li>analyse the risks of convergence trades, including the limits of arbitrage</li></ol>
+      <h2>Key ideas</h2>
+      <p>Relative value strategies buy cheap and sell rich versions of closely related securities, profiting from convergence and providing liquidity to investors who trade for other reasons. The distance method selects pairs non-parametrically; cointegration tests ask whether a linear combination of prices is stationary; and the Ornstein–Uhlenbeck model supplies the long-run mean, the speed of mean reversion, the half-life and the stationary volatility that guide entry and exit. Statistical arbitrage applies the same logic to factor-model residuals across many stocks, relying on breadth and therefore on low transaction costs. The risks are a negatively skewed distribution of trade outcomes, structural breaks in relations, and the limits of arbitrage: losses force capital-constrained arbitrageurs to sell precisely when mispricing is widest, and crowding makes their losses correlated.</p>
+
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>The relative value principle</li><li>The distance method</li><li>Cointegration</li><li>The spread as an Ornstein–Uhlenbeck process</li><li>Statistical arbitrage</li><li>Risks of convergence trades</li></ol>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Gatev, E., Goetzmann, W. N., &amp; Rouwenhorst, K. G. (2006). Pairs trading: Performance of a relative-value arbitrage rule. <em>Review of Financial Studies</em>, 19(3), 797&ndash;827.</li><li>Avellaneda, M., &amp; Lee, J.-H. (2010). Statistical arbitrage in the U.S. equities market. <em>Quantitative Finance</em>, 10(7), 761&ndash;782.</li><li>Shleifer, A., &amp; Vishny, R. W. (1997). The limits of arbitrage. <em>Journal of Finance</em>, 52(1), 35&ndash;55.</li></ul>
+      <p class="further"><strong>Further reading.</strong> Gatev et al. (2006), Avellaneda and Lee (2010) and Shleifer and Vishny (1997) are the core readings; Pedersen (2015, chapters 5 and 13) on liquidity risk and arbitrage.</p>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>Two stocks have daily returns with a correlation of 0.95 but are not cointegrated. Explain why a pairs trade between them is risky, and how this could happen.</p></li>
+<li><p>Why are parameters estimated during pair selection biased towards strong mean reversion? How would you design a backtest that avoids this bias?</p></li>
+<li><p>Use the Ornstein–Uhlenbeck model to explain why a spread with a long half-life is less attractive even if its stationary volatility is large.</p></li>
+<li><p>Explain the mechanism of Shleifer and Vishny (1997) and use it to discuss why an arbitrage fund might prefer capital with long lock-up periods.</p></li>
+<li><p>Statistical arbitrage relies on high breadth. Using the fundamental law of Week 4, discuss how transaction costs and correlated residuals limit its information ratio.</p></li>
+</ol>
+
+    </article>
+    <aside class="week-side" aria-label="Materials for week 7">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week07/week07_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 6 pages</span></li><li class="mat mat-pdf"><a href="../materials/week07/week07_problem_set.pdf">Problem set</a><span class="meta">PDF, 4 pages, 50 marks</span></li><li class="mat mat-pdf"><a href="../materials/week07/week07_answer_set.pdf">Answer set</a><span class="meta">PDF, 4 pages, with marking scheme</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Worked examples</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week07.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week07/week07_worked_examples.ipynb">Download notebook</a><span class="meta">Jupyter, 493 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week07/week07_worked_examples.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week07/week07_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week07/week07_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week07/week07_answer_set.tex">Answer set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 88 56" width="88" height="56" role="img" aria-label="Concave payoff: small gains, rare large losses"><title>Concave payoff: small gains, rare large losses</title><path class="axis" d="M2 28.0 H86 M44.0 2 V54"/><path class="p-concave" d="M2 53 C28.16 23.52 36.96 16.8 52.8 16.8 L86 16.8"/></svg>
+        <p>Typical payoff against the market: concave, with steady gains and occasional large losses.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><a class="pager prev" href="week06.html"><span>Previous</span>Week 6: Trend-Following and Momentum</a><a class="pager next" href="week08.html"><span>Next</span>Week 8: Relative Value II: Fixed-Income and Convertible Arbitrage</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Investment Strategies: Theory, Evidence and Implementation</strong><br>Twelve weeks of lecture notes, problem sets, answer sets and Python notebooks.</p>
+    <p>Notebooks use simulated data and run offline. Lecture notes list their references in full; please verify bibliographic details before formal citation.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\Corr":"\\operatorname{Corr}","\\SR":"\\mathit{SR}","\\IR":"\\mathit{IR}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus | Investment Strategies: Theory, Evidence and Implementation</title>
+<meta name="description" content="A twelve-week master&#x27;s course on investment strategies: theory, evidence and implementation.">
+<meta property="og:title" content="Syllabus | Investment Strategies: Theory, Evidence and Implementation">
+<meta property="og:description" content="A twelve-week master&#x27;s course on investment strategies: theory, evidence and implementation.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="index.html">Investment Strategies</a>
+    <nav aria-label="Main"><a href="index.html#schedule">Schedule</a><a href="syllabus.html" aria-current="page">Syllabus</a><a href="index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Course</a> <span aria-hidden="true">/</span> <span>Syllabus</span></nav>
+  <header class="week-header syllabus-header">
+    <div>
+      <h1>Syllabus</h1>
+      <p class="week-lede">Course description, outcomes, assessment and the weekly schedule. <a href="materials/00_course_syllabus.pdf">Download the PDF</a> (5 pages).</p>
+    </div>
+  </header>
+  <article class="prose syllabus"><h1 id="course-description">Course description</h1>
+<p>This course studies the main families of investment strategies used by asset managers and hedge funds: passive indexing, fundamental active investing, systematic factor investing, trend-following, relative value and arbitrage, event-driven investing, global macro, income and yield strategies, and the strategic and tactical allocation of capital across them. Each family is analysed through the same three questions. What risk does the strategy bear or what error does it exploit? Who is on the other side of the trade? What does the payoff look like, particularly in crises? The course combines theory, empirical evidence from the academic literature and hands-on implementation in Python with simulated data whose true parameters are known, so that students can see exactly how estimation error, transaction costs and tail risk affect measured performance.</p>
+<h1 id="prerequisites">Prerequisites</h1>
+<p>Students should be familiar with portfolio theory and the CAPM at the level of a first graduate course in finance, linear regression and hypothesis testing, basic probability (normal and lognormal distributions, conditional expectations), elementary option pricing, and introductory Python (numpy, pandas and matplotlib). Week 1 reviews the essential results.</p>
+<h1 id="learning-outcomes">Learning outcomes</h1>
+<p>On completing the course, students will be able to (1) explain the economic sources of return of each strategy family and distinguish risk premia, mispricing and liquidity provision; (2) construct and backtest each strategy in Python, including volatility scaling, hedging and transaction costs; (3) evaluate performance with appropriate statistical tools, accounting for multiple testing, autocorrelation and non-linear payoffs; (4) analyse the risks of leverage, funding and crowding that link apparently different strategies; and (5) combine strategies into a portfolio using shrinkage, Black–Litterman and risk budgeting methods.</p>
+<h1 id="format-and-materials">Format and materials</h1>
+<p>Each week consists of a three-hour lecture and a ninety-minute computer laboratory. Every week has four documents: <em>lecture notes</em> (read before the lecture), a <em>problem set</em> (due before the following lecture), an <em>answer set</em> with a marking scheme (released after the deadline), and a <em>worked-examples notebook</em> (used in the laboratory). The notebooks rely exclusively on simulated data, so they run offline and give results that can be compared with known true values; each ends with exercises that extend the analysis.</p>
+<p><strong>Core texts.</strong> Pedersen (2015) for the practice of each strategy family and Ang (2014) for the factor-based view of asset management. <strong>Supplementary texts.</strong> Ilmanen (2011) on expected returns across asset classes and styles; Grinold and Kahn (2000) on active portfolio management; Campbell and Viceira (2002) on long-horizon allocation; Damodaran (2012) on valuation; and Graham and Dodd (1934) for the historical foundations of security analysis. Weekly journal articles are listed in the schedule below and in the reference list of each set of lecture notes.</p>
+<p><strong>Software.</strong> Python 3.10 or later with numpy, pandas, matplotlib, scipy, statsmodels and Jupyter. A <code>requirements.txt</code> file is provided with the course materials.</p>
+<h1 id="assessment">Assessment</h1>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Weight</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Weekly problem sets</td>
+<td style="text-align: left;">30%</td>
+<td style="text-align: left;">Twelve sets of 50 marks; the best ten count. Submitted individually.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strategy replication project</td>
+<td style="text-align: left;">25%</td>
+<td style="text-align: left;">Groups of three replicate and extend one published strategy with real data, and present a 15-page report and a notebook in Week 13.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Final examination</td>
+<td style="text-align: left;">45%</td>
+<td style="text-align: left;">Three hours, closed book, calculator permitted; covers all twelve weeks.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The replication project asks each group to choose one strategy studied in the course, obtain public data (for example from a factor data library, a central bank database or exchange settlement prices), implement the strategy as described in the original article, reproduce its main table, and extend the analysis in one direction of the group’s choice: a later sample, another market, realistic transaction costs, or a risk analysis of the kind developed in Weeks 7 to 11. A one-page proposal is due in Week 5 and a progress note in Week 9.</p>
+<h1 id="policies">Policies</h1>
+<p>Problem sets submitted after the deadline receive no credit, since answer sets are released immediately afterwards; the best-ten rule accommodates occasional absences. Students may discuss problem sets with each other but must write up their own answers and code. All sources, including software tools used to generate text or code, must be acknowledged in submitted work. Reported results in the replication project must be reproducible from the submitted notebook.</p>
+<h1 id="a-note-on-the-strategy-taxonomy">A note on the strategy taxonomy</h1>
+<p>The course follows a widely used grouping of strategies by how they seek returns. The families overlap in practice: many funds combine several of them, and the boundaries between factor investing, relative value and absolute return products have narrowed. The claim that the asset allocation decision explains most of a portfolio’s return variation is examined in Week 12 against its primary sources, Brinson et al. (1986) and Ibbotson and Kaplan (2000), which show that the answer depends on whether one asks about variation over time, variation across funds, or the level of returns.</p>
+<h1 id="weekly-schedule">Weekly schedule</h1>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Core readings</th>
+<th style="text-align: left;">Notebook focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Foundations: returns, risk premia and performance measurement</td>
+<td style="text-align: left;">Sharpe (1964); Jensen (1968); Lo (2002); Grossman and Stiglitz (1980)</td>
+<td style="text-align: left;">Sharpe ratio inference, timing regressions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Passive investing and the arithmetic of active management</td>
+<td style="text-align: left;">Sharpe (1991); French (2008); Berk and Green (2004); Petajisto (2011)</td>
+<td style="text-align: left;">Index replication, luck versus skill</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Fundamental active I: valuation, value and growth</td>
+<td style="text-align: left;">Ohlson (1995); Campbell and Shiller (1988); Lakonishok et al. (1994); Piotroski (2000)</td>
+<td style="text-align: left;">DDM, DCF and residual income; extrapolation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Fundamental active II: the theory of active management</td>
+<td style="text-align: left;">Treynor and Black (1973); Grinold (1989); Clarke et al. (2002)</td>
+<td style="text-align: left;">Fundamental law, transfer coefficient</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Systematic factor strategies</td>
+<td style="text-align: left;">Fama and French (1993); Fama and French (2015); Fama and MacBeth (1973); Harvey et al. (2016)</td>
+<td style="text-align: left;">Sorts, GRS, Fama–MacBeth, factor mining</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Trend-following and momentum</td>
+<td style="text-align: left;">Jegadeesh and Titman (1993); Moskowitz et al. (2012); Daniel and Moskowitz (2016)</td>
+<td style="text-align: left;">Volatility-scaled TSMOM, convexity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Relative value I: pairs trading and statistical arbitrage</td>
+<td style="text-align: left;">Gatev et al. (2006); Avellaneda and Lee (2010); Shleifer and Vishny (1997)</td>
+<td style="text-align: left;">Cointegration, OU half-lives</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Relative value II: fixed-income and convertible arbitrage</td>
+<td style="text-align: left;">Duarte et al. (2007); Brunnermeier and Pedersen (2009); Mitchell and Pulvino (2012); Getmansky et al. (2004)</td>
+<td style="text-align: left;">PCA butterflies, spirals, gamma P&amp;L</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Event-driven strategies</td>
+<td style="text-align: left;">Mitchell and Pulvino (2001); MacKinlay (1997); Merton (1974)</td>
+<td style="text-align: left;">Merger arbitrage, event studies, Merton model</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Global macro: carry, rates and currencies</td>
+<td style="text-align: left;">Fama (1984); Lustig et al. (2011); Koijen et al. (2018); Brunnermeier et al. (2009)</td>
+<td style="text-align: left;">Carry factors and crashes, roll-down</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">Income and yield strategies</td>
+<td style="text-align: left;">Elton et al. (2001); Carr and Wu (2009); Coval and Shumway (2001); Hartzmark and Solomon (2019)</td>
+<td style="text-align: left;">Covered calls, variance swaps, credit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Strategic and tactical asset allocation</td>
+<td style="text-align: left;">Brinson et al. (1986); Ibbotson and Kaplan (2000); Black and Litterman (1992); Asness et al. (2012)</td>
+<td style="text-align: left;">Shrinkage, Black–Litterman, risk parity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">Project presentations and review</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Investment Strategies: Theory, Evidence and Implementation</strong><br>Twelve weeks of lecture notes, problem sets, answer sets and Python notebooks.</p>
+    <p>Notebooks use simulated data and run offline. Lecture notes list their references in full; please verify bibliographic details before formal citation.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\Corr":"\\operatorname{Corr}","\\SR":"\\mathit{SR}","\\IR":"\\mathit{IR}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="assets/site.js"></script>
+</body>
+</html>

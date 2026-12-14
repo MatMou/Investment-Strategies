@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1: Foundations: Returns, Risk Premia and Performance Measurement | Investment Strategies</title>
+<meta name="description" content="Week 1 of Investment Strategies: Theory, Evidence and Implementation: How to measure returns, what the CAPM benchmark requires, and why a decade of data rarely proves skill.">
+<meta property="og:title" content="Week 1: Foundations: Returns, Risk Premia and Performance Measurement | Investment Strategies">
+<meta property="og:description" content="Week 1 of Investment Strategies: Theory, Evidence and Implementation: How to measure returns, what the CAPM benchmark requires, and why a decade of data rarely proves skill.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">Investment Strategies</a>
+    <nav aria-label="Main"><a href="../index.html#schedule">Schedule</a><a href="../syllabus.html">Syllabus</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Course</a> <span aria-hidden="true">/</span> <a href="../index.html#schedule">Foundations</a> <span aria-hidden="true">/</span> <span>Week 1</span></nav>
+  <header class="week-header">
+    <span class="big-num" aria-hidden="true">1</span>
+    <div>
+      <h1><span class="visually-hidden">Week 1: </span>Foundations: Returns, Risk Premia and Performance Measurement</h1>
+      <p class="week-lede">How to measure returns, what the CAPM benchmark requires, and why a decade of data rarely proves skill.</p>
+    </div>
+  </header>
+  <div class="week-layout">
+    <article class="week-main prose">
+      <h2>Learning objectives</h2>
+      <p>By the end of the week you should be able to</p>
+      <ol class="objectives"><li>compute and annualise simple, logarithmic, arithmetic and geometric average returns and explain the difference between them</li><li>derive the capital asset pricing model as the benchmark against which the strategies of this course are measured</li><li>compute the Sharpe ratio, Jensen’s alpha, the Treynor ratio, the information ratio, the Sortino ratio and the maximum drawdown, and state what each measures</li><li>assess whether an estimated Sharpe ratio or alpha is statistically distinguishable from zero</li><li>place each strategy family of the course within a common map of return sources</li></ol>
+      <h2>Key ideas</h2>
+      <p>Returns are measured as simple returns for aggregation across assets and as log returns for aggregation over time; the geometric mean, which governs typical long-run wealth, lies below the arithmetic mean by about half the variance. The CAPM, derived from mean-variance analysis and market clearing, provides the benchmark against which strategies are judged: their value lies in returns not explained by market exposure. Different performance measures answer different questions, and each can be distorted by non-linear payoffs. All performance statistics are noisy: a decade of data is rarely enough to distinguish a good strategy from a lucky one, especially when returns are autocorrelated, skewed or fat-tailed. These facts set the agenda for the rest of the course, in which each strategy is assessed by its source of return, its counterparty, its payoff profile and its implementation.</p>
+
+      <h2>Topics in the lecture notes</h2>
+      <ol class="topics"><li>The organising question of the course</li><li>Measuring returns</li><li>The benchmark: mean-variance analysis and the CAPM</li><li>Performance measures</li><li>Statistical inference on performance</li><li>Looking ahead</li></ol>
+      <h2>Core readings</h2>
+      <ul class="refs"><li>Sharpe, W. F. (1964). Capital asset prices: A theory of market equilibrium under conditions of risk. <em>Journal of Finance</em>, 19(3), 425&ndash;442.</li><li>Jensen, M. C. (1968). The performance of mutual funds in the period 1945&ndash;1964. <em>Journal of Finance</em>, 23(2), 389&ndash;416.</li><li>Lo, A. W. (2002). The statistics of Sharpe ratios. <em>Financial Analysts Journal</em>, 58(4), 36&ndash;52.</li><li>Grossman, S. J., &amp; Stiglitz, J. E. (1980). On the impossibility of informationally efficient markets. <em>American Economic Review</em>, 70(3), 393&ndash;408.</li></ul>
+      <p class="further"><strong>Further reading.</strong> Pedersen (2015, chapters 1 to 4) for the efficiently inefficient view and performance measures; Ang (2014, chapters 2, 3 and 10) for preferences, mean-variance investing and alpha; the introductory chapters of Ilmanen (2011) for the long-run evidence on expected returns.</p>
+      <h2>Discussion questions</h2>
+      <ol>
+<li><p>A strategy reports a Sharpe ratio of 1.5 over three years with monthly returns that have skewness of <span class="math inline">-2</span>. What further information would you request before investing, and why?</p></li>
+<li><p>Explain why the CAPM can be a useful benchmark for performance evaluation even if it does not describe expected returns accurately.</p></li>
+<li><p>Under what circumstances is a strategy with a negative Sharpe ratio a valuable addition to a portfolio? Use equation (7) of the lecture notes and the Treynor–Mazuy regression in your answer.</p></li>
+<li><p>The argument of Grossman and Stiglitz (1980) implies that some active managers must earn positive returns before costs. Does it imply that investors in active funds should expect positive returns after fees?</p></li>
+<li><p>Why does volatility drag matter more for leveraged strategies, and what does it imply for the choice of leverage by a long-horizon investor?</p></li>
+</ol>
+
+    </article>
+    <aside class="week-side" aria-label="Materials for week 1">
+      <div class="side-block">
+        <h2>Materials</h2>
+        <ul class="mats"><li class="mat mat-pdf"><a href="../materials/week01/week01_lecture_notes.pdf">Lecture notes</a><span class="meta">PDF, 10 pages</span></li><li class="mat mat-pdf"><a href="../materials/week01/week01_problem_set.pdf">Problem set</a><span class="meta">PDF, 4 pages, 50 marks</span></li><li class="mat mat-pdf"><a href="../materials/week01/week01_answer_set.pdf">Answer set</a><span class="meta">PDF, 4 pages, with marking scheme</span></li></ul>
+      </div>
+      <div class="side-block">
+        <h2>Worked examples</h2>
+        <ul class="mats"><li class="mat mat-view"><a href="../notebooks/week01.html">View the notebook</a><span class="meta">Rendered with outputs</span></li><li class="mat mat-ipynb"><a href="../materials/week01/week01_worked_examples.ipynb">Download notebook</a><span class="meta">Jupyter, 627 kB</span></li><li class="mat mat-colab" data-colab="docs/materials/week01/week01_worked_examples.ipynb" hidden><a href="#">Open in Google Colab</a><span class="meta">Runs in the browser</span></li></ul>
+      </div>
+      <div class="side-block quiet">
+        <h2>Sources</h2>
+        <ul class="mats"><li class="mat mat-tex"><a href="../materials/week01/week01_lecture_notes.tex">Notes source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week01/week01_problem_set.tex">Problem set source</a><span class="meta">LaTeX</span></li><li class="mat mat-tex"><a href="../materials/week01/week01_answer_set.tex">Answer set source</a><span class="meta">LaTeX</span></li></ul>
+      </div>
+      <div class="side-block quiet shape">
+        <svg class="glyph large" viewBox="0 0 88 56" width="88" height="56" role="img" aria-label="Payoff roughly linear in the market"><title>Payoff roughly linear in the market</title><path class="axis" d="M2 28.0 H86 M44.0 2 V54"/><path class="p-linear" d="M2 53 L86 3"/></svg>
+        <p>Typical payoff against the market: roughly linear.</p>
+      </div>
+    </aside>
+  </div>
+  <nav class="pagers" aria-label="Week navigation"><span></span><a class="pager next" href="week02.html"><span>Next</span>Week 2: Passive Investing and the Arithmetic of Active Management</a></nav>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Investment Strategies: Theory, Evidence and Implementation</strong><br>Twelve weeks of lecture notes, problem sets, answer sets and Python notebooks.</p>
+    <p>Notebooks use simulated data and run offline. Lecture notes list their references in full; please verify bibliographic details before formal citation.</p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+window.KATEX_MACROS = {"\\E":"\\mathbb{E}","\\Var":"\\operatorname{Var}","\\Cov":"\\operatorname{Cov}","\\Corr":"\\operatorname{Corr}","\\SR":"\\mathit{SR}","\\IR":"\\mathit{IR}","\\bm":"\\boldsymbol{#1}"};
+</script>
+<script defer src="../assets/site.js"></script>
+</body>
+</html>
