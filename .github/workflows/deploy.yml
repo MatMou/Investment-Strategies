@@ -1,0 +1,115 @@
+# Builds the Investment Strategies course and publishes it with GitHub Pages.
+#
+# On every push to main the workflow recompiles all LaTeX documents, re-executes
+# the twelve notebooks, regenerates the site in docs/ and deploys it.
+# Run it by hand (Actions > Build and deploy course site > Run workflow) to
+# deploy the committed docs/ folder without rebuilding, or to publish the site
+# without answer sets.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+name: Build and deploy course site
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "**/*.md"
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Recompile PDFs and re-run notebooks (unchecked: deploy docs/ as committed)"
+        type: boolean
+        default: true
+      answers:
+        description: "Publish answer sets"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Pushes always rebuild; manual runs follow the checkbox.
+  REBUILD: ${{ github.event_name == 'push' || inputs.rebuild }}
+  SITE_FLAGS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.answers) && '--no-answers' || '' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: env.REBUILD == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install LaTeX, pandoc and poppler
+        if: env.REBUILD == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended lmodern \
+            pandoc poppler-utils
+
+      - name: Install Python dependencies and Jupyter kernel
+        if: env.REBUILD == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m ipykernel install --user --name python3 --display-name "Python 3"
+
+      - name: Compile PDFs and execute notebooks
+        if: env.REBUILD == 'true'
+        working-directory: course_source/tools
+        run: python build_course.py
+
+      - name: Generate the website
+        if: env.REBUILD == 'true'
+        working-directory: course_source/tools
+        run: python build_site.py --repo ../.. ${{ env.SITE_FLAGS }}
+
+      - name: Check the site
+        run: |
+          test -f docs/index.html
+          test -f docs/syllabus.html
+          for w in 01 02 03 04 05 06 07 08 09 10 11 12; do
+            test -f "docs/weeks/week$w.html"
+            test -f "docs/notebooks/week$w.html"
+            test -f "docs/materials/week$w/week${w}_lecture_notes.pdf"
+          done
+          touch docs/.nojekyll
+          du -sh docs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
